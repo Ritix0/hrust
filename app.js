@@ -73,15 +73,19 @@
     return 'lunch';
   }
 
-  function migrateMealsV10(existingMeals, starterMeals = [], shouldUpgradeV8 = false, shouldUpgradeV9 = false, shouldUpgradeV10 = false) {
+  function migrateMealsV11(existingMeals, starterMeals = [], shouldUpgradeV8 = false, shouldUpgradeV9 = false, shouldUpgradeV10 = false, shouldUpgradeV11 = false) {
     if (!Array.isArray(existingMeals) || existingMeals.length === 0) {
       return (starterMeals || []).map((m) => ({ ...m, items: (m.items || []).map((i) => ({ ...i })) }));
     }
     const hasDayLayout = existingMeals.some((m) => Number(m.day) > 0);
     const hasMultiSnacks = existingMeals.some((m) => m.id === 'me-d2-snack1');
     const hasBatchPrep = existingMeals.some((m) => Boolean(m.prepLabel));
+    const hasHeroMedia = existingMeals.some((m) => Array.isArray(m.quickSteps) && m.quickSteps.length > 0);
     if (
-      ((shouldUpgradeV8 && !hasDayLayout) || (shouldUpgradeV9 && !hasMultiSnacks) || (shouldUpgradeV10 && !hasBatchPrep)) &&
+      ((shouldUpgradeV8 && !hasDayLayout) ||
+        (shouldUpgradeV9 && !hasMultiSnacks) ||
+        (shouldUpgradeV10 && !hasBatchPrep) ||
+        (shouldUpgradeV11 && !hasHeroMedia)) &&
       Array.isArray(starterMeals) &&
       starterMeals.length > 0
     ) {
@@ -122,7 +126,7 @@
     return {
       syncRev: 0,
       settings: {
-        starterSeedVersion: 10,
+        starterSeedVersion: 11,
         planDays: base.settings.planDays,
         budgets: { ...base.settings.budgets },
         mySharePercent: base.settings.mySharePercent,
@@ -224,6 +228,7 @@
       const needsSeedV8 = (parsed.settings?.starterSeedVersion || 0) < 8;
       const needsSeedV9 = (parsed.settings?.starterSeedVersion || 0) < 9;
       const needsSeedV10 = (parsed.settings?.starterSeedVersion || 0) < 10;
+      const needsSeedV11 = (parsed.settings?.starterSeedVersion || 0) < 11;
       const oldMeCartEmpty = Object.keys((parsed.carts && parsed.carts.me) || {}).length === 0;
       const oldMeCookEmpty = !parsed.cookingPlanByOwner || !Array.isArray(parsed.cookingPlanByOwner.me) || parsed.cookingPlanByOwner.me.length === 0;
       const oldMeMealsEmpty = !parsed.mealsByOwner || !Array.isArray(parsed.mealsByOwner.me) || parsed.mealsByOwner.me.every((m) => !m.items || m.items.length === 0);
@@ -273,14 +278,14 @@
         const defSubById = new Map(def.mealsByOwner.me.map((m) => [m.id, m.subtitle]));
         meMealsFinal = meMealsFinal.map((m) => (defSubById.has(m.id) ? { ...m, subtitle: defSubById.get(m.id) } : m));
       }
-      meMealsFinal = migrateMealsV10(meMealsFinal, def.mealsByOwner.me, needsSeedV8, needsSeedV9, needsSeedV10);
+      meMealsFinal = migrateMealsV11(meMealsFinal, def.mealsByOwner.me, needsSeedV8, needsSeedV9, needsSeedV10, needsSeedV11);
 
       const nextState = {
         syncRev: Number(parsed.syncRev) || 1,
         settings: {
           ...def.settings,
           ...(parsed.settings || {}),
-          starterSeedVersion: 10,
+          starterSeedVersion: 11,
           budgets: { ...def.settings.budgets, ...(parsed.settings && parsed.settings.budgets ? parsed.settings.budgets : {}) },
           ownerLabels: { ...DEFAULT_OWNER_LABELS, ...(parsed.settings && parsed.settings.ownerLabels ? parsed.settings.ownerLabels : {}) },
           targets: nextTargets
@@ -311,7 +316,7 @@
           shared: migrateCookPlanNoOven((parsed.cookingPlanByOwner && parsed.cookingPlanByOwner.shared) || def.cookingPlanByOwner.shared)
         }
       };
-      if (needsSeedV3 || needsSeedV4 || needsSeedV5 || needsSeedV6 || needsSeedV7 || needsSeedV8 || needsSeedV9 || needsSeedV10) {
+      if (needsSeedV3 || needsSeedV4 || needsSeedV5 || needsSeedV6 || needsSeedV7 || needsSeedV8 || needsSeedV9 || needsSeedV10 || needsSeedV11) {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(nextState)); } catch {}
       }
       return nextState;
@@ -472,7 +477,7 @@
     }
     syncedMeals = {
       ...syncedMeals,
-      me: migrateMealsV10(syncedMeals.me, def.mealsByOwner.me, remoteSeedVer < 8, remoteSeedVer < 9, remoteSeedVer < 10)
+      me: migrateMealsV11(syncedMeals.me, def.mealsByOwner.me, remoteSeedVer < 8, remoteSeedVer < 9, remoteSeedVer < 10, remoteSeedVer < 11)
     };
     const syncedCookPlan = {
       me: migrateCookPlanNoOven(remote.cookingPlanByOwner?.me || def.cookingPlanByOwner.me, def.cookingPlanByOwner.me, remoteSeedVer < 10),
@@ -484,7 +489,7 @@
       settings: {
         ...def.settings,
         ...(remote.settings || {}),
-        starterSeedVersion: 10,
+        starterSeedVersion: 11,
         budgets: { ...def.settings.budgets, ...(remote.settings?.budgets || {}) },
         ownerLabels: { ...DEFAULT_OWNER_LABELS, ...(remote.settings?.ownerLabels || {}) },
         targets: { ...def.settings.targets, ...(remote.settings?.targets || {}) }
@@ -1542,13 +1547,26 @@
     return { ok: false, label: 'Добавить или проверить дома' };
   }
 
-  function buildMealCardHtml(meal, owner, cookList, calcRef) {
+  function shortProductTitle(name = '') {
+    const clean = String(name)
+      .replace(/Пятёрочка|Магнит|\(.*?\)/gi, '')
+      .replace(/\b\d+[.,]?\d*\s*(г|кг|мл|л|шт)\b/gi, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+    const parts = clean.split(' ');
+    return parts.slice(0, 2).join(' ');
+  }
+
+  function buildMealCardHtml(meal, owner, cookList, calcRef, orderIndex = 0) {
     let mealCost = 0;
     let mealWeight = 0;
     let mealKcal = 0;
     let mealP = 0;
     let mealF = 0;
     let mealC = 0;
+
+    const chips = [];
+    const snackPreviews = [];
 
     const rowsHtml = (meal.items || [])
       .map((item, idx) => {
@@ -1568,6 +1586,22 @@
         const avail = isMealProductAvailable(product, owner);
         const dotCls = avail.ok ? 'meal-item-owned-dot' : 'meal-item-owned-dot is-missing';
         const thumbSrc = product.image || FALLBACK_SVG;
+        const shortName = shortProductTitle(product.name) || product.name;
+
+        chips.push(`
+          <span class="meal-ing-chip" title="${escapeHtml(product.name)} · ${escapeHtml(avail.label)}">
+            <img src="${escapeHtml(thumbSrc)}" alt="" onerror="this.onerror=null;this.src='${FALLBACK_SVG}'">
+            <span>${escapeHtml(shortName)}</span>
+            <span class="meal-ing-chip-grams mono">${grams}г</span>
+          </span>
+        `);
+
+        snackPreviews.push(`
+          <span class="snack-gallery-item" title="${escapeHtml(product.name)}">
+            <img src="${escapeHtml(thumbSrc)}" alt="" onerror="this.onerror=null;this.src='${FALLBACK_SVG}'">
+            <span>${escapeHtml(shortName)} · <strong>${grams}г</strong></span>
+          </span>
+        `);
 
         return `
           <div class="meal-item-row">
@@ -1615,48 +1649,142 @@
           return true;
         });
 
-    const linkedHtml = linkedRecipes.length
-      ? `<div class="meal-recipes-strip">${linkedRecipes
-          .map((rec) => {
-            const dayStr = Number(rec.day) === 0 ? 'заготовка' : `День ${rec.day}`;
-            const methodStr = rec.cookMethod ? `${rec.cookMethod} · ` : '';
-            return `<button class="meal-recipe-pill" type="button" data-open-recipe="${rec.recipeId}" title="Открыть рецепт «${escapeHtml(rec.title)}»">
-              <span class="meal-recipe-pill-title">${escapeHtml(rec.title)}</span>
-              <span class="meal-recipe-pill-meta">${escapeHtml(methodStr)}${escapeHtml(dayStr)} →</span>
-            </button>`;
-          })
-          .join('')}</div>`
+    let heroList = Array.isArray(meal.heroImages) ? meal.heroImages : [];
+    if (!isSnackCard && heroList.length === 0 && linkedRecipes.length > 0) {
+      heroList = linkedRecipes.slice(0, 2).map((r) => ({
+        url: r.main_image_url,
+        label: r.title,
+        recipeId: r.recipeId
+      }));
+    }
+
+    const heroMediaHtml = !isSnackCard && heroList.length > 0
+      ? `<div class="meal-hero-media ${heroList.length > 1 ? 'is-double' : ''}">
+          ${heroList
+            .map((h) => `
+              <button class="meal-hero-photo" type="button" data-open-recipe="${h.recipeId || ''}" title="Открыть пошаговый рецепт">
+                <img src="${escapeHtml(fixRecipeImgUrl(h.url))}" alt="${escapeHtml(h.label || meal.title)}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${FALLBACK_SVG}'">
+                <span class="meal-hero-caption">
+                  <span>${escapeHtml(h.label || meal.title)}</span>
+                  <span class="meal-hero-caption-action">Шаги рецепта →</span>
+                </span>
+              </button>
+            `)
+            .join('')}
+        </div>`
+      : '';
+
+    const stepsHtml = !isSnackCard && Array.isArray(meal.quickSteps) && meal.quickSteps.length > 0
+      ? `<ol class="meal-quick-steps">${meal.quickSteps.map((s) => `<li>${escapeHtml(s)}</li>`).join('')}</ol>`
       : '';
 
     const prepBadge = meal.prepLabel
       ? `<div class="meal-prep-pill is-${escapeHtml(meal.prepTone || 'reheat')}">${escapeHtml(meal.prepLabel)}</div>`
       : '';
 
+    const stepBadge = !isSnackCard && (meal.stepNum || orderIndex > 0)
+      ? `<span class="meal-order-num">${escapeHtml(String(meal.stepNum || orderIndex))}</span>`
+      : '';
+
+    const itemCount = (meal.items || []).length;
+    const editDetailsHtml = `
+      <details class="meal-edit-details">
+        <summary class="meal-edit-summary">
+          <span>Изменить граммы или состав (${itemCount})</span>
+          <span>Раскрыть ▾</span>
+        </summary>
+        <div class="meal-items">
+          ${rowsHtml || '<div class="empty-state" style="padding:12px 0">Пока нет ингредиентов</div>'}
+        </div>
+        <div style="margin-top:10px;display:flex;justify-content:flex-end;">
+          <button class="btn btn-secondary btn-sm" type="button" data-action="open-meal-add" data-meal-id="${escapeHtml(meal.id)}">
+            + Ингредиент
+          </button>
+        </div>
+      </details>
+    `;
+
+    if (isSnackCard) {
+      return `
+        <article class="meal-card is-snack">
+          <div class="meal-header">
+            <div>
+              ${prepBadge}
+              <h3 class="meal-title">${escapeHtml(meal.title)}</h3>
+              <p class="meal-subtitle">${escapeHtml(meal.subtitle)}</p>
+            </div>
+            <div class="meal-cost mono">${formatRub(mealCost)}</div>
+          </div>
+
+          <div class="snack-gallery">
+            ${snackPreviews.join('') || '<span class="empty-state" style="padding:4px 0">Пусто</span>'}
+          </div>
+
+          <div class="meal-macros mono">
+            ${formatGrams(mealWeight)} · ${Math.round(mealKcal)} ккал · Б ${Math.round(mealP)} · Ж ${Math.round(mealF)} · У ${Math.round(mealC)}
+          </div>
+
+          ${editDetailsHtml}
+        </article>
+      `;
+    }
+
+    if (meal.isHeroWide) {
+      return `
+        <article class="meal-card is-hero-wide">
+          <div class="meal-hero-layout">
+            <div>
+              ${heroMediaHtml}
+              <div class="meal-header" style="margin-top:10px;">
+                <div>
+                  ${prepBadge}
+                  <div class="meal-title-row">
+                    ${stepBadge}
+                    <h3 class="meal-title">${escapeHtml(meal.title)}</h3>
+                  </div>
+                  <p class="meal-subtitle">${escapeHtml(meal.subtitle)}</p>
+                </div>
+                <div class="meal-cost mono">${formatRub(mealCost)}</div>
+              </div>
+              <div class="meal-macros mono" style="margin-top:8px;">
+                ${formatGrams(mealWeight)} · <strong>${Math.round(mealKcal)} ккал</strong> · Б ${Math.round(mealP)} · Ж ${Math.round(mealF)} · У ${Math.round(mealC)}
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              ${stepsHtml}
+              <div class="meal-ing-chips">${chips.join('')}</div>
+              ${editDetailsHtml}
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
     return `
-      <article class="meal-card${isSnackCard ? ' is-snack' : ''}">
+      <article class="meal-card">
+        ${heroMediaHtml}
+
         <div class="meal-header">
           <div>
             ${prepBadge}
-            <h3 class="meal-title">${escapeHtml(meal.title)}</h3>
+            <div class="meal-title-row">
+              ${stepBadge}
+              <h3 class="meal-title">${escapeHtml(meal.title)}</h3>
+            </div>
             <p class="meal-subtitle">${escapeHtml(meal.subtitle)}</p>
           </div>
           <div class="meal-cost mono">${formatRub(mealCost)}</div>
         </div>
 
-        ${linkedHtml}
+        ${stepsHtml}
 
-        <div class="meal-items">
-          ${rowsHtml || '<div class="empty-state" style="padding:12px 0">Пока нет ингредиентов</div>'}
+        <div class="meal-ing-chips">${chips.join('')}</div>
+
+        <div class="meal-macros mono">
+          ${formatGrams(mealWeight)} · <strong>${Math.round(mealKcal)} ккал</strong> · Б ${Math.round(mealP)} · Ж ${Math.round(mealF)} · У ${Math.round(mealC)}
         </div>
 
-        <div class="meal-footer">
-          <div class="meal-macros mono">
-            ${formatGrams(mealWeight)} · ${Math.round(mealKcal)} ккал · Б ${Math.round(mealP)} · Ж ${Math.round(mealF)} · У ${Math.round(mealC)}
-          </div>
-          <button class="btn btn-secondary btn-sm" type="button" data-action="open-meal-add" data-meal-id="${escapeHtml(meal.id)}">
-            + Ингредиент
-          </button>
-        </div>
+        ${editDetailsHtml}
       </article>
     `;
   }
@@ -1697,8 +1825,8 @@
           const mainMeals = dayMeals.filter((m) => getMealSlotFromMealId(m) !== 'snack');
           const snackMeals = dayMeals.filter((m) => getMealSlotFromMealId(m) === 'snack');
           const dayCalc = { cost: 0, weight: 0, kcal: 0, protein: 0, fat: 0, carbs: 0 };
-          const mainHtml = mainMeals.map((m) => buildMealCardHtml(m, owner, cookList, dayCalc)).join('');
-          const snacksHtml = snackMeals.map((m) => buildMealCardHtml(m, owner, cookList, dayCalc)).join('');
+          const mainHtml = mainMeals.map((m, i) => buildMealCardHtml(m, owner, cookList, dayCalc, i + 1)).join('');
+          const snacksHtml = snackMeals.map((m, i) => buildMealCardHtml(m, owner, cookList, dayCalc, i + 1)).join('');
           const snacksSection = snackMeals.length
             ? `<div class="day-snacks-section">
                 <div class="day-snacks-header">
@@ -1716,9 +1844,9 @@
 
           const dayTitle =
             dayNum === 1 && owner === 'me'
-              ? 'День 1 · Сегодня (готовим заготовку 1 раз)'
+              ? 'Шаг 1 · Сегодня вечером (готовим заготовку 1 раз)'
               : dayNum > 0
-              ? `День ${dayNum} · Разогрев и сборка (2–5 мин)`
+              ? `Шаг ${dayNum} · День ${dayNum} (разогрев и сборка 2–5 мин)`
               : 'Общие блюда';
           const dayNote = owner === 'me' ? DAY_DESCRIPTIONS[dayNum] || '' : '';
           const overBudget = dayCalc.cost > dailyBudget;
@@ -3247,9 +3375,9 @@
     if (headingEl) {
       headingEl.textContent =
         ui.cookingDayFilter === 'all'
-          ? `Рецепты на все ${days} дня (${items.length})`
+          ? `Выбранные рецепты (${items.length}) — настройка порций и дней`
           : ui.cookingDayFilter === '0'
-          ? 'Заготовка на несколько дней'
+          ? `Заготовка на несколько дней (${items.length})`
           : `Рецепты на День ${ui.cookingDayFilter}`;
     }
 

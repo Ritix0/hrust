@@ -331,12 +331,12 @@
         </section>
       </section>
 
-      <!-- Вкладка 3: Что готовить на 3 дня + Рацион по дням -->
+      <!-- Вкладка 3: Что готовить по шагам на 3 дня -->
       <section class="view-section" id="view-planner">
         <div class="planner-summary-bar">
           <div>
             <h2 class="panel-title" id="plannerTitle">Что готовить на 3 дня</h2>
-            <p class="panel-subtitle" id="cookingPlanSubtitle">Рацион на каждый день из твоей закупки (сковородка, кастрюля и аэрогриль, без духовки) · нажимай на любой рецепт, чтобы открыть шаги</p>
+            <p class="panel-subtitle" id="cookingPlanSubtitle">Иди по порядку сверху вниз: Шаг 1 (сегодня готовка заготовки) → Шаг 2 → Шаг 3 (дальше просто греешь и собираешь за 2–5 мин)</p>
           </div>
           <div class="planner-controls">
             <div class="bucket-pills" id="plannerOwnerPills"></div>
@@ -367,13 +367,15 @@
 
         <div class="meals-grid-wrap" id="mealsGrid"></div>
 
-        <section class="cooking-plan-section" id="cookingPlanSection" aria-label="Рецепты по выбранным дням">
-          <div class="planner-section-divider" style="margin-top:0;margin-bottom:12px;">
-            <h3 class="panel-title" style="font-size:16px;" id="cookingPlanRecipesHeading">Рецепты для этих дней</h3>
-            <p class="panel-subtitle">Меняй день или количество порций прямо в карточке — недостающие ингредиенты можно сразу добавить в чек</p>
+        <details class="cooking-plan-drawer" id="cookingPlanSection">
+          <summary class="cooking-plan-drawer-summary">
+            <span id="cookingPlanRecipesHeading">Управление рецептами и порциями</span>
+            <span class="cooking-plan-drawer-hint">Настройка порций, дней и автоподбор в чек ▾</span>
+          </summary>
+          <div class="cooking-plan-drawer-body">
+            <div class="cooking-plan-grid" id="cookingPlanGrid"></div>
           </div>
-          <div class="cooking-plan-grid" id="cookingPlanGrid"></div>
-        </section>
+        </details>
       </section>
 
       <!-- Вкладка 4: Рецепты с фильтрами и пошаговыми фото -->

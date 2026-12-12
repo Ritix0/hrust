@@ -1901,7 +1901,7 @@ button {
 
 .meals-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 16px;
 }
 
@@ -1992,7 +1992,7 @@ button {
 
 .day-snacks-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 12px;
 }
 
@@ -2012,6 +2012,228 @@ button {
 
 .meal-card.is-snack .meal-item-row {
   padding: 6px 8px;
+}
+
+.meal-card.is-hero-wide {
+  grid-column: 1 / -1;
+}
+
+.meal-hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.meal-hero-media {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.meal-hero-media.is-double {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.meal-hero-photo {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 168px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background-color: var(--bg-page);
+  cursor: pointer;
+}
+
+.meal-hero-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 220ms var(--ease);
+}
+
+.meal-hero-photo:hover img {
+  transform: scale(1.03);
+}
+
+.meal-hero-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 22px 10px 8px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(12, 16, 13, 0.84) 100%);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+}
+
+.meal-hero-caption-action {
+  font-size: 11px;
+  opacity: 0.9;
+  white-space: nowrap;
+}
+
+.meal-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.meal-order-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  background-color: var(--accent);
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.meal-quick-steps {
+  margin: 0;
+  padding: 10px 12px 10px 26px;
+  background-color: var(--bg-page);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text-primary);
+}
+
+.meal-ing-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.meal-ing-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px 4px 4px;
+  background-color: var(--bg-page);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--text-primary);
+}
+
+.meal-ing-chip img {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.meal-ing-chip-grams {
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.meal-edit-details {
+  border-top: 1px dashed var(--border);
+  padding-top: 8px;
+}
+
+.meal-edit-summary {
+  cursor: pointer;
+  list-style: none;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 0;
+}
+
+.meal-edit-summary::-webkit-details-marker {
+  display: none;
+}
+
+.meal-edit-details[open] .meal-edit-summary {
+  margin-bottom: 10px;
+  color: var(--accent);
+}
+
+.snack-gallery {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.snack-gallery-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px 4px 4px;
+  background-color: var(--bg-page);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: 12px;
+  color: var(--text-primary);
+}
+
+.snack-gallery-item img {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.cooking-plan-drawer {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 14px 18px;
+  margin-top: 8px;
+}
+
+.cooking-plan-drawer-summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.cooking-plan-drawer-summary::-webkit-details-marker {
+  display: none;
+}
+
+.cooking-plan-drawer-hint {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.cooking-plan-drawer-body {
+  margin-top: 16px;
 }
 
 .meal-card {
@@ -2955,6 +3177,8 @@ button {
   }
   .meals-grid,
   .day-snacks-grid,
+  .meal-hero-layout,
+  .meal-hero-media.is-double,
   .recipes-grid,
   .cooking-plan-grid,
   .recipe-hero,

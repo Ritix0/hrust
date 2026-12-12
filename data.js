@@ -5569,10 +5569,22 @@ window.STARTER_DATA = {
             "id": "me-d1-dinner",
             "day": 1,
             "slot": "dinner",
-            "prepLabel": "Готовка сегодня · ~35 мин на все 3 дня",
+            "stepNum": 1,
+            "isHeroWide": true,
+            "prepLabel": "Главная готовка сегодня · ~35 мин на 3 дня",
             "prepTone": "cook",
-            "title": "Ужин · Заготовка на 3 дня",
-            "subtitle": "Готовим 1 раз сегодня вечером: филе в сметанной подливе + котлеты на завтра + отвариваем спагетти и яйца наперёд",
+            "title": "Ужин и заготовка на все 3 дня",
+            "subtitle": "Стоишь у плиты 1 раз сегодня вечером — дальше 2 дня просто разогреваешь и ешь",
+            "heroRecipeIds": [4711, 2025],
+            "heroImages": [
+                  { "url": "https://img.povar.ru/main/35/c3/93/06/podliva_iz_kurinogo_file_so_smetanoi-397343.JPG", "label": "Подлива (на Д1 и Д2)", "recipeId": 4711 },
+                  { "url": "https://img.povar.ru/main/57/93/cf/1f/rublenie_kurinie_kotleti_s_sirom_na_skovorode-84622.jpg", "label": "Котлеты (на Д2 и Д3)", "recipeId": 2025 }
+            ],
+            "quickSteps": [
+                  "На сковороде: потушить филе (~390г) с луком и сметаной — половину на ужин сегодня, половину в контейнер на ужин Дня 2.",
+                  "Второй сковородой / в аэрогриле: пожарить рубленые котлеты (~424г филе + яйцо + сыр + сметана) и убрать в контейнер на Д2 и Д3.",
+                  "В кастрюле: сварить спагетти (260г) и 5 яиц про запас (160г филе можно сразу отварить для салата на День 3), нарезать свежий салат на сегодня."
+            ],
             "items": [
                   { "productId": "5ka-chicken-fillet-974", "grams": 220 },
                   { "productId": "5ka-spaghetti-shebek-450", "grams": 100 },
@@ -5589,9 +5601,10 @@ window.STARTER_DATA = {
             "id": "me-d1-snack1",
             "day": 1,
             "slot": "snack",
+            "stepNum": 2,
             "prepLabel": "0 мин · из холодильника",
             "prepTone": "fresh",
-            "title": "Перекус 1 · Арахис и огурец",
+            "title": "Арахис и свежий огурец",
             "subtitle": "Достал и похрустел вечером без готовки",
             "items": [
                   { "productId": "5ka-peanut-mixbar-150", "grams": 25 },
@@ -5602,10 +5615,11 @@ window.STARTER_DATA = {
             "id": "me-d1-snack2",
             "day": 1,
             "slot": "snack",
+            "stepNum": 3,
             "prepLabel": "1 мин · бутерброд",
             "prepTone": "reheat",
-            "title": "Перекус 2 · Бутерброд с маслом и сыром",
-            "subtitle": "Можно быстро расплавить сыр в микроволновке/аэрогриле (не пустой хлеб)",
+            "title": "Бутерброд с маслом и сыром",
+            "subtitle": "Намазать масло и сыр (можно подплавить в СВЧ/аэрогриле)",
             "items": [
                   { "productId": "magnit-1391400234", "grams": 35 },
                   { "productId": "5ka-butter-baryshnya-180", "grams": 6 },
@@ -5616,10 +5630,19 @@ window.STARTER_DATA = {
             "id": "me-d2-breakfast",
             "day": 2,
             "slot": "breakfast",
+            "stepNum": 1,
             "prepLabel": "5 мин · быстрая сковородка",
             "prepTone": "reheat",
-            "title": "Завтрак · День 2",
-            "subtitle": "Быстрая яичница с помидорами + поджаренный батон с маслом и сыром",
+            "title": "Завтрак · Яичница с томатами и тосты",
+            "subtitle": "Быстрый горячий завтрак с поджаренным батоном и сыром",
+            "heroRecipeIds": [4485],
+            "heroImages": [
+                  { "url": "https://img.povar.ru/main/a9/aa/81/75/yaichnica-boltunya_s_pomidorami-93122.jpg", "label": "Яичница-болтунья", "recipeId": 4485 }
+            ],
+            "quickSteps": [
+                  "Обжарь томаты (130г) с луком (60г) на капле масла 2 минуты, залей 3 яйцами и перемешай с зеленью.",
+                  "Параллельно подсуши 2 ломтика батона с маслом и сыром (на краю сковородки или в аэрогриле)."
+            ],
             "items": [
                   { "productId": "magnit-1000572461", "grams": 165 },
                   { "productId": "5ka-tomatoes-750", "grams": 130 },
@@ -5634,10 +5657,19 @@ window.STARTER_DATA = {
             "id": "me-d2-lunch",
             "day": 2,
             "slot": "lunch",
+            "stepNum": 2,
             "prepLabel": "3 мин · разогреть СВЧ / аэрогриль",
             "prepTone": "reheat",
-            "title": "Обед · День 2",
-            "subtitle": "Греем готовые рубленые котлеты и спагетти из Д1 + свежий огурец с зеленью",
+            "title": "Обед · Котлеты с сыром и спагетти",
+            "subtitle": "Ничего жарить не надо — греем готовую заготовку со Дня 1 + огурец",
+            "heroRecipeIds": [2025],
+            "heroImages": [
+                  { "url": "https://img.povar.ru/main/57/93/cf/1f/rublenie_kurinie_kotleti_s_sirom_na_skovorode-84622.jpg", "label": "Готовые котлеты", "recipeId": 2025 }
+            ],
+            "quickSteps": [
+                  "Достань из контейнера котлеты и отварные спагетти — разогрей 2–3 минуты в микроволновке или аэрогриле.",
+                  "Крупно нарежь огурец (80г) с зеленью для свежего хруста."
+            ],
             "items": [
                   { "productId": "5ka-chicken-fillet-974", "grams": 210 },
                   { "productId": "magnit-1000572461", "grams": 55 },
@@ -5652,10 +5684,19 @@ window.STARTER_DATA = {
             "id": "me-d2-dinner",
             "day": 2,
             "slot": "dinner",
+            "stepNum": 3,
             "prepLabel": "3 мин · разогреть на сковородке / СВЧ",
             "prepTone": "reheat",
-            "title": "Ужин · День 2",
-            "subtitle": "Достали из контейнера готовую куриную подливу со спагетти, разогрели + томаты",
+            "title": "Ужин · Филе в подливе со спагетти",
+            "subtitle": "Доедаем вторую часть заготовки со Дня 1 + свежие томаты",
+            "heroRecipeIds": [4711],
+            "heroImages": [
+                  { "url": "https://img.povar.ru/main/35/c3/93/06/podliva_iz_kurinogo_file_so_smetanoi-397343.JPG", "label": "Подлива в сметане", "recipeId": 4711 }
+            ],
+            "quickSteps": [
+                  "Разогрей в микроволновке или на сковородке спагетти вместе с куриной подливой (3 мин).",
+                  "Подавай со свежим томатом (100г) и посыпь зеленью."
+            ],
             "items": [
                   { "productId": "5ka-chicken-fillet-974", "grams": 170 },
                   { "productId": "5ka-spaghetti-shebek-450", "grams": 80 },
@@ -5670,10 +5711,10 @@ window.STARTER_DATA = {
             "id": "me-d2-snack1",
             "day": 2,
             "slot": "snack",
-            "prepLabel": "0 мин · в дорогу / на стол",
+            "prepLabel": "0 мин · до обеда",
             "prepTone": "fresh",
             "title": "Перекус 1 · Орехи",
-            "subtitle": "Горсть арахиса до обеда",
+            "subtitle": "Горсть арахиса без готовки",
             "items": [
                   { "productId": "5ka-peanut-mixbar-150", "grams": 25 }
             ]
@@ -5684,8 +5725,8 @@ window.STARTER_DATA = {
             "slot": "snack",
             "prepLabel": "1 мин · свежий",
             "prepTone": "fresh",
-            "title": "Перекус 2 · Овощной хруст",
-            "subtitle": "Огурец и помидор без готовки",
+            "title": "Перекус 2 · Огурец и томат",
+            "subtitle": "Помыл и похрустел",
             "items": [
                   { "productId": "5ka-cucumbers-botanica-420", "grams": 80 },
                   { "productId": "5ka-tomatoes-750", "grams": 60 }
@@ -5713,7 +5754,7 @@ window.STARTER_DATA = {
             "prepLabel": "0 мин · вечер",
             "prepTone": "fresh",
             "title": "Перекус 4 · Вечерний арахис",
-            "subtitle": "Быстро добрать калории и белок вечером",
+            "subtitle": "Добор калорий и белка вечером",
             "items": [
                   { "productId": "5ka-peanut-mixbar-150", "grams": 25 }
             ]
@@ -5722,10 +5763,19 @@ window.STARTER_DATA = {
             "id": "me-d3-breakfast",
             "day": 3,
             "slot": "breakfast",
+            "stepNum": 1,
             "prepLabel": "3 мин · аэрогриль / сковородка",
             "prepTone": "reheat",
-            "title": "Завтрак · День 3",
-            "subtitle": "Горячий сэндвич с сыром, яйцом и томатом — закинул в аэрогриль или под крышку на сковороду",
+            "title": "Завтрак · Сэндвич с сыром, яйцом и томатом",
+            "subtitle": "Собираешь 2 ломтика батона с начинкой и запекаешь в аэрогриле 3 мин",
+            "heroRecipeIds": [14334],
+            "heroImages": [
+                  { "url": "https://img.povar.ru/main/a6/ab/0f/89/sendvich_s_sirom_i_yaicom-772961.jpeg", "label": "Горячий сэндвич", "recipeId": 14334 }
+            ],
+            "quickSteps": [
+                  "Смажь батон сливочным маслом, положи сыр и ломтики томата, закинь в аэрогриль (или на сухую сковороду под крышку) на 3 минуты.",
+                  "Рядом поджарь или нарежь варёные со Дня 1 яйца (3 шт)."
+            ],
             "items": [
                   { "productId": "magnit-1391400234", "grams": 70 },
                   { "productId": "magnit-1000572461", "grams": 165 },
@@ -5738,10 +5788,19 @@ window.STARTER_DATA = {
             "id": "me-d3-lunch",
             "day": 3,
             "slot": "lunch",
-            "prepLabel": "4 мин · разогреть котлеты + картофель в аэрогриле",
+            "stepNum": 2,
+            "prepLabel": "4 мин · разогреть котлеты + картофель",
             "prepTone": "reheat",
-            "title": "Обед · День 3",
-            "subtitle": "Греем оставшиеся котлеты из Д1 + дольки картофеля с луком (аэрогриль или сковородка)",
+            "title": "Обед · Котлеты с картофелем",
+            "subtitle": "Котлеты уже готовы из Дня 1 — быстро греем их и дольки картофеля",
+            "heroRecipeIds": [2025],
+            "heroImages": [
+                  { "url": "https://img.povar.ru/main/57/93/cf/1f/rublenie_kurinie_kotleti_s_sirom_na_skovorode-84622.jpg", "label": "Котлеты из заготовки", "recipeId": 2025 }
+            ],
+            "quickSteps": [
+                  "Картофель (320г) нарежь дольками с луком и закинь в аэрогриль (12 мин без стояния у плиты) или быстро обжарь на сковороде.",
+                  "За 2 минуты до конца добавь туда оставшиеся готовые котлеты, чтобы прогрелись."
+            ],
             "items": [
                   { "productId": "5ka-chicken-fillet-974", "grams": 214 },
                   { "productId": "magnit-1000572461", "grams": 55 },
@@ -5756,10 +5815,19 @@ window.STARTER_DATA = {
             "id": "me-d3-dinner",
             "day": 3,
             "slot": "dinner",
+            "stepNum": 3,
             "prepLabel": "4 мин · собрать без плиты",
             "prepTone": "fresh",
-            "title": "Ужин · День 3",
-            "subtitle": "Быстро собираем салат «Нежный» из заранее отваренного филе и яиц + свежие томаты и огурец",
+            "title": "Ужин · Салат «Нежный» со свежими овощами",
+            "subtitle": "Всё уже отварено в День 1 — нарезаешь в миску за 4 минуты",
+            "heroRecipeIds": [11173],
+            "heroImages": [
+                  { "url": "https://img.povar.ru/main/b9/1a/ad/13/salat_quotnejniiquot-481601.jpg", "label": "Салат «Нежный»", "recipeId": 11173 }
+            ],
+            "quickSteps": [
+                  "Нарежь отварное филе (160г), варёное яйцо, сыр (35г), заправь майонезом и сметаной.",
+                  "Рядом нарежь свежие томаты, огурцы и зелень."
+            ],
             "items": [
                   { "productId": "5ka-chicken-fillet-974", "grams": 160 },
                   { "productId": "magnit-1000572461", "grams": 55 },
@@ -5777,8 +5845,8 @@ window.STARTER_DATA = {
             "slot": "snack",
             "prepLabel": "0 мин · орехи",
             "prepTone": "fresh",
-            "title": "Перекус 1 · Утро",
-            "subtitle": "Горсть арахиса без готовки",
+            "title": "Перекус 1 · Арахис",
+            "subtitle": "Горсть орехов без готовки",
             "items": [
                   { "productId": "5ka-peanut-mixbar-150", "grams": 25 }
             ]
@@ -5789,8 +5857,8 @@ window.STARTER_DATA = {
             "slot": "snack",
             "prepLabel": "1 мин · из холодильника",
             "prepTone": "fresh",
-            "title": "Перекус 2 · Яйцо и огурец",
-            "subtitle": "Заранее варёное яйцо + огурец с зеленью",
+            "title": "Перекус 2 · Варёное яйцо и огурец",
+            "subtitle": "Яйцо из запаса Дня 1 + огурец",
             "items": [
                   { "productId": "5ka-cucumbers-botanica-420", "grams": 60 },
                   { "productId": "magnit-1000572461", "grams": 55 },
@@ -5804,7 +5872,7 @@ window.STARTER_DATA = {
             "prepLabel": "1 мин · бутерброд",
             "prepTone": "reheat",
             "title": "Перекус 3 · Бутерброд с сыром и огурцом",
-            "subtitle": "Масло + сыр + огурец сверху на батоне",
+            "subtitle": "Масло + сыр + огурец на батоне",
             "items": [
                   { "productId": "magnit-1391400234", "grams": 35 },
                   { "productId": "5ka-butter-baryshnya-180", "grams": 6 },
