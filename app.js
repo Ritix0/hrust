@@ -152,7 +152,7 @@
     return {
       syncRev: 0,
       settings: {
-        starterSeedVersion: 14,
+        starterSeedVersion: 15,
         planDays: base.settings.planDays,
         budgets: { ...base.settings.budgets },
         mySharePercent: base.settings.mySharePercent,
@@ -261,6 +261,7 @@
       const needsSeedV12 = (parsed.settings?.starterSeedVersion || 0) < 12;
       const needsSeedV13 = (parsed.settings?.starterSeedVersion || 0) < 13;
       const needsSeedV14 = (parsed.settings?.starterSeedVersion || 0) < 14;
+      const needsSeedV15 = (parsed.settings?.starterSeedVersion || 0) < 15;
       const oldMeCartEmpty = Object.keys((parsed.carts && parsed.carts.me) || {}).length === 0;
       const oldMeCookEmpty = !parsed.cookingPlanByOwner || !Array.isArray(parsed.cookingPlanByOwner.me) || parsed.cookingPlanByOwner.me.length === 0;
       const oldMeMealsEmpty = !parsed.mealsByOwner || !Array.isArray(parsed.mealsByOwner.me) || parsed.mealsByOwner.me.every((m) => !m.items || m.items.length === 0);
@@ -317,7 +318,7 @@
         settings: {
           ...def.settings,
           ...(parsed.settings || {}),
-          starterSeedVersion: 14,
+          starterSeedVersion: 15,
           budgets: { ...def.settings.budgets, ...(parsed.settings && parsed.settings.budgets ? parsed.settings.budgets : {}) },
           ownerLabels: { ...DEFAULT_OWNER_LABELS, ...(parsed.settings && parsed.settings.ownerLabels ? parsed.settings.ownerLabels : {}) },
           targets: nextTargets
@@ -343,13 +344,13 @@
           me:
             needsSeedV2 && oldMeCookEmpty
               ? def.cookingPlanByOwner.me
-              : migrateCookPlanNoOven((parsed.cookingPlanByOwner && parsed.cookingPlanByOwner.me) || def.cookingPlanByOwner.me, def.cookingPlanByOwner.me, needsSeedV13),
+              : migrateCookPlanNoOven((parsed.cookingPlanByOwner && parsed.cookingPlanByOwner.me) || def.cookingPlanByOwner.me, def.cookingPlanByOwner.me, needsSeedV13 || needsSeedV15),
           her: migrateCookPlanNoOven((parsed.cookingPlanByOwner && parsed.cookingPlanByOwner.her) || def.cookingPlanByOwner.her),
           shared: migrateCookPlanNoOven((parsed.cookingPlanByOwner && parsed.cookingPlanByOwner.shared) || def.cookingPlanByOwner.shared)
         },
         mealPlanHistory: Array.isArray(parsed.mealPlanHistory) ? parsed.mealPlanHistory : def.mealPlanHistory
       };
-      if (needsSeedV3 || needsSeedV4 || needsSeedV5 || needsSeedV6 || needsSeedV7 || needsSeedV8 || needsSeedV9 || needsSeedV10 || needsSeedV11 || needsSeedV12 || needsSeedV13) {
+      if (needsSeedV3 || needsSeedV4 || needsSeedV5 || needsSeedV6 || needsSeedV7 || needsSeedV8 || needsSeedV9 || needsSeedV10 || needsSeedV11 || needsSeedV12 || needsSeedV13 || needsSeedV14 || needsSeedV15) {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(nextState)); } catch {}
       }
       return nextState;
@@ -513,7 +514,7 @@
       me: migrateMealsV12(syncedMeals.me, def.mealsByOwner.me, remoteSeedVer < 8, remoteSeedVer < 9, remoteSeedVer < 10, remoteSeedVer < 11, remoteSeedVer < 12, remoteSeedVer < 14)
     };
     const syncedCookPlan = {
-      me: migrateCookPlanNoOven(remote.cookingPlanByOwner?.me || def.cookingPlanByOwner.me, def.cookingPlanByOwner.me, remoteSeedVer < 13),
+      me: migrateCookPlanNoOven(remote.cookingPlanByOwner?.me || def.cookingPlanByOwner.me, def.cookingPlanByOwner.me, remoteSeedVer < 13 || remoteSeedVer < 15),
       her: migrateCookPlanNoOven(remote.cookingPlanByOwner?.her || def.cookingPlanByOwner.her),
       shared: migrateCookPlanNoOven(remote.cookingPlanByOwner?.shared || def.cookingPlanByOwner.shared)
     };
@@ -522,7 +523,7 @@
       settings: {
         ...def.settings,
         ...(remote.settings || {}),
-        starterSeedVersion: 14,
+        starterSeedVersion: 15,
         budgets: { ...def.settings.budgets, ...(remote.settings?.budgets || {}) },
         ownerLabels: { ...DEFAULT_OWNER_LABELS, ...(remote.settings?.ownerLabels || {}) },
         targets: { ...def.settings.targets, ...(remote.settings?.targets || {}) }
@@ -3649,7 +3650,7 @@
     return `${k['Калорийность']} ккал · Б ${k['Белки'] ?? '-'} · Ж ${k['Жиры'] ?? '-'} · У ${k['Углеводы'] ?? '-'}`;
   }
 
-  function formatScaledIngredient(val, rawUnit, factor = 1) {
+  function formatScaledIngredient(val, rawUnit, factor = 1, exactGrams = false) {
     let unit = String(rawUnit || '').trim();
     const uLowOrig = unit.toLowerCase();
     if (val === null || val === undefined || String(val).trim() === '') {
@@ -3680,11 +3681,15 @@
 
     const uNow = unit.toLowerCase();
     if (uNow === 'г' || uNow.startsWith('грамм')) {
-      const rounded = num >= 20 ? Math.round(num / 5) * 5 : Math.max(1, Math.round(num));
+      const rounded = exactGrams
+        ? Math.max(1, Math.round(num))
+        : (num >= 20 ? Math.round(num / 5) * 5 : Math.max(1, Math.round(num)));
       return `${rounded} г`;
     }
     if (uNow === 'мл' || uNow.startsWith('миллилитр')) {
-      const rounded = num >= 20 ? Math.round(num / 5) * 5 : Math.max(1, Math.round(num));
+      const rounded = exactGrams
+        ? Math.max(1, Math.round(num))
+        : (num >= 20 ? Math.round(num / 5) * 5 : Math.max(1, Math.round(num)));
       return `${rounded} мл`;
     }
     if (
@@ -3976,7 +3981,7 @@
 
     const ingsHtml = evalRes.list
       .map(({ ing, isWater, inPantryItem, inBasket, inCatalog, compat }) => {
-        const amountStr = formatScaledIngredient(ing.amount_per_one_portion, ing.unit, factor);
+        const amountStr = formatScaledIngredient(ing.amount_per_one_portion, ing.unit, factor, Boolean(r.scaleNote));
         let badgeHtml = '';
         let addBtnHtml = '';
         let rowClass = '';
@@ -4093,6 +4098,7 @@
 
       <section>
         <h3 class="recipe-section-title">Ингредиенты на ${factor} порц. (в чеке: ${evalRes.inBasketCount} из ${evalRes.nonPantryTotal})</h3>
+        ${r.scaleNote ? `<div class="recipe-ready-banner is-ok" style="margin-bottom:10px;">${escapeHtml(r.scaleNote)}</div>` : ''}
         <div class="recipe-ingredients-list">${ingsHtml}</div>
       </section>
 
@@ -4103,6 +4109,18 @@
     `;
   }
 
+  function findPlanItemByRecipeId(id) {
+    const rid = Number(id);
+    const preferred = getCookPlanTargetOwner();
+    const order = [preferred, 'me', 'her', 'shared'];
+    for (const key of order) {
+      const list = (state.cookingPlanByOwner && state.cookingPlanByOwner[key]) || [];
+      const hit = list.find((x) => Number(x.recipeId) === rid);
+      if (hit) return hit;
+    }
+    return null;
+  }
+
   async function openRecipeModal(id) {
     lastTriggerEl = document.activeElement;
     document.getElementById('recipeModalTitle').textContent = 'Загрузка рецепта...';
@@ -4110,20 +4128,50 @@
     recipeModalBody.innerHTML = '<div style="padding:24px;text-align:center;color:var(--text-secondary);">Загружаю шаги и фотографии...</div>';
     recipeModal.hidden = false;
 
-    try {
-      const resp = await fetch(`/api/recipes/${id}`, { cache: 'no-store' });
-      if (!resp.ok) throw new Error('Не удалось загрузить рецепт');
-      const detail = await resp.json();
+    const planItem = findPlanItemByRecipeId(id);
+    const applyDetail = (detail) => {
       recipeState.activeDetail = detail;
-      recipeState.detailPortions = 1;
+      recipeState.detailPortions = planItem ? Math.max(1, Number(planItem.portions) || 1) : 1;
       document.getElementById('recipeModalTitle').textContent = detail.title;
       document.getElementById('recipeModalBadges').innerHTML = [
         detail.main_category ? `<span class="recipe-cat-tag">${escapeHtml(detail.main_category)}</span>` : '',
         detail.subcategory ? `<span class="recipe-cat-tag">${escapeHtml(detail.subcategory)}</span>` : '',
+        planItem?.customScaled ? `<span class="fridge-tag">Под твою закупку · ${recipeState.detailPortions} порц.</span>` : '',
         detail.has_step_images ? `<span class="recipe-steps-tag">Пошаговые фото: ${detail.step_images_count}</span>` : ''
       ].join('');
       renderRecipeModalBody();
       document.getElementById('btnCloseRecipeModal')?.focus();
+    };
+
+    try {
+      if (planItem && planItem.customScaled && Array.isArray(planItem.cooking_steps) && planItem.cooking_steps.length > 0) {
+        applyDetail({
+          id: planItem.recipeId,
+          title: planItem.title,
+          recipe_url: planItem.recipe_url,
+          main_category: planItem.main_category,
+          subcategory: planItem.subcategory,
+          main_image_url: planItem.main_image_url,
+          kbzhu_per_100g: planItem.kbzhu_per_100g || {},
+          cost_per_portion: planItem.cost_per_portion,
+          max_portions: planItem.portions || 1,
+          scaleNote: planItem.scaleNote || '',
+          ingredients_per_one_portion: planItem.ingredients || [],
+          cooking_steps: planItem.cooking_steps,
+          has_step_images: planItem.has_step_images,
+          step_images_count: planItem.step_images_count || planItem.cooking_steps.length
+        });
+        return;
+      }
+
+      const resp = await fetch(`/api/recipes/${id}`, { cache: 'no-store' });
+      if (!resp.ok) throw new Error('Не удалось загрузить рецепт');
+      const detail = await resp.json();
+      if (planItem && planItem.customScaled && Array.isArray(planItem.ingredients) && planItem.ingredients.length > 0) {
+        detail.ingredients_per_one_portion = planItem.ingredients;
+        detail.scaleNote = planItem.scaleNote || '';
+      }
+      applyDetail(detail);
     } catch (err) {
       document.getElementById('recipeModalTitle').textContent = 'Ошибка загрузки рецепта';
       recipeModalBody.innerHTML = `<div style="padding:24px;color:#b91c1c;">${escapeHtml(err.message || 'Ошибка загрузки')}</div>`;

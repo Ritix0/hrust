@@ -5444,121 +5444,441 @@ window.STARTER_DATA = {
   starterCookingPlanByOwner: {
     me: [
       {
-            "uid": "starter-cook-4711-0",
-            "recipeId": 4711,
-            "title": "Подлива из куриного филе со сметаной",
-            "main_category": "Горячие блюда",
-            "subcategory": "Подлива",
-            "main_image_url": "https://img.povar.ru/main/35/c3/93/06/podliva_iz_kurinogo_file_so_smetanoi-397343.JPG",
-            "cost_per_portion": 98,
-            "portions": 3,
-            "day": 0,
-            "mealSlot": "dinner",
-            "cookMethod": "Заготовка Д1 (Сковородка) · греть в Д2",
-            "ingredients": [
-                  { "name": "Куриное филе", "amount_per_one_portion": 160, "unit": "г" },
-                  { "name": "Сметана", "amount_per_one_portion": 40, "unit": "г" },
-                  { "name": "Луковица", "amount_per_one_portion": 0.5, "unit": "шт." },
-                  { "name": "Зелень, соль и специи", "amount_per_one_portion": "", "unit": "по вкусу" },
-                  { "name": "Растительное масло", "amount_per_one_portion": "", "unit": "по вкусу" }
-            ],
-            "steps_count": 6,
-            "has_step_images": true,
-            "step_images_count": 6
+        "uid": "starter-cook-4711-0",
+        "recipeId": 4711,
+        "title": "Подлива из куриного филе со сметаной",
+        "main_category": "Горячие блюда",
+        "subcategory": "Подлива",
+        "main_image_url": "https://img.povar.ru/main/35/c3/93/06/podliva_iz_kurinogo_file_so_smetanoi-397343.JPG",
+        "recipe_url": "https://povar.ru/recipes/podliva_iz_kurinogo_file_so_smetanoi-55651.html",
+        "kbzhu_per_100g": {
+          "Калорийность": 148,
+          "Белки": 2,
+          "Жиры": 22,
+          "Углеводы": 2
+        },
+        "cost_per_portion": 98,
+        "portions": 2,
+        "day": 0,
+        "mealSlot": "dinner",
+        "cookMethod": "Заготовка Д1 (Сковородка) · на Д1 и Д2",
+        "customScaled": true,
+        "scaleNote": "Пересчитано пропорционально под твои 390 г филе (половина Д1 + половина Д2)",
+        "ingredients": [
+          {
+            "name": "Куриное филе",
+            "amount_per_one_portion": 195,
+            "unit": "г"
+          },
+          {
+            "name": "Сметана 18%",
+            "amount_per_one_portion": 60,
+            "unit": "г"
+          },
+          {
+            "name": "Лук репчатый",
+            "amount_per_one_portion": 70,
+            "unit": "г"
+          },
+          {
+            "name": "Зелень, соль и специи",
+            "amount_per_one_portion": "",
+            "unit": "по вкусу"
+          },
+          {
+            "name": "Масло для жарки",
+            "amount_per_one_portion": 9,
+            "unit": "г"
+          }
+        ],
+        "steps_count": 6,
+        "has_step_images": true,
+        "step_images_count": 6,
+        "cooking_steps": [
+          {
+            "step_number": 1,
+            "text": "1. На сковороду растительным маслом выложите нарезанное кубиками филе.",
+            "image_url": "https://img.povar.ru/steps/44/ed/a7/0f/podliva_iz_kurinogo_file_so_smetanoi-397335.JPG"
+          },
+          {
+            "step_number": 2,
+            "text": "2. На среднем огне, периодически помешивая, обжарьте.",
+            "image_url": "https://img.povar.ru/steps/90/1e/09/1b/podliva_iz_kurinogo_file_so_smetanoi-397336.JPG"
+          },
+          {
+            "step_number": 3,
+            "text": "3. Выложите измельченный лук и (по желанию) чеснок.",
+            "image_url": "https://img.povar.ru/steps/dd/39/0d/d3/podliva_iz_kurinogo_file_so_smetanoi-397337.JPG"
+          },
+          {
+            "step_number": 4,
+            "text": "4. Продолжайте обжаривать до готовности курочки и мягкости лука.",
+            "image_url": "https://img.povar.ru/steps/3d/56/35/f9/podliva_iz_kurinogo_file_so_smetanoi-397338.JPG"
+          },
+          {
+            "step_number": 5,
+            "text": "5. Добавьте сметану, перемешайте. При необходимости влейте немного воды или бульона.",
+            "image_url": "https://img.povar.ru/steps/3c/1a/6b/28/podliva_iz_kurinogo_file_so_smetanoi-397340.JPG"
+          },
+          {
+            "step_number": 6,
+            "text": "6. Тушите еще пару минут, после добавьте зелень и сразу же подавайте подливу к столу.\r\nПриятного аппетита!",
+            "image_url": "https://img.povar.ru/steps/0c/7b/16/f1/podliva_iz_kurinogo_file_so_smetanoi-397342.JPG"
+          }
+        ]
       },
       {
-            "uid": "starter-cook-2025-0",
-            "recipeId": 2025,
-            "title": "Рубленые куриные котлеты с сыром на сковороде",
-            "main_category": "Горячие блюда",
-            "subcategory": "Котлеты",
-            "main_image_url": "https://img.povar.ru/main/57/93/cf/1f/rublenie_kurinie_kotleti_s_sirom_na_skovorode-84622.jpg",
-            "cost_per_portion": 182,
-            "portions": 3,
-            "day": 0,
-            "mealSlot": "lunch",
-            "cookMethod": "Заготовка Д1 (Сковородка/Аэрогриль) · греть в Д2–Д3",
-            "ingredients": [
-                  { "name": "Куриная грудка", "amount_per_one_portion": 220, "unit": "г" },
-                  { "name": "Яйца", "amount_per_one_portion": 1, "unit": "шт." },
-                  { "name": "Твёрдый сыр", "amount_per_one_portion": 25, "unit": "г" },
-                  { "name": "Сметана", "amount_per_one_portion": 35, "unit": "г" },
-                  { "name": "Специи", "amount_per_one_portion": "", "unit": "по вкусу" }
-            ],
-            "steps_count": 4,
-            "has_step_images": true,
-            "step_images_count": 4
+        "uid": "starter-cook-2025-0",
+        "recipeId": 2025,
+        "title": "Рубленые куриные котлеты с сыром на сковороде",
+        "main_category": "Горячие блюда",
+        "subcategory": "Котлеты",
+        "main_image_url": "https://img.povar.ru/main/57/93/cf/1f/rublenie_kurinie_kotleti_s_sirom_na_skovorode-84622.jpg",
+        "recipe_url": "https://povar.ru/recipes/rublenye_kurinye_kotlety_s_syrom_na_skovorode-15184.html",
+        "kbzhu_per_100g": {
+          "Калорийность": 292,
+          "Белки": 14,
+          "Жиры": 25,
+          "Углеводы": 1
+        },
+        "cost_per_portion": 182,
+        "portions": 2,
+        "day": 0,
+        "mealSlot": "lunch",
+        "cookMethod": "Заготовка Д1 (Аэрогриль/Сковородка) · на Д2 и Д3",
+        "customScaled": true,
+        "scaleNote": "Пересчитано пропорционально под твои 424 г филе (обед Д2 и обед Д3)",
+        "ingredients": [
+          {
+            "name": "Куриное филе",
+            "amount_per_one_portion": 212,
+            "unit": "г"
+          },
+          {
+            "name": "Яйца",
+            "amount_per_one_portion": 1,
+            "unit": "шт."
+          },
+          {
+            "name": "Твёрдый сыр",
+            "amount_per_one_portion": 22.5,
+            "unit": "г"
+          },
+          {
+            "name": "Сметана 18%",
+            "amount_per_one_portion": 30,
+            "unit": "г"
+          },
+          {
+            "name": "Специи и соль",
+            "amount_per_one_portion": "",
+            "unit": "по вкусу"
+          }
+        ],
+        "steps_count": 4,
+        "has_step_images": true,
+        "step_images_count": 4,
+        "cooking_steps": [
+          {
+            "step_number": 1,
+            "text": "Мелко нарезаем грудки.",
+            "image_url": "https://img.povar.ru/steps/5f/e7/d4/c3/rublenie_kurinie_kotleti_s_sirom_na_skovorode-84616.jpg"
+          },
+          {
+            "step_number": 2,
+            "text": "Трем сыр. Затем в миске смешиваем курицу, яйца, сметану, сыр и специи.",
+            "image_url": "https://img.povar.ru/steps/27/46/8c/93/rublenie_kurinie_kotleti_s_sirom_na_skovorode-84617.jpg"
+          },
+          {
+            "step_number": 3,
+            "text": "Тщательно перемешав, формируем котлеты. На подогретой сковороде, в небольшом количестве растительного или оливкового масла, обжариваем их с обеих сторон до готовности (минуты по 2).",
+            "image_url": "https://img.povar.ru/steps/cb/8e/e4/45/rublenie_kurinie_kotleti_s_sirom_na_skovorode-84618.jpg"
+          },
+          {
+            "step_number": 4,
+            "text": "Готово! Даем котлетам остыть и подаем к столу с овощами, картофельным пюре или другим гарниром. Приятного аппетита)",
+            "image_url": "https://img.povar.ru/steps/32/24/0e/10/rublenie_kurinie_kotleti_s_sirom_na_skovorode-84619.jpg"
+          }
+        ]
       },
       {
-            "uid": "starter-cook-4485-2",
-            "recipeId": 4485,
-            "title": "Яичница-болтунья с помидорами",
-            "main_category": "Горячие блюда",
-            "subcategory": "Яичница",
-            "main_image_url": "https://img.povar.ru/main/a9/aa/81/75/yaichnica-boltunya_s_pomidorami-93122.jpg",
-            "cost_per_portion": 133,
-            "portions": 1,
-            "day": 2,
-            "mealSlot": "breakfast",
-            "cookMethod": "Быстро на сковороде · 5 мин",
-            "ingredients": [
-                  { "name": "Яйца", "amount_per_one_portion": 3, "unit": "шт." },
-                  { "name": "Растительное масло", "amount_per_one_portion": 2, "unit": "ч. л." },
-                  { "name": "Луковица", "amount_per_one_portion": 1, "unit": "шт." },
-                  { "name": "Помидоры", "amount_per_one_portion": 3, "unit": "шт." },
-                  { "name": "Соль, перец, специи", "amount_per_one_portion": "", "unit": "по вкусу" }
-            ],
-            "steps_count": 9,
-            "has_step_images": true,
-            "step_images_count": 9
+        "uid": "starter-cook-4485-2",
+        "recipeId": 4485,
+        "title": "Яичница-болтунья с помидорами",
+        "main_category": "Горячие блюда",
+        "subcategory": "Яичница",
+        "main_image_url": "https://img.povar.ru/main/a9/aa/81/75/yaichnica-boltunya_s_pomidorami-93122.jpg",
+        "recipe_url": "https://povar.ru/recipes/yaichnica-boltunya_s_pomidorami-16474.html",
+        "kbzhu_per_100g": {
+          "Калорийность": 73,
+          "Белки": 3,
+          "Жиры": 5,
+          "Углеводы": 4
+        },
+        "cost_per_portion": 123,
+        "portions": 1,
+        "day": 2,
+        "mealSlot": "breakfast",
+        "cookMethod": "Быстро на сковороде · 5 мин",
+        "customScaled": true,
+        "scaleNote": "Подогнано под твои продукты для завтрака Дня 2",
+        "ingredients": [
+          {
+            "name": "Яйца",
+            "amount_per_one_portion": 3,
+            "unit": "шт."
+          },
+          {
+            "name": "Томаты свежие",
+            "amount_per_one_portion": 130,
+            "unit": "г"
+          },
+          {
+            "name": "Лук репчатый",
+            "amount_per_one_portion": 60,
+            "unit": "г"
+          },
+          {
+            "name": "Масло сливочное",
+            "amount_per_one_portion": 10,
+            "unit": "г"
+          },
+          {
+            "name": "Зелень, соль и перец",
+            "amount_per_one_portion": "",
+            "unit": "по вкусу"
+          }
+        ],
+        "steps_count": 9,
+        "has_step_images": true,
+        "step_images_count": 9,
+        "cooking_steps": [
+          {
+            "step_number": 1,
+            "text": "Разбиваем яйца в мисочку, взбиваем их венчиком.",
+            "image_url": "https://img.povar.ru/steps/ff/a5/04/ec/yaichnica-boltunya_s_pomidorami-93108.jpg"
+          },
+          {
+            "step_number": 2,
+            "text": "Солим, перчим, добавляем специи.",
+            "image_url": "https://img.povar.ru/steps/53/be/0c/ca/yaichnica-boltunya_s_pomidorami-93109.jpg"
+          },
+          {
+            "step_number": 3,
+            "text": "Лук чистим и мелко шинкуем.",
+            "image_url": "https://img.povar.ru/steps/c5/6e/95/65/yaichnica-boltunya_s_pomidorami-93110.jpg"
+          },
+          {
+            "step_number": 4,
+            "text": "Помидоры разрезаем пополам, жидкость и семена извлекаем (их можно просто ложечкой съесть, вкусно кстати). Более жесткую часть помидоров (без жидкости и семян) нарезаем на мелкие кубики.",
+            "image_url": "https://img.povar.ru/steps/ed/31/2b/1c/yaichnica-boltunya_s_pomidorami-93111.jpg"
+          },
+          {
+            "step_number": 5,
+            "text": "В сковороде разогреваем немного растительного масла. Обжариваем в нем лук до прозрачности.",
+            "image_url": "https://img.povar.ru/steps/47/5e/53/93/yaichnica-boltunya_s_pomidorami-93112.jpg"
+          },
+          {
+            "step_number": 6,
+            "text": "Добавляем помидоры, жарим дальше.",
+            "image_url": "https://img.povar.ru/steps/af/c4/c7/91/yaichnica-boltunya_s_pomidorami-93114.jpg"
+          },
+          {
+            "step_number": 7,
+            "text": "Когда помидоры слегка размякнут, заливаем овощи яичной смесью.",
+            "image_url": "https://img.povar.ru/steps/95/5a/1e/ba/yaichnica-boltunya_s_pomidorami-93115.jpg"
+          },
+          {
+            "step_number": 8,
+            "text": "Жарим минуту-две. Когда яйца схватятся, начинаем перемешивать их лопаткой и жарим до готовности.",
+            "image_url": "https://img.povar.ru/steps/99/24/85/7c/yaichnica-boltunya_s_pomidorami-93116.jpg"
+          },
+          {
+            "step_number": 9,
+            "text": "Подаем немедленно. Приятного аппетита!",
+            "image_url": "https://img.povar.ru/steps/6d/0d/6a/01/yaichnica-boltunya_s_pomidorami-93117.jpg"
+          }
+        ]
       },
       {
-            "uid": "starter-cook-14334-3",
-            "recipeId": 14334,
-            "title": "Сэндвич с сыром и яйцом",
-            "main_category": "Закуски",
-            "subcategory": "Сэндвич",
-            "main_image_url": "https://img.povar.ru/main/a6/ab/0f/89/sendvich_s_sirom_i_yaicom-772961.jpeg",
-            "cost_per_portion": 65,
-            "portions": 2,
-            "day": 3,
-            "mealSlot": "breakfast",
-            "cookMethod": "Аэрогриль / сковородка · 3 мин",
-            "ingredients": [
-                  { "name": "Белый хлеб", "amount_per_one_portion": 3, "unit": "ломт." },
-                  { "name": "Яйцо", "amount_per_one_portion": 1.5, "unit": "шт." },
-                  { "name": "Сыр", "amount_per_one_portion": 35, "unit": "г" },
-                  { "name": "Масло сливочное", "amount_per_one_portion": 15, "unit": "г" },
-                  { "name": "Соль", "amount_per_one_portion": "", "unit": "по вкусу" }
-            ],
-            "steps_count": 8,
-            "has_step_images": true,
-            "step_images_count": 8
+        "uid": "starter-cook-14334-3",
+        "recipeId": 14334,
+        "title": "Сэндвич с сыром и яйцом",
+        "main_category": "Закуски",
+        "subcategory": "Сэндвич",
+        "main_image_url": "https://img.povar.ru/main/a6/ab/0f/89/sendvich_s_sirom_i_yaicom-772961.jpeg",
+        "recipe_url": "https://povar.ru/recipes/sendvich_s_syrom_i_yaicom-89869.html",
+        "kbzhu_per_100g": {},
+        "cost_per_portion": 100,
+        "portions": 1,
+        "day": 3,
+        "mealSlot": "breakfast",
+        "cookMethod": "Аэрогриль / сковородка · 3 мин",
+        "customScaled": true,
+        "scaleNote": "Подогнано под твой завтрак Дня 3",
+        "ingredients": [
+          {
+            "name": "Батон нарезной",
+            "amount_per_one_portion": 2,
+            "unit": "ломт."
+          },
+          {
+            "name": "Яйца",
+            "amount_per_one_portion": 3,
+            "unit": "шт."
+          },
+          {
+            "name": "Сыр Российский",
+            "amount_per_one_portion": 25,
+            "unit": "г"
+          },
+          {
+            "name": "Томаты свежие",
+            "amount_per_one_portion": 100,
+            "unit": "г"
+          },
+          {
+            "name": "Масло сливочное",
+            "amount_per_one_portion": 12,
+            "unit": "г"
+          },
+          {
+            "name": "Соль",
+            "amount_per_one_portion": "",
+            "unit": "по вкусу"
+          }
+        ],
+        "steps_count": 8,
+        "has_step_images": true,
+        "step_images_count": 8,
+        "cooking_steps": [
+          {
+            "step_number": 1,
+            "text": "Подготовьте все ингредиенты.",
+            "image_url": "https://img.povar.ru/steps/ed/62/6a/38/sendvich_s_sirom_i_yaicom-772910.JPG"
+          },
+          {
+            "step_number": 2,
+            "text": "Разогрейте сковороду с маслом и растопите в ней кусочек сливочного масла.",
+            "image_url": "https://img.povar.ru/steps/4a/c3/7e/95/sendvich_s_sirom_i_yaicom-772911.JPG"
+          },
+          {
+            "step_number": 3,
+            "text": "Разбейте яйцо, посолите и быстрыми движениями, при помощи лопатки, перемешайте его придавая ему форму, подходящую по размеру двух кусков хлеба.",
+            "image_url": "https://img.povar.ru/steps/55/12/b9/eb/sendvich_s_sirom_i_yaicom-772912.JPG"
+          },
+          {
+            "step_number": 4,
+            "text": "Сверху посыпьте яйцо тёртым сыром.",
+            "image_url": "https://img.povar.ru/steps/5e/ed/06/22/sendvich_s_sirom_i_yaicom-772913.JPG"
+          },
+          {
+            "step_number": 5,
+            "text": "Сразу же сверху выложите кусочки хлеба, я корки обрезала, но можете их оставить. Прижмите хлеб лопаткой.",
+            "image_url": "https://img.povar.ru/steps/ae/4a/2b/26/sendvich_s_sirom_i_yaicom-772914.JPG"
+          },
+          {
+            "step_number": 6,
+            "text": "Как только яйцо будет готово, а сыр расплавится, переверните хлеб яйцом вверх.",
+            "image_url": "https://img.povar.ru/steps/02/fb/62/ef/sendvich_s_sirom_i_yaicom-772915.JPG"
+          },
+          {
+            "step_number": 7,
+            "text": "Сверните сэндвич пополам как книжку и подрумяньте с двух сторон до хрустящей корочки.",
+            "image_url": "https://img.povar.ru/steps/71/3d/29/65/sendvich_s_sirom_i_yaicom-772916.JPG"
+          },
+          {
+            "step_number": 8,
+            "text": "Сэндвич с сыром и яйцом готов. Приятного аппетита!",
+            "image_url": "https://img.povar.ru/steps/08/16/be/b0/sendvich_s_sirom_i_yaicom-772917.jpeg"
+          }
+        ]
       },
       {
-            "uid": "starter-cook-11173-3",
-            "recipeId": 11173,
-            "title": "Салат \"Нежный\"",
-            "main_category": "Салаты",
-            "subcategory": "Салат Нежность",
-            "main_image_url": "https://img.povar.ru/main/b9/1a/ad/13/salat_quotnejniiquot-481601.jpg",
-            "cost_per_portion": 121,
-            "portions": 2,
-            "day": 3,
-            "mealSlot": "dinner",
-            "cookMethod": "Сборка 4 мин (из отварного филе и яиц)",
-            "ingredients": [
-                  { "name": "Куриное филе", "amount_per_one_portion": 160, "unit": "г" },
-                  { "name": "Яйцо", "amount_per_one_portion": 2, "unit": "шт." },
-                  { "name": "Сыр", "amount_per_one_portion": 35, "unit": "г" },
-                  { "name": "Майонез", "amount_per_one_portion": 20, "unit": "г" },
-                  { "name": "Соль", "amount_per_one_portion": "", "unit": "по вкусу" }
-            ],
-            "steps_count": 5,
-            "has_step_images": true,
-            "step_images_count": 5
+        "uid": "starter-cook-11173-3",
+        "recipeId": 11173,
+        "title": "Салат \"Нежный\"",
+        "main_category": "Салаты",
+        "subcategory": "Салат Нежность",
+        "main_image_url": "https://img.povar.ru/main/b9/1a/ad/13/salat_quotnejniiquot-481601.jpg",
+        "recipe_url": "https://povar.ru/recipes/salat_nejnyi-7624.html",
+        "kbzhu_per_100g": {
+          "Калорийность": 316,
+          "Белки": 28,
+          "Жиры": 16,
+          "Углеводы": 1
+        },
+        "cost_per_portion": 217,
+        "portions": 1,
+        "day": 3,
+        "mealSlot": "dinner",
+        "cookMethod": "Сборка 4 мин (из отварного филе и яиц)",
+        "customScaled": true,
+        "scaleNote": "Подогнано под оставшиеся 160 г отварного филе на ужин Дня 3",
+        "ingredients": [
+          {
+            "name": "Куриное филе (отварное)",
+            "amount_per_one_portion": 160,
+            "unit": "г"
+          },
+          {
+            "name": "Яйцо вкрутую",
+            "amount_per_one_portion": 1,
+            "unit": "шт."
+          },
+          {
+            "name": "Сыр Российский",
+            "amount_per_one_portion": 35,
+            "unit": "г"
+          },
+          {
+            "name": "Майонез Здрава",
+            "amount_per_one_portion": 25,
+            "unit": "г"
+          },
+          {
+            "name": "Сметана 18%",
+            "amount_per_one_portion": 35,
+            "unit": "г"
+          },
+          {
+            "name": "Соль",
+            "amount_per_one_portion": "",
+            "unit": "по вкусу"
+          }
+        ],
+        "steps_count": 5,
+        "has_step_images": true,
+        "step_images_count": 5,
+        "cooking_steps": [
+          {
+            "step_number": 1,
+            "text": "1. Приготовьте продукты для салата. Куриное филе отварите в соленой воде до готовности. Отварите вкрутую яйца, остудите и очистите от скорлупы. Приготовьте посуду для салата. У меня получилось три порции.",
+            "image_url": "https://img.povar.ru/steps/39/37/13/d8/salat_quotnejniiquot-481595.jpg"
+          },
+          {
+            "step_number": 2,
+            "text": "2. Все ингредиенты для салата нужно измельчить. Куриное филе порежьте кубиками, яйцо мелко-мелко, сыр натрите на квадратной терке. Приступаем к сборке салата. Первый слой - курица и майонез.",
+            "image_url": "https://img.povar.ru/steps/65/28/86/c2/salat_quotnejniiquot-481596.jpg"
+          },
+          {
+            "step_number": 3,
+            "text": "3. Второй слой - мелко рубленные ваерные яйца, легкая майонезная сеточка. Соль по желанию. Я не использовала, салат ведь должен быть нежный.",
+            "image_url": "https://img.povar.ru/steps/b5/b4/0a/f9/salat_quotnejniiquot-481598.jpg"
+          },
+          {
+            "step_number": 4,
+            "text": "4. Теперь слой сыра и майонезная сеточка, и так повторите еще раз все слои.",
+            "image_url": "https://img.povar.ru/steps/ac/05/d5/d5/salat_quotnejniiquot-481599.jpg"
+          },
+          {
+            "step_number": 5,
+            "text": "5. Салатик \"Нежный\" готов! Приятного аппетита!",
+            "image_url": "https://img.povar.ru/steps/fa/6d/53/47/salat_quotnejniiquot-481600.jpg"
+          }
+        ]
       }
-],
+    ],
     her: [],
     shared: []
   },
