@@ -3367,8 +3367,7 @@
       if (typeof hasLocalApi !== 'undefined' && hasLocalApi) {
         return `/api/recipe-img?u=${encodeURIComponent(urlStr)}`;
       }
-      const httpsUrl = urlStr.replace(/^http:\/\//i, 'https://');
-      return `https://wsrv.nl/?url=${encodeURIComponent(httpsUrl)}`;
+      return urlStr.replace(/^http:\/\//i, 'https://');
     }
     return urlStr;
   }
