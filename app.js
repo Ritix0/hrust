@@ -2047,15 +2047,14 @@
     if (lanCode) lanCode.textContent = lanUrl || 'запустите Открыть Хруст.cmd дома';
 
     let urlToShow = '';
+    const defaultPagesUrl = 'https://ritix0.github.io/hrust/?view=basket';
     if (isRemotePages) {
       const cleanPath = `${location.origin}${location.pathname.replace(/index\.html$/, '')}`;
       urlToShow = `${cleanPath}${cleanPath.endsWith('/') ? '' : '/'}?view=basket`;
     } else if (savedPagesUrl) {
       urlToShow = savedPagesUrl;
-    } else if (lanUrl) {
-      urlToShow = lanUrl;
     } else {
-      urlToShow = `${location.origin}/?view=basket`;
+      urlToShow = defaultPagesUrl;
     }
 
     const urlInput = document.getElementById('phoneUrlInput');
