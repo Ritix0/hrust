@@ -73,8 +73,30 @@
     return 'lunch';
   }
 
-  function migrateCookPlanNoOven(list, starterList = []) {
+  function migrateMealsV8(existingMeals, starterMeals = [], shouldUpgrade = false) {
+    if (!Array.isArray(existingMeals) || existingMeals.length === 0) {
+      return (starterMeals || []).map((m) => ({ ...m, items: (m.items || []).map((i) => ({ ...i })) }));
+    }
+    const hasDayLayout = existingMeals.some((m) => Number(m.day) > 0);
+    if (shouldUpgrade && !hasDayLayout && Array.isArray(starterMeals) && starterMeals.length > 0) {
+      return starterMeals.map((m) => ({ ...m, items: (m.items || []).map((i) => ({ ...i })) }));
+    }
+    return existingMeals;
+  }
+
+  function migrateCookPlanNoOven(list, starterList = [], shouldUpgrade = false) {
     if (!Array.isArray(list)) return starterList.map((x) => ({ ...x }));
+    if (shouldUpgrade && Array.isArray(starterList) && starterList.length > 0) {
+      const customItems = list.filter((item) => !String(item.uid || '').startsWith('starter-cook-'));
+      return [
+        ...starterList.map((x) => ({ ...x })),
+        ...customItems.map((x) => ({
+          ...x,
+          mealSlot: x.mealSlot || guessMealSlotFromTitle(x.title, x.main_category, x.subcategory),
+          cookMethod: x.cookMethod || 'Сковородка'
+        }))
+      ];
+    }
     const starterById = new Map((starterList || []).map((x) => [Number(x.recipeId), x]));
     return list.map((item) => {
       const rid = Number(item.recipeId);
@@ -94,7 +116,7 @@
     return {
       syncRev: 0,
       settings: {
-        starterSeedVersion: 7,
+        starterSeedVersion: 8,
         planDays: base.settings.planDays,
         budgets: { ...base.settings.budgets },
         mySharePercent: base.settings.mySharePercent,
@@ -193,6 +215,7 @@
       const needsSeedV5 = (parsed.settings?.starterSeedVersion || 0) < 5;
       const needsSeedV6 = (parsed.settings?.starterSeedVersion || 0) < 6;
       const needsSeedV7 = (parsed.settings?.starterSeedVersion || 0) < 7;
+      const needsSeedV8 = (parsed.settings?.starterSeedVersion || 0) < 8;
       const oldMeCartEmpty = Object.keys((parsed.carts && parsed.carts.me) || {}).length === 0;
       const oldMeCookEmpty = !parsed.cookingPlanByOwner || !Array.isArray(parsed.cookingPlanByOwner.me) || parsed.cookingPlanByOwner.me.length === 0;
       const oldMeMealsEmpty = !parsed.mealsByOwner || !Array.isArray(parsed.mealsByOwner.me) || parsed.mealsByOwner.me.every((m) => !m.items || m.items.length === 0);
@@ -242,13 +265,14 @@
         const defSubById = new Map(def.mealsByOwner.me.map((m) => [m.id, m.subtitle]));
         meMealsFinal = meMealsFinal.map((m) => (defSubById.has(m.id) ? { ...m, subtitle: defSubById.get(m.id) } : m));
       }
+      meMealsFinal = migrateMealsV8(meMealsFinal, def.mealsByOwner.me, needsSeedV8);
 
       const nextState = {
         syncRev: Number(parsed.syncRev) || 1,
         settings: {
           ...def.settings,
           ...(parsed.settings || {}),
-          starterSeedVersion: 7,
+          starterSeedVersion: 8,
           budgets: { ...def.settings.budgets, ...(parsed.settings && parsed.settings.budgets ? parsed.settings.budgets : {}) },
           ownerLabels: { ...DEFAULT_OWNER_LABELS, ...(parsed.settings && parsed.settings.ownerLabels ? parsed.settings.ownerLabels : {}) },
           targets: nextTargets
@@ -274,12 +298,12 @@
           me:
             needsSeedV2 && oldMeCookEmpty
               ? def.cookingPlanByOwner.me
-              : migrateCookPlanNoOven((parsed.cookingPlanByOwner && parsed.cookingPlanByOwner.me) || def.cookingPlanByOwner.me, def.cookingPlanByOwner.me),
+              : migrateCookPlanNoOven((parsed.cookingPlanByOwner && parsed.cookingPlanByOwner.me) || def.cookingPlanByOwner.me, def.cookingPlanByOwner.me, needsSeedV8),
           her: migrateCookPlanNoOven((parsed.cookingPlanByOwner && parsed.cookingPlanByOwner.her) || def.cookingPlanByOwner.her),
           shared: migrateCookPlanNoOven((parsed.cookingPlanByOwner && parsed.cookingPlanByOwner.shared) || def.cookingPlanByOwner.shared)
         }
       };
-      if (needsSeedV3 || needsSeedV4 || needsSeedV5 || needsSeedV6 || needsSeedV7) {
+      if (needsSeedV3 || needsSeedV4 || needsSeedV5 || needsSeedV6 || needsSeedV7 || needsSeedV8) {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(nextState)); } catch {}
       }
       return nextState;
@@ -438,8 +462,12 @@
         me: syncedMeals.me.map((m) => (defSubById.has(m.id) ? { ...m, subtitle: defSubById.get(m.id) } : m))
       };
     }
+    syncedMeals = {
+      ...syncedMeals,
+      me: migrateMealsV8(syncedMeals.me, def.mealsByOwner.me, remoteSeedVer < 8)
+    };
     const syncedCookPlan = {
-      me: migrateCookPlanNoOven(remote.cookingPlanByOwner?.me || def.cookingPlanByOwner.me, def.cookingPlanByOwner.me),
+      me: migrateCookPlanNoOven(remote.cookingPlanByOwner?.me || def.cookingPlanByOwner.me, def.cookingPlanByOwner.me, remoteSeedVer < 8),
       her: migrateCookPlanNoOven(remote.cookingPlanByOwner?.her || def.cookingPlanByOwner.her),
       shared: migrateCookPlanNoOven(remote.cookingPlanByOwner?.shared || def.cookingPlanByOwner.shared)
     };
@@ -448,7 +476,7 @@
       settings: {
         ...def.settings,
         ...(remote.settings || {}),
-        starterSeedVersion: 7,
+        starterSeedVersion: 8,
         budgets: { ...def.settings.budgets, ...(remote.settings?.budgets || {}) },
         ownerLabels: { ...DEFAULT_OWNER_LABELS, ...(remote.settings?.ownerLabels || {}) },
         targets: { ...def.settings.targets, ...(remote.settings?.targets || {}) }
@@ -1471,8 +1499,12 @@
     }
   }
 
-  function getMealSlotFromMealId(mealId = '', title = '') {
-    const raw = `${mealId} ${title}`.toLowerCase();
+  function getMealSlotFromMealId(mealOrId = '', title = '') {
+    if (mealOrId && typeof mealOrId === 'object') {
+      if (mealOrId.slot) return mealOrId.slot;
+      return getMealSlotFromMealId(mealOrId.id || '', mealOrId.title || '');
+    }
+    const raw = `${mealOrId} ${title}`.toLowerCase();
     if (raw.includes('breakfast') || raw.includes('завтрак')) return 'breakfast';
     if (raw.includes('lunch') || raw.includes('обед') || raw.includes('main')) return 'lunch';
     if (raw.includes('dinner') || raw.includes('ужин') || raw.includes('salad')) return 'dinner';
@@ -1480,114 +1512,224 @@
     return 'lunch';
   }
 
+  function isMealProductAvailable(product, owner) {
+    if (!product) return { ok: false, label: 'Нет в чеке' };
+    if (isProductInPantry(product.id) || findPantryMatchClient(product.name)) {
+      return { ok: true, label: 'Есть дома' };
+    }
+    const inOwnCart = Number(state.carts?.[owner]?.[product.id] || 0) > 0;
+    const inSharedCart = owner !== 'shared' && Number(state.carts?.shared?.[product.id] || 0) > 0;
+    const ownBought = Boolean(state.bought?.[owner]?.[product.id] || (owner !== 'shared' && state.bought?.shared?.[product.id]));
+    if (ownBought) return { ok: true, label: 'Куплено' };
+    if (inOwnCart || inSharedCart) return { ok: true, label: 'В чеке' };
+    const activeBasket = getActiveBasketProducts(owner);
+    const firstWord = String(product.name || '').trim().split(/\s+/)[0] || product.name;
+    const basketMatch =
+      findBestProductForIngredient(product.name, activeBasket, owner) ||
+      (firstWord && firstWord.length >= 3 ? findBestProductForIngredient(firstWord, activeBasket, owner) : null);
+    if (basketMatch) {
+      const matchBought = Boolean(state.bought?.[owner]?.[basketMatch.id] || state.bought?.shared?.[basketMatch.id]);
+      return { ok: true, label: matchBought ? 'Куплено (аналог)' : 'В чеке (аналог)' };
+    }
+    return { ok: false, label: 'Добавить или проверить дома' };
+  }
+
+  function buildMealCardHtml(meal, owner, cookList, calcRef) {
+    let mealCost = 0;
+    let mealWeight = 0;
+    let mealKcal = 0;
+    let mealP = 0;
+    let mealF = 0;
+    let mealC = 0;
+
+    const rowsHtml = (meal.items || [])
+      .map((item, idx) => {
+        const product = getProductById(item.productId);
+        if (!product) return '';
+        const grams = Number(item.grams) || 0;
+        const itemCost = product.weight > 0 ? (product.price / product.weight) * grams : 0;
+        const factor = grams / 100;
+
+        mealCost += itemCost;
+        mealWeight += grams;
+        mealKcal += (product.kcal100 || 0) * factor;
+        mealP += (product.protein100 || 0) * factor;
+        mealF += (product.fat100 || 0) * factor;
+        mealC += (product.carbs100 || 0) * factor;
+
+        const avail = isMealProductAvailable(product, owner);
+        const dotCls = avail.ok ? 'meal-item-owned-dot' : 'meal-item-owned-dot is-missing';
+
+        return `
+          <div class="meal-item-row">
+            <span class="meal-item-name-wrap" title="${escapeHtml(product.name)} · ${escapeHtml(avail.label)}">
+              <span class="${dotCls}" aria-hidden="true"></span>
+              <span class="meal-item-name">${escapeHtml(product.name)}</span>
+            </span>
+            <div class="meal-item-grams">
+              <input class="mono" type="number" min="5" max="2000" step="5" value="${grams}" data-meal-id="${escapeHtml(meal.id)}" data-item-idx="${idx}" aria-label="Граммы для ${escapeHtml(product.name)}">
+              <span style="font-size:12px;color:var(--text-muted)">г</span>
+            </div>
+            <span class="meal-item-cost mono">${formatRubDecimal(itemCost)}</span>
+            <button class="icon-btn" style="width:28px;height:28px" type="button" data-action="remove-meal-item" data-meal-id="${escapeHtml(meal.id)}" data-item-idx="${idx}" title="Убрать ингредиент" aria-label="Убрать ингредиент">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                <path d="M18 6 6 18M6 6l12 12"/>
+              </svg>
+            </button>
+          </div>
+        `;
+      })
+      .join('');
+
+    if (calcRef) {
+      calcRef.cost += mealCost;
+      calcRef.weight += mealWeight;
+      calcRef.kcal += mealKcal;
+      calcRef.protein += mealP;
+      calcRef.fat += mealF;
+      calcRef.carbs += mealC;
+    }
+
+    const slotKey = getMealSlotFromMealId(meal);
+    const mealDay = Number(meal.day) || 0;
+    const linkedRecipes = cookList.filter((c) => {
+      const cSlot = c.mealSlot || guessMealSlotFromTitle(c.title, c.main_category, c.subcategory);
+      if (cSlot !== slotKey) return false;
+      if (mealDay > 0) {
+        const cDay = Number(c.day) || 0;
+        return cDay === mealDay || cDay === 0;
+      }
+      return true;
+    });
+
+    const linkedHtml = linkedRecipes.length
+      ? `<div class="meal-recipes-strip">${linkedRecipes
+          .map((rec) => {
+            const dayStr = Number(rec.day) === 0 ? 'на 3 дн.' : `День ${rec.day}`;
+            const methodStr = rec.cookMethod ? `${rec.cookMethod} · ` : '';
+            return `<button class="meal-recipe-pill" type="button" data-open-recipe="${rec.recipeId}" title="Открыть рецепт «${escapeHtml(rec.title)}»">
+              <span class="meal-recipe-pill-title">${escapeHtml(rec.title)}</span>
+              <span class="meal-recipe-pill-meta">${escapeHtml(methodStr)}${escapeHtml(dayStr)} →</span>
+            </button>`;
+          })
+          .join('')}</div>`
+      : '';
+
+    return `
+      <article class="meal-card">
+        <div class="meal-header">
+          <div>
+            <h3 class="meal-title">${escapeHtml(meal.title)}</h3>
+            <p class="meal-subtitle">${escapeHtml(meal.subtitle)}</p>
+          </div>
+          <div class="meal-cost mono">${formatRub(mealCost)}</div>
+        </div>
+
+        ${linkedHtml}
+
+        <div class="meal-items">
+          ${rowsHtml || '<div class="empty-state" style="padding:12px 0">Пока нет ингредиентов</div>'}
+        </div>
+
+        <div class="meal-footer">
+          <div class="meal-macros mono">
+            ${formatGrams(mealWeight)} · ${Math.round(mealKcal)} ккал · Б ${Math.round(mealP)} · Ж ${Math.round(mealF)} · У ${Math.round(mealC)}
+          </div>
+          <button class="btn btn-secondary btn-sm" type="button" data-action="open-meal-add" data-meal-id="${escapeHtml(meal.id)}">
+            + Ингредиент
+          </button>
+        </div>
+      </article>
+    `;
+  }
+
   function renderPlanner() {
     const grid = document.getElementById('mealsGrid');
     const owner = ui.plannerOwner;
     const meals = state.mealsByOwner[owner] || [];
     const cookList = (state.cookingPlanByOwner && state.cookingPlanByOwner[owner]) || [];
+    const dailyBudget = Number(state.settings.budgets?.[owner]) || 600;
 
     document.getElementById('plannerTitle').textContent = `Что готовить на ${state.settings.planDays} дн.: ${getOwnerLabel(owner)}`;
     renderCookingPlan();
 
-    let dayCost = 0;
-    let dayWeight = 0;
-    let dayKcal = 0;
-    let dayProtein = 0;
+    const hasDayStructure = meals.some((m) => Number(m.day) > 0);
+    const totalCalc = { cost: 0, weight: 0, kcal: 0, protein: 0, fat: 0, carbs: 0 };
 
-    grid.innerHTML = meals
-      .map((meal) => {
-        let mealCost = 0;
-        let mealWeight = 0;
-        let mealKcal = 0;
-        let mealP = 0;
-        let mealF = 0;
-        let mealC = 0;
+    if (!hasDayStructure) {
+      const cardsHtml = meals.map((meal) => buildMealCardHtml(meal, owner, cookList, totalCalc)).join('');
+      grid.innerHTML = `<div class="meals-grid">${cardsHtml}</div>`;
+    } else {
+      const dayNums = Array.from(new Set(meals.map((m) => Number(m.day) || 0))).sort((a, b) => a - b);
+      const selectedFilter = String(ui.cookingDayFilter || 'all');
+      const daysToShow =
+        selectedFilter === 'all' || selectedFilter === '0'
+          ? dayNums
+          : dayNums.filter((d) => String(d) === selectedFilter);
 
-        const rowsHtml = meal.items
-          .map((item, idx) => {
-            const product = getProductById(item.productId);
-            if (!product) return '';
-            const grams = Number(item.grams) || 0;
-            const itemCost = product.weight > 0 ? (product.price / product.weight) * grams : 0;
-            const factor = grams / 100;
+      const DAY_DESCRIPTIONS = {
+        1: 'Старт с сегодняшнего вечера — утром и днём уже были допы, вечером готовим ужин и перекус',
+        2: 'Полный день (4 приёма пищи) — сытное меню из свежей закупки без духовки',
+        3: 'Полный день (4 приёма пищи) — доедаем свежее филе и овощи, остальное уходит в запас'
+      };
 
-            mealCost += itemCost;
-            mealWeight += grams;
-            mealKcal += (product.kcal100 || 0) * factor;
-            mealP += (product.protein100 || 0) * factor;
-            mealF += (product.fat100 || 0) * factor;
-            mealC += (product.carbs100 || 0) * factor;
+      grid.innerHTML = (daysToShow.length ? daysToShow : dayNums)
+        .map((dayNum) => {
+          const dayMeals = meals.filter((m) => (Number(m.day) || 0) === dayNum);
+          const dayCalc = { cost: 0, weight: 0, kcal: 0, protein: 0, fat: 0, carbs: 0 };
+          const cardsHtml = dayMeals.map((m) => buildMealCardHtml(m, owner, cookList, dayCalc)).join('');
 
-            return `
-              <div class="meal-item-row">
-                <span class="meal-item-name" title="${escapeHtml(product.name)}">${escapeHtml(product.name)}</span>
-                <div class="meal-item-grams">
-                  <input class="mono" type="number" min="5" max="2000" step="5" value="${grams}" data-meal-id="${escapeHtml(meal.id)}" data-item-idx="${idx}" aria-label="Граммы для ${escapeHtml(product.name)}">
-                  <span style="font-size:12px;color:var(--text-muted)">г</span>
+          totalCalc.cost += dayCalc.cost;
+          totalCalc.weight += dayCalc.weight;
+          totalCalc.kcal += dayCalc.kcal;
+          totalCalc.protein += dayCalc.protein;
+
+          const dayTitle =
+            dayNum === 1 && owner === 'me'
+              ? 'День 1 · Сегодня (с вечера)'
+              : dayNum > 0
+              ? `День ${dayNum} · Полный день`
+              : 'Общие блюда';
+          const dayNote = owner === 'me' ? DAY_DESCRIPTIONS[dayNum] || '' : '';
+          const overBudget = dayCalc.cost > dailyBudget;
+          const badgeText = overBudget
+            ? `Выше лимита ${formatRub(dailyBudget)}`
+            : `В лимите до ${formatRub(dailyBudget)}`;
+
+          return `
+            <section class="planner-day-group" data-planner-day="${dayNum}">
+              <div class="planner-day-header">
+                <div class="planner-day-header-left">
+                  <div class="planner-day-title-row">
+                    <h3 class="planner-day-title">${escapeHtml(dayTitle)}</h3>
+                    ${dayNum > 0 ? `<span class="planner-day-badge ${overBudget ? 'is-over' : ''}">${escapeHtml(badgeText)}</span>` : ''}
+                  </div>
+                  ${dayNote ? `<p class="planner-day-note">${escapeHtml(dayNote)}</p>` : ''}
                 </div>
-                <span class="meal-item-cost mono">${formatRubDecimal(itemCost)}</span>
-                <button class="icon-btn" style="width:28px;height:28px" type="button" data-action="remove-meal-item" data-meal-id="${escapeHtml(meal.id)}" data-item-idx="${idx}" title="Убрать ингредиент" aria-label="Убрать ингредиент">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-                    <path d="M18 6 6 18M6 6l12 12"/>
-                  </svg>
-                </button>
+                <div class="planner-day-stats mono">
+                  <span><strong>${formatRub(dayCalc.cost)}</strong></span>
+                  <span>·</span>
+                  <span><strong>${Math.round(dayCalc.kcal)} ккал</strong></span>
+                  <span>·</span>
+                  <span>Б ${Math.round(dayCalc.protein)} · Ж ${Math.round(dayCalc.fat)} · У ${Math.round(dayCalc.carbs)}</span>
+                </div>
               </div>
-            `;
-          })
-          .join('');
+              <div class="meals-grid">${cardsHtml}</div>
+            </section>
+          `;
+        })
+        .join('');
+    }
 
-        dayCost += mealCost;
-        dayWeight += mealWeight;
-        dayKcal += mealKcal;
-        dayProtein += mealP;
+    const costLabelEl = document.getElementById('plannerTotalCostLabel');
+    const macrosLabelEl = document.getElementById('plannerTotalMacrosLabel');
+    const isSingleDay = ['1', '2', '3'].includes(String(ui.cookingDayFilter));
+    if (costLabelEl) costLabelEl.textContent = isSingleDay ? `День ${ui.cookingDayFilter}: цена` : 'За выбранные дни';
+    if (macrosLabelEl) macrosLabelEl.textContent = isSingleDay ? `День ${ui.cookingDayFilter}: КБЖУ` : 'Всего ккал · Б';
 
-        const slotKey = getMealSlotFromMealId(meal.id, meal.title);
-        const linkedRecipes = cookList.filter((c) => (c.mealSlot || guessMealSlotFromTitle(c.title, c.main_category, c.subcategory)) === slotKey);
-        const linkedHtml = linkedRecipes.length
-          ? `<div class="meal-recipes-strip">${linkedRecipes
-              .map((rec) => {
-                const dayStr = Number(rec.day) === 0 ? 'на 3 дн.' : `День ${rec.day}`;
-                const methodStr = rec.cookMethod ? `${rec.cookMethod} · ` : '';
-                return `<button class="meal-recipe-pill" type="button" data-open-recipe="${rec.recipeId}" title="Открыть рецепт «${escapeHtml(rec.title)}»">
-                  <span class="meal-recipe-pill-title">${escapeHtml(rec.title)}</span>
-                  <span class="meal-recipe-pill-meta">${escapeHtml(methodStr)}${escapeHtml(dayStr)} →</span>
-                </button>`;
-              })
-              .join('')}</div>`
-          : '';
-
-        return `
-          <article class="meal-card">
-            <div class="meal-header">
-              <div>
-                <h3 class="meal-title">${escapeHtml(meal.title)}</h3>
-                <p class="meal-subtitle">${escapeHtml(meal.subtitle)}</p>
-              </div>
-              <div class="meal-cost mono">${formatRub(mealCost)}</div>
-            </div>
-
-            ${linkedHtml}
-
-            <div class="meal-items">
-              ${rowsHtml || '<div class="empty-state" style="padding:12px 0">Пока нет ингредиентов</div>'}
-            </div>
-
-            <div class="meal-footer">
-              <div class="meal-macros mono">
-                ${formatGrams(mealWeight)} · ${Math.round(mealKcal)} ккал · Б ${Math.round(mealP)} · Ж ${Math.round(mealF)} · У ${Math.round(mealC)}
-              </div>
-              <button class="btn btn-secondary btn-sm" type="button" data-action="open-meal-add" data-meal-id="${escapeHtml(meal.id)}">
-                + Ингредиент
-              </button>
-            </div>
-          </article>
-        `;
-      })
-      .join('');
-
-    document.getElementById('plannerTotalCost').textContent = formatRub(dayCost);
-    document.getElementById('plannerTotalWeight').textContent = formatGrams(dayWeight);
-    document.getElementById('plannerTotalMacros').textContent = `${Math.round(dayKcal)} ккал · Б ${Math.round(dayProtein)} г`;
+    document.getElementById('plannerTotalCost').textContent = formatRub(totalCalc.cost);
+    document.getElementById('plannerTotalWeight').textContent = formatGrams(totalCalc.weight);
+    document.getElementById('plannerTotalMacros').textContent = `${Math.round(totalCalc.kcal)} ккал · Б ${Math.round(totalCalc.protein)} г`;
   }
 
   function renderPrefsBanner() {
@@ -3050,10 +3192,15 @@
     const items = (state.cookingPlanByOwner && state.cookingPlanByOwner[owner]) || [];
     const days = Math.max(1, Math.min(14, Number(state.settings.planDays) || 3));
 
-    const dayTabs = [{ id: 'all', label: `Все (${items.length})` }, { id: '0', label: `Заготовка на ${days} дн.` }];
+    const dayTabs = [{ id: 'all', label: `Все ${days} дня` }];
+    const prepCnt = items.filter((x) => Number(x.day) === 0).length;
     for (let d = 1; d <= days; d++) {
       const cnt = items.filter((x) => Number(x.day) === d).length;
-      dayTabs.push({ id: String(d), label: `День ${d}${cnt > 0 ? ` (${cnt})` : ''}` });
+      const dayLabel = d === 1 && owner === 'me' ? 'День 1 · Сегодня вечер' : `День ${d}`;
+      dayTabs.push({ id: String(d), label: `${dayLabel}${cnt > 0 ? ` (${cnt})` : ''}` });
+    }
+    if (prepCnt > 0) {
+      dayTabs.push({ id: '0', label: `Заготовка (${prepCnt})` });
     }
     pillsEl.innerHTML = dayTabs
       .map(
@@ -3061,6 +3208,16 @@
           `<button class="subcat-pill ${String(ui.cookingDayFilter) === t.id ? 'is-active' : ''}" data-cook-day="${t.id}" type="button">${escapeHtml(t.label)}</button>`
       )
       .join('');
+
+    const headingEl = document.getElementById('cookingPlanRecipesHeading');
+    if (headingEl) {
+      headingEl.textContent =
+        ui.cookingDayFilter === 'all'
+          ? `Рецепты на все ${days} дня (${items.length})`
+          : ui.cookingDayFilter === '0'
+          ? 'Заготовка на несколько дней'
+          : `Рецепты на День ${ui.cookingDayFilter}`;
+    }
 
     const visible =
       ui.cookingDayFilter === 'all' ? items : items.filter((x) => String(x.day ?? 0) === String(ui.cookingDayFilter));
@@ -3656,7 +3813,7 @@
     const btn = e.target.closest('[data-cook-day]');
     if (!btn) return;
     ui.cookingDayFilter = btn.dataset.cookDay;
-    renderCookingPlan();
+    renderPlanner();
   });
 
   document.getElementById('cookingPlanGrid')?.addEventListener('click', (e) => {

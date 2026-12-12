@@ -331,18 +331,18 @@
         </section>
       </section>
 
-      <!-- Вкладка 3: Что готовить на 3 дня + Рацион по тарелкам -->
+      <!-- Вкладка 3: Что готовить на 3 дня + Рацион по дням -->
       <section class="view-section" id="view-planner">
         <div class="planner-summary-bar">
           <div>
             <h2 class="panel-title" id="plannerTitle">Что готовить на 3 дня</h2>
-            <p class="panel-subtitle" id="cookingPlanSubtitle">Добавляйте блюда из «Рецептов», настраивайте день и порции — недостающие продукты можно в один клик отправить в чек</p>
+            <p class="panel-subtitle" id="cookingPlanSubtitle">Рацион на каждый день из твоей закупки (сковородка, кастрюля и аэрогриль, без духовки) · нажимай на любой рецепт, чтобы открыть шаги</p>
           </div>
           <div class="planner-controls">
             <div class="bucket-pills" id="plannerOwnerPills"></div>
             <div class="planner-day-totals">
               <div class="planner-total-pill">
-                <span class="meta-label">Цена дня</span>
+                <span class="meta-label" id="plannerTotalCostLabel">Цена плана</span>
                 <span class="mono" id="plannerTotalCost">0 ₽</span>
               </div>
               <div class="planner-total-pill">
@@ -350,30 +350,30 @@
                 <span class="mono" id="plannerTotalWeight">0 г</span>
               </div>
               <div class="planner-total-pill">
-                <span class="meta-label">КБЖУ</span>
+                <span class="meta-label" id="plannerTotalMacrosLabel">КБЖУ</span>
                 <span class="mono" id="plannerTotalMacros">0 ккал · Б 0</span>
               </div>
             </div>
           </div>
         </div>
 
-        <section class="cooking-plan-section" id="cookingPlanSection" aria-label="Запланированные блюда из рецептов">
-          <div class="cooking-plan-toolbar">
-            <div class="subcat-pills-row" id="cookingDayPills"></div>
-            <div class="cooking-plan-actions">
-              <button class="btn btn-secondary btn-sm" id="btnAddAllMissingToBasket" type="button">Добавить недостающие в чек</button>
-              <button class="btn btn-primary btn-sm" id="btnGoToRecipes" type="button">+ Подобрать рецепт</button>
-            </div>
+        <div class="planner-day-tabs-bar">
+          <div class="subcat-pills-row" id="cookingDayPills"></div>
+          <div class="cooking-plan-actions">
+            <button class="btn btn-secondary btn-sm" id="btnAddAllMissingToBasket" type="button">Добавить недостающие в чек</button>
+            <button class="btn btn-primary btn-sm" id="btnGoToRecipes" type="button">+ Подобрать рецепт</button>
+          </div>
+        </div>
+
+        <div class="meals-grid-wrap" id="mealsGrid"></div>
+
+        <section class="cooking-plan-section" id="cookingPlanSection" aria-label="Рецепты по выбранным дням">
+          <div class="planner-section-divider" style="margin-top:0;margin-bottom:12px;">
+            <h3 class="panel-title" style="font-size:16px;" id="cookingPlanRecipesHeading">Рецепты для этих дней</h3>
+            <p class="panel-subtitle">Меняй день или количество порций прямо в карточке — недостающие ингредиенты можно сразу добавить в чек</p>
           </div>
           <div class="cooking-plan-grid" id="cookingPlanGrid"></div>
         </section>
-
-        <div class="planner-section-divider">
-          <h3 class="panel-title" style="font-size:16px;">Расписание по приемам пищи (Завтрак / Обед / Ужин / Перекус)</h3>
-          <p class="panel-subtitle">В каждой карточке сразу видны привязанные рецепты, техника готовки и точные граммовки продуктов на день</p>
-        </div>
-
-        <div class="meals-grid" id="mealsGrid"></div>
       </section>
 
       <!-- Вкладка 4: Рецепты с фильтрами и пошаговыми фото -->

@@ -5444,7 +5444,50 @@ window.STARTER_DATA = {
   starterCookingPlanByOwner: {
     me: [
       {
-            "uid": "starter-cook-4485-1",
+            "uid": "starter-cook-4711-1",
+            "recipeId": 4711,
+            "title": "Подлива из куриного филе со сметаной",
+            "main_category": "Горячие блюда",
+            "subcategory": "Подлива",
+            "main_image_url": "https://img.povar.ru/main/35/c3/93/06/podliva_iz_kurinogo_file_so_smetanoi-397343.JPG",
+            "cost_per_portion": 98,
+            "portions": 2,
+            "day": 1,
+            "mealSlot": "dinner",
+            "cookMethod": "Сковородка",
+            "ingredients": [
+                  {
+                        "name": "Куриное филе",
+                        "amount_per_one_portion": 160,
+                        "unit": "грамм"
+                  },
+                  {
+                        "name": "Сметана",
+                        "amount_per_one_portion": 40,
+                        "unit": "грамм"
+                  },
+                  {
+                        "name": "Луковица",
+                        "amount_per_one_portion": 0.27,
+                        "unit": "штука"
+                  },
+                  {
+                        "name": "Зелень, соль и специи",
+                        "amount_per_one_portion": "",
+                        "unit": "По вкусу"
+                  },
+                  {
+                        "name": "Растительное масло",
+                        "amount_per_one_portion": "",
+                        "unit": "По вкусу"
+                  }
+            ],
+            "steps_count": 6,
+            "has_step_images": true,
+            "step_images_count": 6
+      },
+      {
+            "uid": "starter-cook-4485-2",
             "recipeId": 4485,
             "title": "Яичница-болтунья с помидорами",
             "main_category": "Горячие блюда",
@@ -5452,7 +5495,7 @@ window.STARTER_DATA = {
             "main_image_url": "https://img.povar.ru/main/a9/aa/81/75/yaichnica-boltunya_s_pomidorami-93122.jpg",
             "cost_per_portion": 133,
             "portions": 1,
-            "day": 1,
+            "day": 2,
             "mealSlot": "breakfast",
             "cookMethod": "Сковородка",
             "ingredients": [
@@ -5487,58 +5530,15 @@ window.STARTER_DATA = {
             "step_images_count": 9
       },
       {
-            "uid": "starter-cook-14334-2",
-            "recipeId": 14334,
-            "title": "Сэндвич с сыром и яйцом",
-            "main_category": "Закуски",
-            "subcategory": "Сэндвич",
-            "main_image_url": "https://img.povar.ru/main/a6/ab/0f/89/sendvich_s_sirom_i_yaicom-772961.jpeg",
-            "cost_per_portion": 65,
-            "portions": 2,
-            "day": 2,
-            "mealSlot": "breakfast",
-            "cookMethod": "Сковородка / Аэрогриль",
-            "ingredients": [
-                  {
-                        "name": "Белый хлеб",
-                        "amount_per_one_portion": 3.2,
-                        "unit": "ломтика"
-                  },
-                  {
-                        "name": "Яйцо",
-                        "amount_per_one_portion": 1.6,
-                        "unit": "штука"
-                  },
-                  {
-                        "name": "Сыр",
-                        "amount_per_one_portion": 48,
-                        "unit": "грамм"
-                  },
-                  {
-                        "name": "Масло сливочное",
-                        "amount_per_one_portion": 16,
-                        "unit": "грамм"
-                  },
-                  {
-                        "name": "Соль",
-                        "amount_per_one_portion": "",
-                        "unit": "По вкусу"
-                  }
-            ],
-            "steps_count": 8,
-            "has_step_images": true,
-            "step_images_count": 8
-      },
-      {
-            "uid": "starter-cook-8679-1",
+            "uid": "starter-cook-8679-2",
             "recipeId": 8679,
             "title": "Мясо по-французски в сковороде",
             "main_category": "Горячие блюда",
             "subcategory": "Мясо по-французски",
             "main_image_url": "https://img.povar.ru/main/ff/51/7e/ba/myaso_po-francuzski_v_skovorode-239059.jpg",
             "cost_per_portion": 255,
-            "portions": 3,
-            "day": 1,
+            "portions": 2,
+            "day": 2,
             "mealSlot": "lunch",
             "cookMethod": "Сковородка",
             "ingredients": [
@@ -5583,80 +5583,32 @@ window.STARTER_DATA = {
             "step_images_count": 9
       },
       {
-            "uid": "starter-cook-2025-3",
-            "recipeId": 2025,
-            "title": "Рубленые куриные котлеты с сыром на сковороде",
-            "main_category": "Горячие блюда",
-            "subcategory": "Котлеты",
-            "main_image_url": "https://img.povar.ru/main/57/93/cf/1f/rublenie_kurinie_kotleti_s_sirom_na_skovorode-84622.jpg",
-            "cost_per_portion": 736,
-            "portions": 2,
-            "day": 3,
+            "uid": "starter-cook-11165-2",
+            "recipeId": 11165,
+            "title": "Салат \"Нежность\" из огурцов",
+            "main_category": "Салаты",
+            "subcategory": "Салат Нежность",
+            "main_image_url": "https://img.povar.ru/main/46/1c/d0/48/salat_quotnejnostquot_iz_ogurcov-380188.jpg",
+            "cost_per_portion": 55,
+            "portions": 1,
+            "day": 2,
             "mealSlot": "lunch",
-            "cookMethod": "Сковородка / Аэрогриль",
+            "cookMethod": "Без плиты",
             "ingredients": [
                   {
-                        "name": "Куриная грудка",
-                        "amount_per_one_portion": 0.33,
-                        "unit": "кг"
-                  },
-                  {
-                        "name": "Яйца",
-                        "amount_per_one_portion": 0.67,
+                        "name": "Огурец",
+                        "amount_per_one_portion": 2,
                         "unit": "штуки"
-                  },
-                  {
-                        "name": "Твёрдый сыр",
-                        "amount_per_one_portion": 33.33,
-                        "unit": "грамм"
                   },
                   {
                         "name": "Сметана",
-                        "amount_per_one_portion": 33.33,
-                        "unit": "грамм"
-                  },
-                  {
-                        "name": "Специи",
-                        "amount_per_one_portion": "",
-                        "unit": "По вкусу"
-                  }
-            ],
-            "steps_count": 4,
-            "has_step_images": true,
-            "step_images_count": 4
-      },
-      {
-            "uid": "starter-cook-11173-0",
-            "recipeId": 11173,
-            "title": "Салат \"Нежный\"",
-            "main_category": "Салаты",
-            "subcategory": "Салат Нежность",
-            "main_image_url": "https://img.povar.ru/main/b9/1a/ad/13/salat_quotnejniiquot-481601.jpg",
-            "cost_per_portion": 121,
-            "portions": 3,
-            "day": 0,
-            "mealSlot": "dinner",
-            "cookMethod": "Кастрюля (заготовка)",
-            "ingredients": [
-                  {
-                        "name": "Куриное филе",
-                        "amount_per_one_portion": 0.56,
-                        "unit": "штука"
-                  },
-                  {
-                        "name": "Яйцо",
-                        "amount_per_one_portion": 1.67,
-                        "unit": "штуки"
-                  },
-                  {
-                        "name": "Сыр",
-                        "amount_per_one_portion": 83.33,
-                        "unit": "грамм"
-                  },
-                  {
-                        "name": "Майонез",
-                        "amount_per_one_portion": 1.67,
+                        "amount_per_one_portion": 2,
                         "unit": "ст. ложки"
+                  },
+                  {
+                        "name": "Укроп свежий",
+                        "amount_per_one_portion": 15,
+                        "unit": "грамм"
                   },
                   {
                         "name": "Соль",
@@ -5664,9 +5616,9 @@ window.STARTER_DATA = {
                         "unit": "По вкусу"
                   }
             ],
-            "steps_count": 5,
+            "steps_count": 3,
             "has_step_images": true,
-            "step_images_count": 5
+            "step_images_count": 3
       },
       {
             "uid": "starter-cook-154-2",
@@ -5676,29 +5628,29 @@ window.STARTER_DATA = {
             "subcategory": "Спагетти",
             "main_image_url": "https://img.povar.ru/main/23/f5/1a/0e/makaroni_s_sirom_i_smetanoi-775473.jpg",
             "cost_per_portion": 72,
-            "portions": 2,
+            "portions": 1,
             "day": 2,
             "mealSlot": "dinner",
             "cookMethod": "Кастрюля",
             "ingredients": [
                   {
                         "name": "Спагетти",
-                        "amount_per_one_portion": 98.77,
+                        "amount_per_one_portion": 100,
                         "unit": "грамм"
                   },
                   {
                         "name": "Сметана",
-                        "amount_per_one_portion": 3.46,
-                        "unit": "ст. ложек"
+                        "amount_per_one_portion": 3,
+                        "unit": "ст. ложки"
                   },
                   {
                         "name": "Сыр твердый",
-                        "amount_per_one_portion": 49.38,
+                        "amount_per_one_portion": 25,
                         "unit": "грамм"
                   },
                   {
                         "name": "Петрушка",
-                        "amount_per_one_portion": 9.88,
+                        "amount_per_one_portion": 15,
                         "unit": "грамм"
                   },
                   {
@@ -5715,6 +5667,178 @@ window.STARTER_DATA = {
             "steps_count": 6,
             "has_step_images": true,
             "step_images_count": 6
+      },
+      {
+            "uid": "starter-cook-3239-2",
+            "recipeId": 3239,
+            "title": "Отбивные из куриного филе на сковороде",
+            "main_category": "Горячие блюда",
+            "subcategory": "Отбивные",
+            "main_image_url": "https://img.povar.ru/main/1a/8a/6b/8e/otbivnie_iz_kurinogo_file_na_skovorode-63595.jpg",
+            "cost_per_portion": 219,
+            "portions": 1,
+            "day": 2,
+            "mealSlot": "dinner",
+            "cookMethod": "Сковородка",
+            "ingredients": [
+                  {
+                        "name": "Яйцо",
+                        "amount_per_one_portion": 1,
+                        "unit": "штука"
+                  },
+                  {
+                        "name": "Куриное филе",
+                        "amount_per_one_portion": 160,
+                        "unit": "грамм"
+                  },
+                  {
+                        "name": "Растительное масло",
+                        "amount_per_one_portion": 10,
+                        "unit": "мл"
+                  },
+                  {
+                        "name": "Соль",
+                        "amount_per_one_portion": "",
+                        "unit": "По вкусу"
+                  },
+                  {
+                        "name": "Специи",
+                        "amount_per_one_portion": "",
+                        "unit": "По вкусу"
+                  }
+            ],
+            "steps_count": 6,
+            "has_step_images": true,
+            "step_images_count": 6
+      },
+      {
+            "uid": "starter-cook-14334-3",
+            "recipeId": 14334,
+            "title": "Сэндвич с сыром и яйцом",
+            "main_category": "Закуски",
+            "subcategory": "Сэндвич",
+            "main_image_url": "https://img.povar.ru/main/a6/ab/0f/89/sendvich_s_sirom_i_yaicom-772961.jpeg",
+            "cost_per_portion": 65,
+            "portions": 2,
+            "day": 3,
+            "mealSlot": "breakfast",
+            "cookMethod": "Сковородка / Аэрогриль",
+            "ingredients": [
+                  {
+                        "name": "Белый хлеб",
+                        "amount_per_one_portion": 3,
+                        "unit": "ломтика"
+                  },
+                  {
+                        "name": "Яйцо",
+                        "amount_per_one_portion": 1.5,
+                        "unit": "штуки"
+                  },
+                  {
+                        "name": "Сыр",
+                        "amount_per_one_portion": 35,
+                        "unit": "грамм"
+                  },
+                  {
+                        "name": "Масло сливочное",
+                        "amount_per_one_portion": 15,
+                        "unit": "грамм"
+                  },
+                  {
+                        "name": "Соль",
+                        "amount_per_one_portion": "",
+                        "unit": "По вкусу"
+                  }
+            ],
+            "steps_count": 8,
+            "has_step_images": true,
+            "step_images_count": 8
+      },
+      {
+            "uid": "starter-cook-2025-3",
+            "recipeId": 2025,
+            "title": "Рубленые куриные котлеты с сыром на сковороде",
+            "main_category": "Горячие блюда",
+            "subcategory": "Котлеты",
+            "main_image_url": "https://img.povar.ru/main/57/93/cf/1f/rublenie_kurinie_kotleti_s_sirom_na_skovorode-84622.jpg",
+            "cost_per_portion": 182,
+            "portions": 2,
+            "day": 3,
+            "mealSlot": "lunch",
+            "cookMethod": "Сковородка / Аэрогриль",
+            "ingredients": [
+                  {
+                        "name": "Куриная грудка",
+                        "amount_per_one_portion": 220,
+                        "unit": "грамм"
+                  },
+                  {
+                        "name": "Яйца",
+                        "amount_per_one_portion": 1,
+                        "unit": "штука"
+                  },
+                  {
+                        "name": "Твёрдый сыр",
+                        "amount_per_one_portion": 25,
+                        "unit": "грамм"
+                  },
+                  {
+                        "name": "Сметана",
+                        "amount_per_one_portion": 35,
+                        "unit": "грамм"
+                  },
+                  {
+                        "name": "Специи",
+                        "amount_per_one_portion": "",
+                        "unit": "По вкусу"
+                  }
+            ],
+            "steps_count": 4,
+            "has_step_images": true,
+            "step_images_count": 4
+      },
+      {
+            "uid": "starter-cook-11173-3",
+            "recipeId": 11173,
+            "title": "Салат \"Нежный\"",
+            "main_category": "Салаты",
+            "subcategory": "Салат Нежность",
+            "main_image_url": "https://img.povar.ru/main/b9/1a/ad/13/salat_quotnejniiquot-481601.jpg",
+            "cost_per_portion": 121,
+            "portions": 2,
+            "day": 3,
+            "mealSlot": "dinner",
+            "cookMethod": "Кастрюля",
+            "ingredients": [
+                  {
+                        "name": "Куриное филе",
+                        "amount_per_one_portion": 154,
+                        "unit": "грамм"
+                  },
+                  {
+                        "name": "Яйцо",
+                        "amount_per_one_portion": 2,
+                        "unit": "штуки"
+                  },
+                  {
+                        "name": "Сыр",
+                        "amount_per_one_portion": 35,
+                        "unit": "грамм"
+                  },
+                  {
+                        "name": "Майонез",
+                        "amount_per_one_portion": 20,
+                        "unit": "грамм"
+                  },
+                  {
+                        "name": "Соль",
+                        "amount_per_one_portion": "",
+                        "unit": "По вкусу"
+                  }
+            ],
+            "steps_count": 5,
+            "has_step_images": true,
+            "step_images_count": 5
       }
 ],
     her: [],
@@ -5724,99 +5848,150 @@ window.STARTER_DATA = {
   starterMealsByOwner: {
     me: [
       {
-            "id": "me-breakfast",
-            "title": "Завтрак",
-            "subtitle": "Сковородка или аэрогриль: яичница с помидорами, сэндвич с сыром и яйцом",
+            "id": "me-d1-dinner",
+            "day": 1,
+            "slot": "dinner",
+            "title": "Ужин · Сегодня вечером",
+            "subtitle": "Сковородка + кастрюля: спагетти с куриной подливой в сметане и свежий салат с томатами и огурцом",
             "items": [
-                  {
-                        "productId": "magnit-1000572461",
-                        "grams": 165
-                  },
-                  {
-                        "productId": "magnit-1391400234",
-                        "grams": 120
-                  },
-                  {
-                        "productId": "magnit-1855599920",
-                        "grams": 20
-                  },
-                  {
-                        "productId": "magnit-3412070012",
-                        "grams": 165
-                  }
+                  { "productId": "5ka-chicken-fillet-974", "grams": 220 },
+                  { "productId": "5ka-spaghetti-shebek-450", "grams": 100 },
+                  { "productId": "5ka-smetana-vyatushka-250", "grams": 60 },
+                  { "productId": "5ka-onion-756", "grams": 80 },
+                  { "productId": "5ka-tomatoes-750", "grams": 200 },
+                  { "productId": "5ka-cucumbers-botanica-420", "grams": 140 },
+                  { "productId": "5ka-greens-gv-100", "grams": 20 },
+                  { "productId": "5ka-butter-baryshnya-180", "grams": 10 },
+                  { "productId": "magnit-1000128696", "grams": 15 }
             ]
       },
       {
-            "id": "me-lunch",
-            "title": "Обед",
-            "subtitle": "Сковородка или аэрогриль: мясо по-французски в сковороде / котлеты + огурцы",
+            "id": "me-d1-snack",
+            "day": 1,
+            "slot": "snack",
+            "title": "Перекус · Вечер",
+            "subtitle": "Без готовки: арахис и батон к чаю (утром и днём уже были допы)",
             "items": [
-                  {
-                        "productId": "magnit-1000233462",
-                        "grams": 200
-                  },
-                  {
-                        "productId": "magnit-9072651210",
-                        "grams": 300
-                  },
-                  {
-                        "productId": "magnit-1000246148",
-                        "grams": 40
-                  },
-                  {
-                        "productId": "magnit-1000531310",
-                        "grams": 30
-                  },
-                  {
-                        "productId": "magnit-3412110001",
-                        "grams": 165
-                  }
+                  { "productId": "5ka-peanut-mixbar-150", "grams": 45 },
+                  { "productId": "magnit-1391400234", "grams": 40 }
             ]
       },
       {
-            "id": "me-dinner",
-            "title": "Ужин",
-            "subtitle": "Кастрюля + без готовки: салат «Нежный» и спагетти с сыром и сметаной",
+            "id": "me-d2-breakfast",
+            "day": 2,
+            "slot": "breakfast",
+            "title": "Завтрак · День 2",
+            "subtitle": "Сковородка: яичница-болтунья с томатами, луком и зеленью + поджаренный батон с сыром",
             "items": [
-                  {
-                        "productId": "magnit-1000233462",
-                        "grams": 130
-                  },
-                  {
-                        "productId": "magnit-1000443805",
-                        "grams": 80
-                  },
-                  {
-                        "productId": "magnit-1000531310",
-                        "grams": 30
-                  },
-                  {
-                        "productId": "magnit-1000128696",
-                        "grams": 25
-                  },
-                  {
-                        "productId": "magnit-1000246148",
-                        "grams": 20
-                  },
-                  {
-                        "productId": "magnit-1000198549",
-                        "grams": 30
-                  },
-                  {
-                        "productId": "magnit-9072651204",
-                        "grams": 80
-                  }
+                  { "productId": "magnit-1000572461", "grams": 165 },
+                  { "productId": "5ka-tomatoes-750", "grams": 170 },
+                  { "productId": "5ka-onion-756", "grams": 70 },
+                  { "productId": "magnit-1391400234", "grams": 80 },
+                  { "productId": "5ka-butter-baryshnya-180", "grams": 12 },
+                  { "productId": "magnit-1000531310", "grams": 25 },
+                  { "productId": "5ka-greens-gv-100", "grams": 15 }
             ]
       },
       {
-            "id": "me-snack",
-            "title": "Перекус",
-            "subtitle": "Быстрый калорийный перекус без готовки",
+            "id": "me-d2-lunch",
+            "day": 2,
+            "slot": "lunch",
+            "title": "Обед · День 2",
+            "subtitle": "Сковородка: мясо по-французски (филе + картофель + томат + сыр) + салат «Нежность» из огурцов со сметаной",
             "items": [
-                  {
-                        "productId": "magnit-1000300844",
-                        "grams": 25
-                  }
+                  { "productId": "5ka-chicken-fillet-974", "grams": 220 },
+                  { "productId": "magnit-9072651210", "grams": 300 },
+                  { "productId": "5ka-onion-756", "grams": 90 },
+                  { "productId": "5ka-tomatoes-750", "grams": 120 },
+                  { "productId": "magnit-1000531310", "grams": 35 },
+                  { "productId": "magnit-1000128696", "grams": 15 },
+                  { "productId": "5ka-cucumbers-botanica-420", "grams": 140 },
+                  { "productId": "5ka-smetana-vyatushka-250", "grams": 25 },
+                  { "productId": "5ka-greens-gv-100", "grams": 15 }
+            ]
+      },
+      {
+            "id": "me-d2-dinner",
+            "day": 2,
+            "slot": "dinner",
+            "title": "Ужин · День 2",
+            "subtitle": "Кастрюля + сковородка: спагетти со сметаной и сыром + отбивные из филе в яйце на сковороде",
+            "items": [
+                  { "productId": "5ka-spaghetti-shebek-450", "grams": 100 },
+                  { "productId": "5ka-chicken-fillet-974", "grams": 160 },
+                  { "productId": "magnit-1000572461", "grams": 55 },
+                  { "productId": "5ka-smetana-vyatushka-250", "grams": 50 },
+                  { "productId": "magnit-1000531310", "grams": 25 },
+                  { "productId": "5ka-butter-baryshnya-180", "grams": 10 },
+                  { "productId": "5ka-greens-gv-100", "grams": 15 }
+            ]
+      },
+      {
+            "id": "me-d2-snack",
+            "day": 2,
+            "slot": "snack",
+            "title": "Перекус · День 2",
+            "subtitle": "Без готовки: порция жареного арахиса на добор калорий и белка",
+            "items": [
+                  { "productId": "5ka-peanut-mixbar-150", "grams": 45 }
+            ]
+      },
+      {
+            "id": "me-d3-breakfast",
+            "day": 3,
+            "slot": "breakfast",
+            "title": "Завтрак · День 3",
+            "subtitle": "Сковородка или аэрогриль: горячий сэндвич с сыром и яйцом + свежие томаты",
+            "items": [
+                  { "productId": "magnit-1391400234", "grams": 90 },
+                  { "productId": "magnit-1000572461", "grams": 165 },
+                  { "productId": "magnit-1000531310", "grams": 35 },
+                  { "productId": "5ka-tomatoes-750", "grams": 140 },
+                  { "productId": "5ka-butter-baryshnya-180", "grams": 15 }
+            ]
+      },
+      {
+            "id": "me-d3-lunch",
+            "day": 3,
+            "slot": "lunch",
+            "title": "Обед · День 3",
+            "subtitle": "Сковородка или аэрогриль: рубленые куриные котлеты с сыром + картофель с луком",
+            "items": [
+                  { "productId": "5ka-chicken-fillet-974", "grams": 220 },
+                  { "productId": "magnit-1000572461", "grams": 55 },
+                  { "productId": "5ka-smetana-vyatushka-250", "grams": 35 },
+                  { "productId": "magnit-1000531310", "grams": 25 },
+                  { "productId": "magnit-9072651210", "grams": 300 },
+                  { "productId": "5ka-onion-756", "grams": 90 },
+                  { "productId": "5ka-butter-baryshnya-180", "grams": 10 }
+            ]
+      },
+      {
+            "id": "me-d3-dinner",
+            "day": 3,
+            "slot": "dinner",
+            "title": "Ужин · День 3",
+            "subtitle": "Кастрюля + без готовки: салат «Нежный» с курицей и яйцом + салат с томатами, огурцом и зеленью + батон",
+            "items": [
+                  { "productId": "5ka-chicken-fillet-974", "grams": 154 },
+                  { "productId": "magnit-1000572461", "grams": 110 },
+                  { "productId": "magnit-1000531310", "grams": 35 },
+                  { "productId": "5ka-tomatoes-750", "grams": 120 },
+                  { "productId": "5ka-cucumbers-botanica-420", "grams": 140 },
+                  { "productId": "5ka-smetana-vyatushka-250", "grams": 45 },
+                  { "productId": "magnit-1000128696", "grams": 20 },
+                  { "productId": "5ka-greens-gv-100", "grams": 35 },
+                  { "productId": "magnit-1391400234", "grams": 50 }
+            ]
+      },
+      {
+            "id": "me-d3-snack",
+            "day": 3,
+            "slot": "snack",
+            "title": "Перекус · День 3",
+            "subtitle": "Без готовки: арахис — финиш 3-дневного плана",
+            "items": [
+                  { "productId": "5ka-peanut-mixbar-150", "grams": 45 }
             ]
       }
 ],
