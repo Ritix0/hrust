@@ -5958,16 +5958,16 @@ window.STARTER_DATA = {
                   { "url": "https://img.povar.ru/steps/39/37/13/d8/salat_quotnejniiquot-481595.jpg", "label": "Варёное филе и яйца", "recipeId": 11173 }
             ],
             "quickSteps": [
-                  "Спагетти (260 г): вари 8 мин — 100 г на ужин сегодня, 160 г в контейнер на День 2.",
+                  "Спагетти (300 г): вари 8 мин — 100 г на ужин сегодня, 200 г в контейнер на День 2 (остаётся ~150 г сухой пачки).",
                   "Филе (160 г целиком): свари 15 мин в подсоленной воде — для салата «Нежный» в День 3.",
                   "Яйца (4 шт.): свари вкрутую (9 мин после закипания) и убери в холодильник на День 3."
             ],
             "prepChips": [
-                  { "productId": "5ka-spaghetti-shebek-450", "grams": 260 },
+                  { "productId": "5ka-spaghetti-shebek-450", "grams": 300 },
                   { "productId": "5ka-chicken-fillet-974", "grams": 160 },
                   { "productId": "magnit-1000572461", "grams": 220 }
             ],
-            "prepBanner": "Учтено в порциях Дней 1–3: весь лоток филе (390 + 424 + 160 = 974 г)",
+            "prepBanner": "Учтено в Д1–Д3: весь лоток филе (974 г) и 300 г спагетти (~150 г остаётся в пачке)",
             "items": []
       },
       {
@@ -6077,7 +6077,7 @@ window.STARTER_DATA = {
                   { "productId": "magnit-1000572461", "grams": 55 },
                   { "productId": "magnit-1000531310", "grams": 25 },
                   { "productId": "5ka-smetana-vyatushka-250", "grams": 30 },
-                  { "productId": "5ka-spaghetti-shebek-450", "grams": 80 },
+                  { "productId": "5ka-spaghetti-shebek-450", "grams": 100 },
                   { "productId": "5ka-cucumbers-botanica-420", "grams": 80 },
                   { "productId": "5ka-greens-gv-100", "grams": 15 }
             ]
@@ -6101,7 +6101,7 @@ window.STARTER_DATA = {
             ],
             "items": [
                   { "productId": "5ka-chicken-fillet-974", "grams": 170 },
-                  { "productId": "5ka-spaghetti-shebek-450", "grams": 80 },
+                  { "productId": "5ka-spaghetti-shebek-450", "grams": 100 },
                   { "productId": "5ka-smetana-vyatushka-250", "grams": 60 },
                   { "productId": "5ka-onion-756", "grams": 70 },
                   { "productId": "5ka-tomatoes-750", "grams": 100 },
@@ -6315,8 +6315,8 @@ window.STARTER_DATA = {
       dateLabel: '12.12–14.12.2026',
       owner: 'me',
       daysCount: 3,
-      totalCost: 1473,
-      avgKcal: 2648,
+      totalCost: 1479,
+      avgKcal: 2718,
       dishes: [
         'Подлива из куриного филе со сметаной',
         'Рубленые куриные котлеты с сыром',

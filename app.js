@@ -82,7 +82,8 @@
     shouldUpgradeV11 = false,
     shouldUpgradeV12 = false,
     shouldUpgradeV14 = false,
-    shouldUpgradeV16 = false
+    shouldUpgradeV16 = false,
+    shouldUpgradeV17 = false
   ) {
     if (!Array.isArray(existingMeals) || existingMeals.length === 0) {
       return (starterMeals || []).map((m) => ({ ...m, items: (m.items || []).map((i) => ({ ...i })) }));
@@ -147,6 +148,28 @@
         );
       }
     }
+    if (shouldUpgradeV17 && Array.isArray(starterMeals)) {
+      const starterBoil = starterMeals.find((m) => m.id === 'me-d1-prep-boil');
+      result = result.map((m) => {
+        if (m.id === 'me-d1-prep-boil' && starterBoil) {
+          return {
+            ...m,
+            quickSteps: starterBoil.quickSteps,
+            prepChips: starterBoil.prepChips,
+            prepBanner: starterBoil.prepBanner
+          };
+        }
+        if ((m.id === 'me-d2-lunch' || m.id === 'me-d2-dinner') && Array.isArray(m.items)) {
+          return {
+            ...m,
+            items: m.items.map((it) =>
+              it.productId === '5ka-spaghetti-shebek-450' && Number(it.grams) === 80 ? { ...it, grams: 100 } : it
+            )
+          };
+        }
+        return m;
+      });
+    }
     return result;
   }
 
@@ -182,7 +205,7 @@
     return {
       syncRev: 0,
       settings: {
-        starterSeedVersion: 16,
+        starterSeedVersion: 17,
         planDays: base.settings.planDays,
         budgets: { ...base.settings.budgets },
         mySharePercent: base.settings.mySharePercent,
@@ -293,6 +316,7 @@
       const needsSeedV14 = (parsed.settings?.starterSeedVersion || 0) < 14;
       const needsSeedV15 = (parsed.settings?.starterSeedVersion || 0) < 15;
       const needsSeedV16 = (parsed.settings?.starterSeedVersion || 0) < 16;
+      const needsSeedV17 = (parsed.settings?.starterSeedVersion || 0) < 17;
       const oldMeCartEmpty = Object.keys((parsed.carts && parsed.carts.me) || {}).length === 0;
       const oldMeCookEmpty = !parsed.cookingPlanByOwner || !Array.isArray(parsed.cookingPlanByOwner.me) || parsed.cookingPlanByOwner.me.length === 0;
       const oldMeMealsEmpty = !parsed.mealsByOwner || !Array.isArray(parsed.mealsByOwner.me) || parsed.mealsByOwner.me.every((m) => !m.items || m.items.length === 0);
@@ -342,14 +366,14 @@
         const defSubById = new Map(def.mealsByOwner.me.map((m) => [m.id, m.subtitle]));
         meMealsFinal = meMealsFinal.map((m) => (defSubById.has(m.id) ? { ...m, subtitle: defSubById.get(m.id) } : m));
       }
-      meMealsFinal = migrateMealsV12(meMealsFinal, def.mealsByOwner.me, needsSeedV8, needsSeedV9, needsSeedV10, needsSeedV11, needsSeedV12, needsSeedV14, needsSeedV16);
+      meMealsFinal = migrateMealsV12(meMealsFinal, def.mealsByOwner.me, needsSeedV8, needsSeedV9, needsSeedV10, needsSeedV11, needsSeedV12, needsSeedV14, needsSeedV16, needsSeedV17);
 
       const nextState = {
         syncRev: Number(parsed.syncRev) || 1,
         settings: {
           ...def.settings,
           ...(parsed.settings || {}),
-          starterSeedVersion: 16,
+          starterSeedVersion: 17,
           budgets: { ...def.settings.budgets, ...(parsed.settings && parsed.settings.budgets ? parsed.settings.budgets : {}) },
           ownerLabels: { ...DEFAULT_OWNER_LABELS, ...(parsed.settings && parsed.settings.ownerLabels ? parsed.settings.ownerLabels : {}) },
           targets: nextTargets
@@ -381,7 +405,7 @@
         },
         mealPlanHistory: Array.isArray(parsed.mealPlanHistory) ? parsed.mealPlanHistory : def.mealPlanHistory
       };
-      if (needsSeedV3 || needsSeedV4 || needsSeedV5 || needsSeedV6 || needsSeedV7 || needsSeedV8 || needsSeedV9 || needsSeedV10 || needsSeedV11 || needsSeedV12 || needsSeedV13 || needsSeedV14 || needsSeedV15 || needsSeedV16) {
+      if (needsSeedV3 || needsSeedV4 || needsSeedV5 || needsSeedV6 || needsSeedV7 || needsSeedV8 || needsSeedV9 || needsSeedV10 || needsSeedV11 || needsSeedV12 || needsSeedV13 || needsSeedV14 || needsSeedV15 || needsSeedV16 || needsSeedV17) {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(nextState)); } catch {}
       }
       return nextState;
@@ -542,7 +566,7 @@
     }
     syncedMeals = {
       ...syncedMeals,
-      me: migrateMealsV12(syncedMeals.me, def.mealsByOwner.me, remoteSeedVer < 8, remoteSeedVer < 9, remoteSeedVer < 10, remoteSeedVer < 11, remoteSeedVer < 12, remoteSeedVer < 14, remoteSeedVer < 16)
+      me: migrateMealsV12(syncedMeals.me, def.mealsByOwner.me, remoteSeedVer < 8, remoteSeedVer < 9, remoteSeedVer < 10, remoteSeedVer < 11, remoteSeedVer < 12, remoteSeedVer < 14, remoteSeedVer < 16, remoteSeedVer < 17)
     };
     const syncedCookPlan = {
       me: migrateCookPlanNoOven(remote.cookingPlanByOwner?.me || def.cookingPlanByOwner.me, def.cookingPlanByOwner.me, remoteSeedVer < 13 || remoteSeedVer < 15),
@@ -554,7 +578,7 @@
       settings: {
         ...def.settings,
         ...(remote.settings || {}),
-        starterSeedVersion: 16,
+        starterSeedVersion: 17,
         budgets: { ...def.settings.budgets, ...(remote.settings?.budgets || {}) },
         ownerLabels: { ...DEFAULT_OWNER_LABELS, ...(remote.settings?.ownerLabels || {}) },
         targets: { ...def.settings.targets, ...(remote.settings?.targets || {}) }
