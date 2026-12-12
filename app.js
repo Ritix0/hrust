@@ -570,6 +570,35 @@
     if (recipeModal && !recipeModal.hidden && recipeState.activeDetail) renderRecipeModalBody();
   }
 
+  function moveCartItemBucket(fromBucket, toBucket, productId) {
+    if (!fromBucket || !toBucket || fromBucket === toBucket) return;
+    if (!BUCKET_KEYS.includes(fromBucket) || !BUCKET_KEYS.includes(toBucket)) return;
+    const qty = Number(state.carts?.[fromBucket]?.[productId]) || 0;
+    if (qty <= 0) return;
+
+    if (!state.carts[toBucket]) state.carts[toBucket] = {};
+    state.carts[toBucket][productId] = (Number(state.carts[toBucket][productId]) || 0) + qty;
+    delete state.carts[fromBucket][productId];
+
+    if (state.bought?.[fromBucket]?.[productId]) {
+      if (!state.bought[toBucket]) state.bought[toBucket] = {};
+      state.bought[toBucket][productId] = true;
+      delete state.bought[fromBucket][productId];
+    }
+
+    const p = getProductById(productId);
+    const compat = getCompatibility(p || {}, toBucket);
+    saveState();
+    renderAll();
+    if (ui.view === 'recipes') fetchRecipes();
+    if (recipeModal && !recipeModal.hidden && recipeState.activeDetail) renderRecipeModalBody();
+    if (compat.status === 'avoid') {
+      showToast(`Перенесено в «${getOwnerLabel(toBucket)}» (${compat.note || 'не ест'})`, true);
+    } else {
+      showToast(`«${p ? p.name : 'Товар'}» перенесено в «${getOwnerLabel(toBucket)}»`);
+    }
+  }
+
   function toggleBought(bucketKey, productId) {
     if (!state.bought) state.bought = { me: {}, her: {}, shared: {} };
     if (!state.bought[bucketKey]) state.bought[bucketKey] = {};
@@ -1244,6 +1273,9 @@
             const nameHtml = product.url
               ? `<a class="basket-name-link" href="${escapeHtml(product.url)}" target="_blank" rel="noopener noreferrer" title="Открыть товар в магазине"><span>${escapeHtml(product.name)}</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>`
               : `<button class="basket-name-btn" type="button" data-action="edit" data-id="${escapeHtml(product.id)}" title="Открыть карточку товара"><span>${escapeHtml(product.name)}</span></button>`;
+            const moveOptions = BUCKET_KEYS.map(
+              (bk) => `<option value="${bk}" ${bk === key ? 'selected' : ''}>${bk === key ? `Корзина: ${escapeHtml(getOwnerLabel(bk))}` : `→ ${escapeHtml(getOwnerLabel(bk))}`}</option>`
+            ).join('');
             return `
               <div class="basket-row ${isBought ? 'is-bought' : ''}">
                 <button class="shop-check-btn ${isBought ? 'is-checked' : ''}" type="button" data-action="toggle-bought" data-bucket="${key}" data-id="${escapeHtml(product.id)}" aria-label="${isBought ? 'Снять отметку купленного' : 'Отметить как купленное'}" title="${isBought ? 'Взято в тележку' : 'Отметить: купил'}">
@@ -1260,6 +1292,7 @@
                     <span>${escapeHtml(product.store)} · ${formatRub(product.price)} за ${formatGrams(product.weight)}${kcalMeta}${warnBadge}</span>
                     <button class="basket-detail-btn" type="button" data-action="edit" data-id="${escapeHtml(product.id)}">Карточка</button>
                     <button class="basket-detail-btn" type="button" data-action="pantry" data-bucket="${key}" data-id="${escapeHtml(product.id)}" title="Уже есть дома — перенести в запасы и убрать из чека">Уже есть</button>
+                    <select class="basket-move-select" data-action="move-bucket" data-bucket="${key}" data-id="${escapeHtml(product.id)}" aria-label="Переместить в другую корзину" title="Переместить товар в другую корзину">${moveOptions}</select>
                   </div>
                 </div>
                 <div class="stepper">
@@ -1958,7 +1991,7 @@
   });
 
   document.getElementById('basketList').addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-action]');
+    const btn = e.target.closest('button[data-action]');
     if (!btn) return;
     const bucket = btn.dataset.bucket;
     if (btn.dataset.action === 'toggle-bought') toggleBought(bucket, btn.dataset.id);
@@ -1969,6 +2002,12 @@
       const p = getProductById(btn.dataset.id);
       if (p) openProductModal(p);
     }
+  });
+
+  document.getElementById('basketList').addEventListener('change', (e) => {
+    const sel = e.target.closest('select[data-action="move-bucket"]');
+    if (!sel) return;
+    moveCartItemBucket(sel.dataset.bucket, sel.value, sel.dataset.id);
   });
 
   document.getElementById('pantryAddForm')?.addEventListener('submit', (e) => {
