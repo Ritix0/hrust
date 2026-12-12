@@ -73,7 +73,15 @@
     return 'lunch';
   }
 
-  function migrateMealsV11(existingMeals, starterMeals = [], shouldUpgradeV8 = false, shouldUpgradeV9 = false, shouldUpgradeV10 = false, shouldUpgradeV11 = false) {
+  function migrateMealsV12(
+    existingMeals,
+    starterMeals = [],
+    shouldUpgradeV8 = false,
+    shouldUpgradeV9 = false,
+    shouldUpgradeV10 = false,
+    shouldUpgradeV11 = false,
+    shouldUpgradeV12 = false
+  ) {
     if (!Array.isArray(existingMeals) || existingMeals.length === 0) {
       return (starterMeals || []).map((m) => ({ ...m, items: (m.items || []).map((i) => ({ ...i })) }));
     }
@@ -81,11 +89,13 @@
     const hasMultiSnacks = existingMeals.some((m) => m.id === 'me-d2-snack1');
     const hasBatchPrep = existingMeals.some((m) => Boolean(m.prepLabel));
     const hasHeroMedia = existingMeals.some((m) => Array.isArray(m.quickSteps) && m.quickSteps.length > 0);
+    const hasSplitPrep = existingMeals.some((m) => m.id === 'me-d1-prep');
     if (
       ((shouldUpgradeV8 && !hasDayLayout) ||
         (shouldUpgradeV9 && !hasMultiSnacks) ||
         (shouldUpgradeV10 && !hasBatchPrep) ||
-        (shouldUpgradeV11 && !hasHeroMedia)) &&
+        (shouldUpgradeV11 && !hasHeroMedia) ||
+        (shouldUpgradeV12 && !hasSplitPrep)) &&
       Array.isArray(starterMeals) &&
       starterMeals.length > 0
     ) {
@@ -126,7 +136,7 @@
     return {
       syncRev: 0,
       settings: {
-        starterSeedVersion: 11,
+        starterSeedVersion: 12,
         planDays: base.settings.planDays,
         budgets: { ...base.settings.budgets },
         mySharePercent: base.settings.mySharePercent,
@@ -229,6 +239,7 @@
       const needsSeedV9 = (parsed.settings?.starterSeedVersion || 0) < 9;
       const needsSeedV10 = (parsed.settings?.starterSeedVersion || 0) < 10;
       const needsSeedV11 = (parsed.settings?.starterSeedVersion || 0) < 11;
+      const needsSeedV12 = (parsed.settings?.starterSeedVersion || 0) < 12;
       const oldMeCartEmpty = Object.keys((parsed.carts && parsed.carts.me) || {}).length === 0;
       const oldMeCookEmpty = !parsed.cookingPlanByOwner || !Array.isArray(parsed.cookingPlanByOwner.me) || parsed.cookingPlanByOwner.me.length === 0;
       const oldMeMealsEmpty = !parsed.mealsByOwner || !Array.isArray(parsed.mealsByOwner.me) || parsed.mealsByOwner.me.every((m) => !m.items || m.items.length === 0);
@@ -278,14 +289,14 @@
         const defSubById = new Map(def.mealsByOwner.me.map((m) => [m.id, m.subtitle]));
         meMealsFinal = meMealsFinal.map((m) => (defSubById.has(m.id) ? { ...m, subtitle: defSubById.get(m.id) } : m));
       }
-      meMealsFinal = migrateMealsV11(meMealsFinal, def.mealsByOwner.me, needsSeedV8, needsSeedV9, needsSeedV10, needsSeedV11);
+      meMealsFinal = migrateMealsV12(meMealsFinal, def.mealsByOwner.me, needsSeedV8, needsSeedV9, needsSeedV10, needsSeedV11, needsSeedV12);
 
       const nextState = {
         syncRev: Number(parsed.syncRev) || 1,
         settings: {
           ...def.settings,
           ...(parsed.settings || {}),
-          starterSeedVersion: 11,
+          starterSeedVersion: 12,
           budgets: { ...def.settings.budgets, ...(parsed.settings && parsed.settings.budgets ? parsed.settings.budgets : {}) },
           ownerLabels: { ...DEFAULT_OWNER_LABELS, ...(parsed.settings && parsed.settings.ownerLabels ? parsed.settings.ownerLabels : {}) },
           targets: nextTargets
@@ -316,7 +327,7 @@
           shared: migrateCookPlanNoOven((parsed.cookingPlanByOwner && parsed.cookingPlanByOwner.shared) || def.cookingPlanByOwner.shared)
         }
       };
-      if (needsSeedV3 || needsSeedV4 || needsSeedV5 || needsSeedV6 || needsSeedV7 || needsSeedV8 || needsSeedV9 || needsSeedV10 || needsSeedV11) {
+      if (needsSeedV3 || needsSeedV4 || needsSeedV5 || needsSeedV6 || needsSeedV7 || needsSeedV8 || needsSeedV9 || needsSeedV10 || needsSeedV11 || needsSeedV12) {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(nextState)); } catch {}
       }
       return nextState;
@@ -477,7 +488,7 @@
     }
     syncedMeals = {
       ...syncedMeals,
-      me: migrateMealsV11(syncedMeals.me, def.mealsByOwner.me, remoteSeedVer < 8, remoteSeedVer < 9, remoteSeedVer < 10, remoteSeedVer < 11)
+      me: migrateMealsV12(syncedMeals.me, def.mealsByOwner.me, remoteSeedVer < 8, remoteSeedVer < 9, remoteSeedVer < 10, remoteSeedVer < 11, remoteSeedVer < 12)
     };
     const syncedCookPlan = {
       me: migrateCookPlanNoOven(remote.cookingPlanByOwner?.me || def.cookingPlanByOwner.me, def.cookingPlanByOwner.me, remoteSeedVer < 10),
@@ -489,7 +500,7 @@
       settings: {
         ...def.settings,
         ...(remote.settings || {}),
-        starterSeedVersion: 11,
+        starterSeedVersion: 12,
         budgets: { ...def.settings.budgets, ...(remote.settings?.budgets || {}) },
         ownerLabels: { ...DEFAULT_OWNER_LABELS, ...(remote.settings?.ownerLabels || {}) },
         targets: { ...def.settings.targets, ...(remote.settings?.targets || {}) }
@@ -1760,6 +1771,32 @@
       `;
     }
 
+    if (meal.isPrepGuide) {
+      return `
+        <article class="meal-card">
+          ${heroMediaHtml}
+
+          <div class="meal-header">
+            <div>
+              ${prepBadge}
+              <div class="meal-title-row">
+                ${stepBadge}
+                <h3 class="meal-title">${escapeHtml(meal.title)}</h3>
+              </div>
+              <p class="meal-subtitle">${escapeHtml(meal.subtitle)}</p>
+            </div>
+            <div class="meal-cost mono" style="font-size:12px;color:var(--text-secondary);">В контейнеры</div>
+          </div>
+
+          ${stepsHtml}
+
+          <div class="recipe-ready-banner is-ok" style="margin-top:auto;">
+            Продукты учтены в порциях Дней 1, 2 и 3 — всего хватает из закупки
+          </div>
+        </article>
+      `;
+    }
+
     return `
       <article class="meal-card">
         ${heroMediaHtml}
@@ -1814,7 +1851,7 @@
           : dayNums.filter((d) => String(d) === selectedFilter);
 
       const DAY_DESCRIPTIONS = {
-        1: 'Главная готовка (1 раз на 3 дня): тушим подливу, жарим котлеты и варим спагетти с яйцами + 2 быстрых перекуса',
+        1: 'Старт с сегодняшнего вечера: ① сделай заготовку в контейнеры на 2 дня вперёд, ② поешь свежий ужин и 2 перекуса',
         2: 'Готовить не нужно (кроме 5-мин яичницы): достаём контейнеры, греем 3 мин (СВЧ / сковородка / аэрогриль) + 4 перекуса',
         3: 'Сэндвич в аэрогриле, греем оставшиеся котлеты и собираем салат «Нежный» за 4 мин + 4 перекуса'
       };
