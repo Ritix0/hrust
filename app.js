@@ -3368,7 +3368,7 @@
         return `/api/recipe-img?u=${encodeURIComponent(urlStr)}`;
       }
       const httpsUrl = urlStr.replace(/^http:\/\//i, 'https://');
-      return `https://wsrv.nl/?url=${encodeURIComponent(httpsUrl)}&w=640`;
+      return `https://wsrv.nl/?url=${encodeURIComponent(httpsUrl)}`;
     }
     return urlStr;
   }
