@@ -455,14 +455,20 @@
     const p = getProductById(productId);
     if (!p) return;
     const list = getPantryList();
-    if (!list.some((x) => x.productId === productId)) {
+    // Запоминаем корзину, из которой продукт попал в «Уже есть дома»
+    const foundInBucket = removeFromBucket || BUCKET_KEYS.find((k) => Number(state.carts?.[k]?.[productId]) > 0) || getTargetBucketForAdd();
+    const existing = list.find((x) => x.productId === productId);
+    if (!existing) {
       list.push({
         id: `pantry-${productId}`,
         productId: p.id,
         name: p.name,
+        bucket: foundInBucket,
         image: p.image || '',
         url: p.url || ''
       });
+    } else if (removeFromBucket) {
+      existing.bucket = removeFromBucket;
     }
     const buckets = removeFromBucket ? [removeFromBucket] : BUCKET_KEYS;
     buckets.forEach((k) => {
@@ -493,6 +499,7 @@
       id: `pantry-custom-${Date.now()}`,
       productId: null,
       name: clean,
+      bucket: ui.owner !== 'all' ? ui.owner : ui.targetBucket,
       matchedProductId: matched ? matched.id : null
     });
     saveState();
@@ -502,19 +509,41 @@
     showToast(`«${clean}» добавлено в «Уже есть дома»`);
   }
 
+  function resolveReturnBucketForPantryItem(item, targetProd) {
+    if (ui.owner !== 'all') return ui.owner;
+    if (item && BUCKET_KEYS.includes(item.bucket)) return item.bucket;
+    // Для старых записей без сохранённого bucket: проверяем стартовый набор и совместимость
+    const pid = targetProd?.id || item?.productId || item?.matchedProductId;
+    if (pid) {
+      const starterOwner = BUCKET_KEYS.find((k) => Number(window.STARTER_DATA?.starterCarts?.[k]?.[pid]) > 0);
+      if (starterOwner) return starterOwner;
+    }
+    if (targetProd) {
+      const cShared = getCompatibility(targetProd, 'shared');
+      const cMe = getCompatibility(targetProd, 'me');
+      const cHer = getCompatibility(targetProd, 'her');
+      if (cShared.status === 'avoid') {
+        if (cMe.status !== 'avoid') return 'me';
+        if (cHer.status !== 'avoid') return 'her';
+      }
+    }
+    return getTargetBucketForAdd();
+  }
+
   function movePantryItemToCart(pantryId) {
     const list = getPantryList();
     const idx = list.findIndex((x) => x.id === pantryId);
     if (idx === -1) return;
     const [item] = list.splice(idx, 1);
-    const targetBucket = getTargetBucketForAdd();
-    if (!state.carts[targetBucket]) state.carts[targetBucket] = {};
 
     let targetProd = item.productId ? getProductById(item.productId) : null;
     if (!targetProd && item.matchedProductId) targetProd = getProductById(item.matchedProductId);
     if (!targetProd && typeof findBestProductForIngredient === 'function') {
-      targetProd = findBestProductForIngredient(item.name, state.products, targetBucket);
+      targetProd = findBestProductForIngredient(item.name, state.products, ui.owner);
     }
+
+    const targetBucket = resolveReturnBucketForPantryItem(item, targetProd);
+    if (!state.carts[targetBucket]) state.carts[targetBucket] = {};
 
     if (targetProd) {
       state.carts[targetBucket][targetProd.id] = (Number(state.carts[targetBucket][targetProd.id]) || 0) + 1;
@@ -1083,14 +1112,19 @@
             const p = item.productId ? getProductById(item.productId) : null;
             const imgSrc = (p && p.image) || item.image || '';
             const titleText = (p && p.name) || item.name;
+            const returnBucket = resolveReturnBucketForPantryItem(item, p);
+            const bucketDot = item.bucket && OWNER_META[item.bucket]
+              ? `<span class="owner-dot" style="width:7px;height:7px;flex-shrink:0;background:${OWNER_META[item.bucket].dot}" title="${escapeHtml(getOwnerLabel(item.bucket))}"></span>`
+              : '';
             return `
               <div class="pantry-chip" data-pantry-id="${escapeHtml(item.id)}">
                 <div class="pantry-chip-main">
                   ${imgSrc ? `<img class="pantry-chip-thumb" src="${escapeHtml(imgSrc)}" alt="" onerror="this.remove()">` : ''}
+                  ${bucketDot}
                   <span class="pantry-chip-name" title="${escapeHtml(titleText)}">${escapeHtml(titleText)}</span>
                 </div>
                 <div class="pantry-chip-actions">
-                  <button class="pantry-out-btn" data-pantry-to-cart="${escapeHtml(item.id)}" type="button" title="Закончилось — вернуть в чек покупок">Закончилось</button>
+                  <button class="pantry-out-btn" data-pantry-to-cart="${escapeHtml(item.id)}" type="button" title="Закончилось — вернуть в «${escapeHtml(getOwnerLabel(returnBucket))}»">Закончилось</button>
                   <button class="pantry-del-btn" data-pantry-del="${escapeHtml(item.id)}" type="button" aria-label="Удалить из запасов" title="Убрать">×</button>
                 </div>
               </div>
@@ -1992,7 +2026,7 @@
         if (!bMap[pid]) return;
         const p = getProductById(pid);
         if (p && !list.some((x) => x.productId === pid)) {
-          list.push({ id: `pantry-${pid}`, productId: p.id, name: p.name, image: p.image || '', url: p.url || '' });
+          list.push({ id: `pantry-${pid}`, productId: p.id, name: p.name, bucket: k, image: p.image || '', url: p.url || '' });
         }
         if (state.carts[k]) delete state.carts[k][pid];
         delete bMap[pid];
