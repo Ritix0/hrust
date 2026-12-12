@@ -263,8 +263,8 @@ window.STARTER_DATA = {
     "servingWeight": 80,
     "quickFridge": false,
     "isSample": false,
-    "herStatus": "ok",
-    "herNote": "",
+    "herStatus": "limit",
+    "herNote": "Только свежим — жареный/тушёный лук и овощи не ест",
     "myStatus": "ok",
     "myNote": "",
     "updatedAt": "2026-12-12T09:41:48.136Z"
@@ -2994,8 +2994,8 @@ window.STARTER_DATA = {
     "servingWeight": 60,
     "quickFridge": false,
     "isSample": false,
-    "herStatus": "ok",
-    "herNote": "",
+    "herStatus": "limit",
+    "herNote": "Только свежим — жареный/тушёный лук и овощи не ест",
     "myStatus": "ok",
     "myNote": ""
   },
@@ -3020,8 +3020,8 @@ window.STARTER_DATA = {
     "servingWeight": 60,
     "quickFridge": false,
     "isSample": false,
-    "herStatus": "ok",
-    "herNote": "",
+    "herStatus": "limit",
+    "herNote": "Только свежим — жареный/тушёный лук и овощи не ест",
     "myStatus": "ok",
     "myNote": ""
   },
