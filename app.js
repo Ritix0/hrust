@@ -81,7 +81,8 @@
     shouldUpgradeV10 = false,
     shouldUpgradeV11 = false,
     shouldUpgradeV12 = false,
-    shouldUpgradeV14 = false
+    shouldUpgradeV14 = false,
+    shouldUpgradeV16 = false
   ) {
     if (!Array.isArray(existingMeals) || existingMeals.length === 0) {
       return (starterMeals || []).map((m) => ({ ...m, items: (m.items || []).map((i) => ({ ...i })) }));
@@ -90,7 +91,7 @@
     const hasMultiSnacks = existingMeals.some((m) => m.id === 'me-d2-snack1');
     const hasBatchPrep = existingMeals.some((m) => Boolean(m.prepLabel));
     const hasHeroMedia = existingMeals.some((m) => Array.isArray(m.quickSteps) && m.quickSteps.length > 0);
-    const hasSplitPrep = existingMeals.some((m) => m.id === 'me-d1-prep');
+    const hasSplitPrep = existingMeals.some((m) => m.id === 'me-d1-prep' || m.id === 'me-d1-prep-gravy');
     if (
       ((shouldUpgradeV8 && !hasDayLayout) ||
         (shouldUpgradeV9 && !hasMultiSnacks) ||
@@ -102,10 +103,39 @@
     ) {
       return starterMeals.map((m) => ({ ...m, items: (m.items || []).map((i) => ({ ...i })) }));
     }
-    if (shouldUpgradeV14 && Array.isArray(starterMeals)) {
+    let result = existingMeals;
+    if (shouldUpgradeV16 && Array.isArray(starterMeals) && !result.some((m) => m.id === 'me-d1-prep-gravy')) {
+      const prepCards = starterMeals
+        .filter((m) => m.id === 'me-d1-prep-gravy' || m.id === 'me-d1-prep-cutlets' || m.id === 'me-d1-prep-boil')
+        .map((m) => ({ ...m, items: (m.items || []).map((i) => ({ ...i })) }));
+      const starterDinner = starterMeals.find((m) => m.id === 'me-d1-dinner');
+      const hadOldPrep = result.some((m) => m.id === 'me-d1-prep');
+      const next = [];
+      if (!hadOldPrep && prepCards.length > 0) {
+        next.push(...prepCards);
+      }
+      result.forEach((m) => {
+        if (m.id === 'me-d1-prep') {
+          next.push(...prepCards);
+        } else if (m.id === 'me-d1-dinner' && starterDinner) {
+          next.push({
+            ...m,
+            stepNum: starterDinner.stepNum,
+            prepLabel: starterDinner.prepLabel,
+            title: starterDinner.title,
+            subtitle: starterDinner.subtitle,
+            heroImages: starterDinner.heroImages,
+            quickSteps: starterDinner.quickSteps
+          });
+        } else {
+          next.push(m);
+        }
+      });
+      result = next;
+    } else if (shouldUpgradeV14 && Array.isArray(starterMeals)) {
       const starterPrep = starterMeals.find((m) => m.id === 'me-d1-prep');
       if (starterPrep) {
-        return existingMeals.map((m) =>
+        result = result.map((m) =>
           m.id === 'me-d1-prep'
             ? {
                 ...m,
@@ -117,7 +147,7 @@
         );
       }
     }
-    return existingMeals;
+    return result;
   }
 
   function migrateCookPlanNoOven(list, starterList = [], shouldUpgrade = false) {
@@ -152,7 +182,7 @@
     return {
       syncRev: 0,
       settings: {
-        starterSeedVersion: 15,
+        starterSeedVersion: 16,
         planDays: base.settings.planDays,
         budgets: { ...base.settings.budgets },
         mySharePercent: base.settings.mySharePercent,
@@ -262,6 +292,7 @@
       const needsSeedV13 = (parsed.settings?.starterSeedVersion || 0) < 13;
       const needsSeedV14 = (parsed.settings?.starterSeedVersion || 0) < 14;
       const needsSeedV15 = (parsed.settings?.starterSeedVersion || 0) < 15;
+      const needsSeedV16 = (parsed.settings?.starterSeedVersion || 0) < 16;
       const oldMeCartEmpty = Object.keys((parsed.carts && parsed.carts.me) || {}).length === 0;
       const oldMeCookEmpty = !parsed.cookingPlanByOwner || !Array.isArray(parsed.cookingPlanByOwner.me) || parsed.cookingPlanByOwner.me.length === 0;
       const oldMeMealsEmpty = !parsed.mealsByOwner || !Array.isArray(parsed.mealsByOwner.me) || parsed.mealsByOwner.me.every((m) => !m.items || m.items.length === 0);
@@ -311,14 +342,14 @@
         const defSubById = new Map(def.mealsByOwner.me.map((m) => [m.id, m.subtitle]));
         meMealsFinal = meMealsFinal.map((m) => (defSubById.has(m.id) ? { ...m, subtitle: defSubById.get(m.id) } : m));
       }
-      meMealsFinal = migrateMealsV12(meMealsFinal, def.mealsByOwner.me, needsSeedV8, needsSeedV9, needsSeedV10, needsSeedV11, needsSeedV12, needsSeedV14);
+      meMealsFinal = migrateMealsV12(meMealsFinal, def.mealsByOwner.me, needsSeedV8, needsSeedV9, needsSeedV10, needsSeedV11, needsSeedV12, needsSeedV14, needsSeedV16);
 
       const nextState = {
         syncRev: Number(parsed.syncRev) || 1,
         settings: {
           ...def.settings,
           ...(parsed.settings || {}),
-          starterSeedVersion: 15,
+          starterSeedVersion: 16,
           budgets: { ...def.settings.budgets, ...(parsed.settings && parsed.settings.budgets ? parsed.settings.budgets : {}) },
           ownerLabels: { ...DEFAULT_OWNER_LABELS, ...(parsed.settings && parsed.settings.ownerLabels ? parsed.settings.ownerLabels : {}) },
           targets: nextTargets
@@ -350,7 +381,7 @@
         },
         mealPlanHistory: Array.isArray(parsed.mealPlanHistory) ? parsed.mealPlanHistory : def.mealPlanHistory
       };
-      if (needsSeedV3 || needsSeedV4 || needsSeedV5 || needsSeedV6 || needsSeedV7 || needsSeedV8 || needsSeedV9 || needsSeedV10 || needsSeedV11 || needsSeedV12 || needsSeedV13 || needsSeedV14 || needsSeedV15) {
+      if (needsSeedV3 || needsSeedV4 || needsSeedV5 || needsSeedV6 || needsSeedV7 || needsSeedV8 || needsSeedV9 || needsSeedV10 || needsSeedV11 || needsSeedV12 || needsSeedV13 || needsSeedV14 || needsSeedV15 || needsSeedV16) {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(nextState)); } catch {}
       }
       return nextState;
@@ -511,7 +542,7 @@
     }
     syncedMeals = {
       ...syncedMeals,
-      me: migrateMealsV12(syncedMeals.me, def.mealsByOwner.me, remoteSeedVer < 8, remoteSeedVer < 9, remoteSeedVer < 10, remoteSeedVer < 11, remoteSeedVer < 12, remoteSeedVer < 14)
+      me: migrateMealsV12(syncedMeals.me, def.mealsByOwner.me, remoteSeedVer < 8, remoteSeedVer < 9, remoteSeedVer < 10, remoteSeedVer < 11, remoteSeedVer < 12, remoteSeedVer < 14, remoteSeedVer < 16)
     };
     const syncedCookPlan = {
       me: migrateCookPlanNoOven(remote.cookingPlanByOwner?.me || def.cookingPlanByOwner.me, def.cookingPlanByOwner.me, remoteSeedVer < 13 || remoteSeedVer < 15),
@@ -523,7 +554,7 @@
       settings: {
         ...def.settings,
         ...(remote.settings || {}),
-        starterSeedVersion: 15,
+        starterSeedVersion: 16,
         budgets: { ...def.settings.budgets, ...(remote.settings?.budgets || {}) },
         ownerLabels: { ...DEFAULT_OWNER_LABELS, ...(remote.settings?.ownerLabels || {}) },
         targets: { ...def.settings.targets, ...(remote.settings?.targets || {}) }
@@ -1592,6 +1623,18 @@
     return parts.slice(0, 2).join(' ');
   }
 
+  function buildIngChipHtml(product, grams, availLabel = '') {
+    const thumbSrc = product.image || FALLBACK_SVG;
+    const shortName = shortProductTitle(product.name) || product.name;
+    return `
+      <span class="meal-ing-chip" title="${escapeHtml(product.name)}${availLabel ? ` · ${escapeHtml(availLabel)}` : ''}">
+        <img src="${escapeHtml(thumbSrc)}" alt="" onerror="this.onerror=null;this.src='${FALLBACK_SVG}'">
+        <span>${escapeHtml(shortName)}</span>
+        <span class="meal-ing-chip-grams mono">${grams}г</span>
+      </span>
+    `;
+  }
+
   function buildMealCardHtml(meal, owner, cookList, calcRef, orderIndex = 0) {
     let mealCost = 0;
     let mealWeight = 0;
@@ -1623,13 +1666,7 @@
         const thumbSrc = product.image || FALLBACK_SVG;
         const shortName = shortProductTitle(product.name) || product.name;
 
-        chips.push(`
-          <span class="meal-ing-chip" title="${escapeHtml(product.name)} · ${escapeHtml(avail.label)}">
-            <img src="${escapeHtml(thumbSrc)}" alt="" onerror="this.onerror=null;this.src='${FALLBACK_SVG}'">
-            <span>${escapeHtml(shortName)}</span>
-            <span class="meal-ing-chip-grams mono">${grams}г</span>
-          </span>
-        `);
+        chips.push(buildIngChipHtml(product, grams, avail.label));
 
         snackPreviews.push(`
           <span class="snack-gallery-item" title="${escapeHtml(product.name)}">
@@ -1796,6 +1833,14 @@
     }
 
     if (meal.isPrepGuide) {
+      const prepChipsHtml = (meal.prepChips || [])
+        .map((pc) => {
+          const p = getProductById(pc.productId);
+          if (!p) return '';
+          const avail = isMealProductAvailable(p, owner);
+          return buildIngChipHtml(p, Number(pc.grams) || 0, avail.label);
+        })
+        .join('');
       return `
         <article class="meal-card">
           ${heroMediaHtml}
@@ -1809,10 +1854,12 @@
               </div>
               <p class="meal-subtitle">${escapeHtml(meal.subtitle)}</p>
             </div>
-            <div class="meal-cost mono" style="font-size:12px;color:var(--text-secondary);">В контейнеры</div>
+            <div class="meal-cost mono" style="font-size:12px;color:var(--text-secondary);">${escapeHtml(meal.prepCostLabel || 'В контейнеры')}</div>
           </div>
 
           ${stepsHtml}
+
+          ${prepChipsHtml ? `<div class="meal-ing-chips">${prepChipsHtml}</div>` : ''}
 
           <div class="recipe-ready-banner is-ok" style="margin-top:auto;">
             ${escapeHtml(meal.prepBanner || 'Продукты учтены в порциях Дней 1, 2 и 3 — всего хватает из закупки')}
@@ -1875,7 +1922,7 @@
           : dayNums.filter((d) => String(d) === selectedFilter);
 
       const DAY_DESCRIPTIONS = {
-        1: 'Старт с сегодняшнего вечера: ① сделай заготовку в контейнеры на 2 дня вперёд, ② поешь свежий ужин и 2 перекуса',
+        1: 'Делай по порядку этапы ① → ② → ③ → ④ (каждый рецепт — свой отдельный блок) + 2 перекуса',
         2: 'Готовить не нужно (кроме 5-мин яичницы): достаём контейнеры, греем 3 мин (СВЧ / сковородка / аэрогриль) + 4 перекуса',
         3: 'Сэндвич в аэрогриле, греем оставшиеся котлеты и собираем салат «Нежный» за 4 мин + 4 перекуса'
       };
