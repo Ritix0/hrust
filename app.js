@@ -73,12 +73,18 @@
     return 'lunch';
   }
 
-  function migrateMealsV8(existingMeals, starterMeals = [], shouldUpgrade = false) {
+  function migrateMealsV10(existingMeals, starterMeals = [], shouldUpgradeV8 = false, shouldUpgradeV9 = false, shouldUpgradeV10 = false) {
     if (!Array.isArray(existingMeals) || existingMeals.length === 0) {
       return (starterMeals || []).map((m) => ({ ...m, items: (m.items || []).map((i) => ({ ...i })) }));
     }
     const hasDayLayout = existingMeals.some((m) => Number(m.day) > 0);
-    if (shouldUpgrade && !hasDayLayout && Array.isArray(starterMeals) && starterMeals.length > 0) {
+    const hasMultiSnacks = existingMeals.some((m) => m.id === 'me-d2-snack1');
+    const hasBatchPrep = existingMeals.some((m) => Boolean(m.prepLabel));
+    if (
+      ((shouldUpgradeV8 && !hasDayLayout) || (shouldUpgradeV9 && !hasMultiSnacks) || (shouldUpgradeV10 && !hasBatchPrep)) &&
+      Array.isArray(starterMeals) &&
+      starterMeals.length > 0
+    ) {
       return starterMeals.map((m) => ({ ...m, items: (m.items || []).map((i) => ({ ...i })) }));
     }
     return existingMeals;
@@ -116,7 +122,7 @@
     return {
       syncRev: 0,
       settings: {
-        starterSeedVersion: 8,
+        starterSeedVersion: 10,
         planDays: base.settings.planDays,
         budgets: { ...base.settings.budgets },
         mySharePercent: base.settings.mySharePercent,
@@ -216,6 +222,8 @@
       const needsSeedV6 = (parsed.settings?.starterSeedVersion || 0) < 6;
       const needsSeedV7 = (parsed.settings?.starterSeedVersion || 0) < 7;
       const needsSeedV8 = (parsed.settings?.starterSeedVersion || 0) < 8;
+      const needsSeedV9 = (parsed.settings?.starterSeedVersion || 0) < 9;
+      const needsSeedV10 = (parsed.settings?.starterSeedVersion || 0) < 10;
       const oldMeCartEmpty = Object.keys((parsed.carts && parsed.carts.me) || {}).length === 0;
       const oldMeCookEmpty = !parsed.cookingPlanByOwner || !Array.isArray(parsed.cookingPlanByOwner.me) || parsed.cookingPlanByOwner.me.length === 0;
       const oldMeMealsEmpty = !parsed.mealsByOwner || !Array.isArray(parsed.mealsByOwner.me) || parsed.mealsByOwner.me.every((m) => !m.items || m.items.length === 0);
@@ -265,14 +273,14 @@
         const defSubById = new Map(def.mealsByOwner.me.map((m) => [m.id, m.subtitle]));
         meMealsFinal = meMealsFinal.map((m) => (defSubById.has(m.id) ? { ...m, subtitle: defSubById.get(m.id) } : m));
       }
-      meMealsFinal = migrateMealsV8(meMealsFinal, def.mealsByOwner.me, needsSeedV8);
+      meMealsFinal = migrateMealsV10(meMealsFinal, def.mealsByOwner.me, needsSeedV8, needsSeedV9, needsSeedV10);
 
       const nextState = {
         syncRev: Number(parsed.syncRev) || 1,
         settings: {
           ...def.settings,
           ...(parsed.settings || {}),
-          starterSeedVersion: 8,
+          starterSeedVersion: 10,
           budgets: { ...def.settings.budgets, ...(parsed.settings && parsed.settings.budgets ? parsed.settings.budgets : {}) },
           ownerLabels: { ...DEFAULT_OWNER_LABELS, ...(parsed.settings && parsed.settings.ownerLabels ? parsed.settings.ownerLabels : {}) },
           targets: nextTargets
@@ -298,12 +306,12 @@
           me:
             needsSeedV2 && oldMeCookEmpty
               ? def.cookingPlanByOwner.me
-              : migrateCookPlanNoOven((parsed.cookingPlanByOwner && parsed.cookingPlanByOwner.me) || def.cookingPlanByOwner.me, def.cookingPlanByOwner.me, needsSeedV8),
+              : migrateCookPlanNoOven((parsed.cookingPlanByOwner && parsed.cookingPlanByOwner.me) || def.cookingPlanByOwner.me, def.cookingPlanByOwner.me, needsSeedV10),
           her: migrateCookPlanNoOven((parsed.cookingPlanByOwner && parsed.cookingPlanByOwner.her) || def.cookingPlanByOwner.her),
           shared: migrateCookPlanNoOven((parsed.cookingPlanByOwner && parsed.cookingPlanByOwner.shared) || def.cookingPlanByOwner.shared)
         }
       };
-      if (needsSeedV3 || needsSeedV4 || needsSeedV5 || needsSeedV6 || needsSeedV7 || needsSeedV8) {
+      if (needsSeedV3 || needsSeedV4 || needsSeedV5 || needsSeedV6 || needsSeedV7 || needsSeedV8 || needsSeedV9 || needsSeedV10) {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(nextState)); } catch {}
       }
       return nextState;
@@ -464,10 +472,10 @@
     }
     syncedMeals = {
       ...syncedMeals,
-      me: migrateMealsV8(syncedMeals.me, def.mealsByOwner.me, remoteSeedVer < 8)
+      me: migrateMealsV10(syncedMeals.me, def.mealsByOwner.me, remoteSeedVer < 8, remoteSeedVer < 9, remoteSeedVer < 10)
     };
     const syncedCookPlan = {
-      me: migrateCookPlanNoOven(remote.cookingPlanByOwner?.me || def.cookingPlanByOwner.me, def.cookingPlanByOwner.me, remoteSeedVer < 8),
+      me: migrateCookPlanNoOven(remote.cookingPlanByOwner?.me || def.cookingPlanByOwner.me, def.cookingPlanByOwner.me, remoteSeedVer < 10),
       her: migrateCookPlanNoOven(remote.cookingPlanByOwner?.her || def.cookingPlanByOwner.her),
       shared: migrateCookPlanNoOven(remote.cookingPlanByOwner?.shared || def.cookingPlanByOwner.shared)
     };
@@ -476,7 +484,7 @@
       settings: {
         ...def.settings,
         ...(remote.settings || {}),
-        starterSeedVersion: 8,
+        starterSeedVersion: 10,
         budgets: { ...def.settings.budgets, ...(remote.settings?.budgets || {}) },
         ownerLabels: { ...DEFAULT_OWNER_LABELS, ...(remote.settings?.ownerLabels || {}) },
         targets: { ...def.settings.targets, ...(remote.settings?.targets || {}) }
@@ -1559,10 +1567,12 @@
 
         const avail = isMealProductAvailable(product, owner);
         const dotCls = avail.ok ? 'meal-item-owned-dot' : 'meal-item-owned-dot is-missing';
+        const thumbSrc = product.image || FALLBACK_SVG;
 
         return `
           <div class="meal-item-row">
             <span class="meal-item-name-wrap" title="${escapeHtml(product.name)} · ${escapeHtml(avail.label)}">
+              <img class="meal-item-thumb" src="${escapeHtml(thumbSrc)}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_SVG}'">
               <span class="${dotCls}" aria-hidden="true"></span>
               <span class="meal-item-name">${escapeHtml(product.name)}</span>
             </span>
@@ -1591,21 +1601,24 @@
     }
 
     const slotKey = getMealSlotFromMealId(meal);
+    const isSnackCard = slotKey === 'snack';
     const mealDay = Number(meal.day) || 0;
-    const linkedRecipes = cookList.filter((c) => {
-      const cSlot = c.mealSlot || guessMealSlotFromTitle(c.title, c.main_category, c.subcategory);
-      if (cSlot !== slotKey) return false;
-      if (mealDay > 0) {
-        const cDay = Number(c.day) || 0;
-        return cDay === mealDay || cDay === 0;
-      }
-      return true;
-    });
+    const linkedRecipes = isSnackCard
+      ? []
+      : cookList.filter((c) => {
+          const cSlot = c.mealSlot || guessMealSlotFromTitle(c.title, c.main_category, c.subcategory);
+          if (cSlot !== slotKey) return false;
+          if (mealDay > 0) {
+            const cDay = Number(c.day) || 0;
+            return cDay === mealDay || cDay === 0;
+          }
+          return true;
+        });
 
     const linkedHtml = linkedRecipes.length
       ? `<div class="meal-recipes-strip">${linkedRecipes
           .map((rec) => {
-            const dayStr = Number(rec.day) === 0 ? 'на 3 дн.' : `День ${rec.day}`;
+            const dayStr = Number(rec.day) === 0 ? 'заготовка' : `День ${rec.day}`;
             const methodStr = rec.cookMethod ? `${rec.cookMethod} · ` : '';
             return `<button class="meal-recipe-pill" type="button" data-open-recipe="${rec.recipeId}" title="Открыть рецепт «${escapeHtml(rec.title)}»">
               <span class="meal-recipe-pill-title">${escapeHtml(rec.title)}</span>
@@ -1615,10 +1628,15 @@
           .join('')}</div>`
       : '';
 
+    const prepBadge = meal.prepLabel
+      ? `<div class="meal-prep-pill is-${escapeHtml(meal.prepTone || 'reheat')}">${escapeHtml(meal.prepLabel)}</div>`
+      : '';
+
     return `
-      <article class="meal-card">
+      <article class="meal-card${isSnackCard ? ' is-snack' : ''}">
         <div class="meal-header">
           <div>
+            ${prepBadge}
             <h3 class="meal-title">${escapeHtml(meal.title)}</h3>
             <p class="meal-subtitle">${escapeHtml(meal.subtitle)}</p>
           </div>
@@ -1668,16 +1686,28 @@
           : dayNums.filter((d) => String(d) === selectedFilter);
 
       const DAY_DESCRIPTIONS = {
-        1: 'Старт с сегодняшнего вечера — утром и днём уже были допы, вечером готовим ужин и перекус',
-        2: 'Полный день (4 приёма пищи) — сытное меню из свежей закупки без духовки',
-        3: 'Полный день (4 приёма пищи) — доедаем свежее филе и овощи, остальное уходит в запас'
+        1: 'Главная готовка (1 раз на 3 дня): тушим подливу, жарим котлеты и варим спагетти с яйцами + 2 быстрых перекуса',
+        2: 'Готовить не нужно (кроме 5-мин яичницы): достаём контейнеры, греем 3 мин (СВЧ / сковородка / аэрогриль) + 4 перекуса',
+        3: 'Сэндвич в аэрогриле, греем оставшиеся котлеты и собираем салат «Нежный» за 4 мин + 4 перекуса'
       };
 
       grid.innerHTML = (daysToShow.length ? daysToShow : dayNums)
         .map((dayNum) => {
           const dayMeals = meals.filter((m) => (Number(m.day) || 0) === dayNum);
+          const mainMeals = dayMeals.filter((m) => getMealSlotFromMealId(m) !== 'snack');
+          const snackMeals = dayMeals.filter((m) => getMealSlotFromMealId(m) === 'snack');
           const dayCalc = { cost: 0, weight: 0, kcal: 0, protein: 0, fat: 0, carbs: 0 };
-          const cardsHtml = dayMeals.map((m) => buildMealCardHtml(m, owner, cookList, dayCalc)).join('');
+          const mainHtml = mainMeals.map((m) => buildMealCardHtml(m, owner, cookList, dayCalc)).join('');
+          const snacksHtml = snackMeals.map((m) => buildMealCardHtml(m, owner, cookList, dayCalc)).join('');
+          const snacksSection = snackMeals.length
+            ? `<div class="day-snacks-section">
+                <div class="day-snacks-header">
+                  <h4 class="day-snacks-title">Мелкие перекусы дня (${snackMeals.length})</h4>
+                  <span class="day-snacks-sub">Достал из холодильника / сделал бутерброд за 0–1 мин · никакого пустого хлеба</span>
+                </div>
+                <div class="day-snacks-grid">${snacksHtml}</div>
+              </div>`
+            : '';
 
           totalCalc.cost += dayCalc.cost;
           totalCalc.weight += dayCalc.weight;
@@ -1686,9 +1716,9 @@
 
           const dayTitle =
             dayNum === 1 && owner === 'me'
-              ? 'День 1 · Сегодня (с вечера)'
+              ? 'День 1 · Сегодня (готовим заготовку 1 раз)'
               : dayNum > 0
-              ? `День ${dayNum} · Полный день`
+              ? `День ${dayNum} · Разогрев и сборка (2–5 мин)`
               : 'Общие блюда';
           const dayNote = owner === 'me' ? DAY_DESCRIPTIONS[dayNum] || '' : '';
           const overBudget = dayCalc.cost > dailyBudget;
@@ -1714,7 +1744,8 @@
                   <span>Б ${Math.round(dayCalc.protein)} · Ж ${Math.round(dayCalc.fat)} · У ${Math.round(dayCalc.carbs)}</span>
                 </div>
               </div>
-              <div class="meals-grid">${cardsHtml}</div>
+              ${mainMeals.length ? `<div class="meals-grid">${mainHtml}</div>` : ''}
+              ${snacksSection}
             </section>
           `;
         })
@@ -1760,12 +1791,12 @@
           <p>Куриное филе, голени, яйца, рис (в приоритете) и гречка, ряженка, сыры, моцарелла, фасоль, картофель, салаты, обычный и сырный майонез «Здрава».</p>
         </div>
         <div class="prefs-col">
-          <span class="prefs-badge is-avoid">Не добавлять</span>
-          <p>Творог (кроме творожного сыра), кефир, тунец в банке, икра трески, кабачки, а также чужой майонез (берём только «Здраву»).</p>
+          <span class="prefs-badge is-avoid">Не добавлять и не подавать пустым</span>
+          <p>Творог (кроме творожного сыра), кефир, тунец в банке, икра трески, кабачки, пустой хлеб без начинки (батон — только с маслом, сыром, яйцом, курицей или томатом) и чужой майонез (берём только «Здраву»).</p>
         </div>
         <div class="prefs-col">
-          <span class="prefs-badge is-ok">Цель и техника (175 см / 65 кг)</span>
-          <p>~2 450 ккал и ~120 г белка до 600 ₽/день. Только сковородка, кастрюля и аэрогриль (без духовки).</p>
+          <span class="prefs-badge is-ok">Режим, цель и техника (175 см / 65 кг)</span>
+          <p>Готовка в 1 день (дальше только сборка и разогрев: сковородка, микроволновка или аэрогриль, без духовки). 3–5 мелких перекусов в день, ~2 450 ккал и ~120 г белка до 600 ₽/день.</p>
         </div>
       `;
     } else if (scope === 'her') {
@@ -2990,7 +3021,10 @@
       return (hasWordPrefixClient(prod, 'салат') && !prod.includes('продукт')) || hasWordPrefixClient(prod, 'айсберг') || hasWordPrefixClient(prod, 'рукол') || hasWordPrefixClient(prod, 'шпинат');
     }
     if (hasWordPrefixClient(ing, 'зелен') && !ing.includes('лук') && !ing.includes('горош') && !ing.includes('перец') && !ing.includes('яблок') && !ing.includes('чай') && !ing.includes('салат')) {
-      return hasWordPrefixClient(prod, 'укроп') || hasWordPrefixClient(prod, 'петруш') || hasWordPrefixClient(prod, 'кинз') || (hasWordPrefixClient(prod, 'лук') && prod.includes('зелен'));
+      return hasWordPrefixClient(prod, 'укроп') || hasWordPrefixClient(prod, 'петруш') || hasWordPrefixClient(prod, 'кинз') || hasWordPrefixClient(prod, 'зелен') || (hasWordPrefixClient(prod, 'лук') && prod.includes('зелен'));
+    }
+    if (hasWordPrefixClient(ing, 'укроп') || hasWordPrefixClient(ing, 'петруш')) {
+      return hasWordPrefixClient(prod, 'укроп') || hasWordPrefixClient(prod, 'петруш') || hasWordPrefixClient(prod, 'зелен');
     }
     if (hasWordPrefixClient(ing, 'лимон') && !ing.includes('трава') && !ing.includes('цедр')) {
       return hasWordPrefixClient(prod, 'лимон');
@@ -3329,8 +3363,11 @@
   function fixRecipeImgUrl(u) {
     if (!u) return FALLBACK_SVG;
     const urlStr = String(u);
-    if ((location.protocol === 'http:' || location.protocol === 'https:') && /^https?:\/\/img\.povar\.ru\//i.test(urlStr)) {
+    if (typeof hasLocalApi !== 'undefined' && hasLocalApi && /^https?:\/\/img\.povar\.ru\//i.test(urlStr)) {
       return `/api/recipe-img?u=${encodeURIComponent(urlStr)}`;
+    }
+    if (/^http:\/\/img\.povar\.ru\//i.test(urlStr)) {
+      return urlStr.replace(/^http:\/\//i, 'https://');
     }
     return urlStr;
   }
