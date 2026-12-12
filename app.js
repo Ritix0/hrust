@@ -136,7 +136,7 @@
     return {
       syncRev: 0,
       settings: {
-        starterSeedVersion: 12,
+        starterSeedVersion: 13,
         planDays: base.settings.planDays,
         budgets: { ...base.settings.budgets },
         mySharePercent: base.settings.mySharePercent,
@@ -167,7 +167,10 @@
         me: Array.isArray(base.starterCookingPlanByOwner?.me) ? base.starterCookingPlanByOwner.me.map((x) => ({ ...x })) : [],
         her: Array.isArray(base.starterCookingPlanByOwner?.her) ? base.starterCookingPlanByOwner.her.map((x) => ({ ...x })) : [],
         shared: Array.isArray(base.starterCookingPlanByOwner?.shared) ? base.starterCookingPlanByOwner.shared.map((x) => ({ ...x })) : []
-      }
+      },
+      mealPlanHistory: Array.isArray(base.starterMealPlanHistory)
+        ? base.starterMealPlanHistory.map((h) => ({ ...h, dishes: [...(h.dishes || [])] }))
+        : []
     };
   }
 
@@ -240,6 +243,7 @@
       const needsSeedV10 = (parsed.settings?.starterSeedVersion || 0) < 10;
       const needsSeedV11 = (parsed.settings?.starterSeedVersion || 0) < 11;
       const needsSeedV12 = (parsed.settings?.starterSeedVersion || 0) < 12;
+      const needsSeedV13 = (parsed.settings?.starterSeedVersion || 0) < 13;
       const oldMeCartEmpty = Object.keys((parsed.carts && parsed.carts.me) || {}).length === 0;
       const oldMeCookEmpty = !parsed.cookingPlanByOwner || !Array.isArray(parsed.cookingPlanByOwner.me) || parsed.cookingPlanByOwner.me.length === 0;
       const oldMeMealsEmpty = !parsed.mealsByOwner || !Array.isArray(parsed.mealsByOwner.me) || parsed.mealsByOwner.me.every((m) => !m.items || m.items.length === 0);
@@ -296,7 +300,7 @@
         settings: {
           ...def.settings,
           ...(parsed.settings || {}),
-          starterSeedVersion: 12,
+          starterSeedVersion: 13,
           budgets: { ...def.settings.budgets, ...(parsed.settings && parsed.settings.budgets ? parsed.settings.budgets : {}) },
           ownerLabels: { ...DEFAULT_OWNER_LABELS, ...(parsed.settings && parsed.settings.ownerLabels ? parsed.settings.ownerLabels : {}) },
           targets: nextTargets
@@ -322,12 +326,13 @@
           me:
             needsSeedV2 && oldMeCookEmpty
               ? def.cookingPlanByOwner.me
-              : migrateCookPlanNoOven((parsed.cookingPlanByOwner && parsed.cookingPlanByOwner.me) || def.cookingPlanByOwner.me, def.cookingPlanByOwner.me, needsSeedV10),
+              : migrateCookPlanNoOven((parsed.cookingPlanByOwner && parsed.cookingPlanByOwner.me) || def.cookingPlanByOwner.me, def.cookingPlanByOwner.me, needsSeedV13),
           her: migrateCookPlanNoOven((parsed.cookingPlanByOwner && parsed.cookingPlanByOwner.her) || def.cookingPlanByOwner.her),
           shared: migrateCookPlanNoOven((parsed.cookingPlanByOwner && parsed.cookingPlanByOwner.shared) || def.cookingPlanByOwner.shared)
-        }
+        },
+        mealPlanHistory: Array.isArray(parsed.mealPlanHistory) ? parsed.mealPlanHistory : def.mealPlanHistory
       };
-      if (needsSeedV3 || needsSeedV4 || needsSeedV5 || needsSeedV6 || needsSeedV7 || needsSeedV8 || needsSeedV9 || needsSeedV10 || needsSeedV11 || needsSeedV12) {
+      if (needsSeedV3 || needsSeedV4 || needsSeedV5 || needsSeedV6 || needsSeedV7 || needsSeedV8 || needsSeedV9 || needsSeedV10 || needsSeedV11 || needsSeedV12 || needsSeedV13) {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(nextState)); } catch {}
       }
       return nextState;
@@ -491,7 +496,7 @@
       me: migrateMealsV12(syncedMeals.me, def.mealsByOwner.me, remoteSeedVer < 8, remoteSeedVer < 9, remoteSeedVer < 10, remoteSeedVer < 11, remoteSeedVer < 12)
     };
     const syncedCookPlan = {
-      me: migrateCookPlanNoOven(remote.cookingPlanByOwner?.me || def.cookingPlanByOwner.me, def.cookingPlanByOwner.me, remoteSeedVer < 10),
+      me: migrateCookPlanNoOven(remote.cookingPlanByOwner?.me || def.cookingPlanByOwner.me, def.cookingPlanByOwner.me, remoteSeedVer < 13),
       her: migrateCookPlanNoOven(remote.cookingPlanByOwner?.her || def.cookingPlanByOwner.her),
       shared: migrateCookPlanNoOven(remote.cookingPlanByOwner?.shared || def.cookingPlanByOwner.shared)
     };
@@ -500,7 +505,7 @@
       settings: {
         ...def.settings,
         ...(remote.settings || {}),
-        starterSeedVersion: 12,
+        starterSeedVersion: 13,
         budgets: { ...def.settings.budgets, ...(remote.settings?.budgets || {}) },
         ownerLabels: { ...DEFAULT_OWNER_LABELS, ...(remote.settings?.ownerLabels || {}) },
         targets: { ...def.settings.targets, ...(remote.settings?.targets || {}) }
@@ -518,7 +523,8 @@
       },
       pantryItems: remotePantry,
       mealsByOwner: syncedMeals,
-      cookingPlanByOwner: syncedCookPlan
+      cookingPlanByOwner: syncedCookPlan,
+      mealPlanHistory: Array.isArray(remote.mealPlanHistory) ? remote.mealPlanHistory : def.mealPlanHistory
     };
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
     syncSettingsInputs();
@@ -1926,6 +1932,90 @@
     document.getElementById('plannerTotalCost').textContent = formatRub(totalCalc.cost);
     document.getElementById('plannerTotalWeight').textContent = formatGrams(totalCalc.weight);
     document.getElementById('plannerTotalMacros').textContent = `${Math.round(totalCalc.kcal)} ккал · Б ${Math.round(totalCalc.protein)} г`;
+    renderMealHistory();
+  }
+
+  function renderMealHistory() {
+    const listEl = document.getElementById('mealHistoryList');
+    const headEl = document.getElementById('mealHistoryHeading');
+    const list = Array.isArray(state.mealPlanHistory) ? state.mealPlanHistory : [];
+    if (headEl) headEl.textContent = `История 3-дневных меню (${list.length}) — что уже готовили`;
+    if (!listEl) return;
+
+    if (list.length === 0) {
+      listEl.innerHTML = `<div class="empty-state" style="padding:12px 0;">Пока нет сохранённых циклов. Нажми «Сохранить в историю» наверху перед тем, как соберём следующие 3 дня.</div>`;
+      return;
+    }
+
+    listEl.innerHTML = list
+      .map((h) => {
+        const dishesHtml = (h.dishes || [])
+          .map((d) => `<span class="history-dish-tag">${escapeHtml(d)}</span>`)
+          .join('');
+        const hasSnapshot = Array.isArray(h.mealsSnapshot) && h.mealsSnapshot.length > 0;
+        return `
+          <article class="history-cycle-card">
+            <div class="history-cycle-top">
+              <div>
+                <h4 class="history-cycle-title">${escapeHtml(h.title || '3-дневный цикл')}</h4>
+                <div class="history-cycle-meta mono">${escapeHtml(h.dateLabel || '')} · ${h.totalCost ? formatRub(h.totalCost) : '—'}${h.avgKcal ? ` · ~${Math.round(h.avgKcal)} ккал/дн` : ''}</div>
+              </div>
+            </div>
+            <div class="history-cycle-dishes">${dishesHtml}</div>
+            <div class="history-cycle-actions">
+              ${hasSnapshot ? `<button class="btn btn-secondary btn-sm" type="button" data-history-load="${escapeHtml(h.id)}">Загрузить снова</button>` : ''}
+              <button class="btn btn-ghost btn-sm" type="button" data-history-del="${escapeHtml(h.id)}">Удалить</button>
+            </div>
+          </article>
+        `;
+      })
+      .join('');
+  }
+
+  function saveCurrentCycleToHistory() {
+    const owner = ui.plannerOwner || 'me';
+    const meals = (state.mealsByOwner && state.mealsByOwner[owner]) || [];
+    const cookList = (state.cookingPlanByOwner && state.cookingPlanByOwner[owner]) || [];
+    if (meals.length === 0 && cookList.length === 0) {
+      showToast('Текущий план пуст — нечего сохранять', true);
+      return;
+    }
+    let totalCost = 0;
+    let totalKcal = 0;
+    meals.forEach((m) => {
+      (m.items || []).forEach((it) => {
+        const p = getProductById(it.productId);
+        if (!p) return;
+        const g = Number(it.grams) || 0;
+        if (p.weight > 0) totalCost += (p.price / p.weight) * g;
+        totalKcal += ((p.kcal100 || 0) * g) / 100;
+      });
+    });
+    const days = Math.max(1, Number(state.settings.planDays) || 3);
+    const dishes = cookList.length
+      ? cookList.map((c) => c.title)
+      : meals.filter((m) => !m.isPrepGuide).map((m) => m.title);
+    const list = Array.isArray(state.mealPlanHistory) ? state.mealPlanHistory : [];
+    const nextNum = list.length + 1;
+    const todayStr = new Date().toLocaleDateString('ru-RU');
+    list.unshift({
+      id: `cycle-${Date.now()}`,
+      title: `Цикл №${nextNum} · ${getOwnerLabel(owner)}`,
+      dateLabel: `сохранён ${todayStr}`,
+      owner,
+      daysCount: days,
+      totalCost: Math.round(totalCost),
+      avgKcal: Math.round(totalKcal / days),
+      dishes: Array.from(new Set(dishes)).slice(0, 8),
+      mealsSnapshot: meals.map((m) => ({ ...m, items: (m.items || []).map((i) => ({ ...i })) })),
+      cookSnapshot: cookList.map((c) => ({ ...c }))
+    });
+    state.mealPlanHistory = list.slice(0, 30);
+    saveState();
+    renderMealHistory();
+    const sec = document.getElementById('mealHistorySection');
+    if (sec) sec.open = true;
+    showToast(`Цикл №${nextNum} сохранён в историю`);
   }
 
   function renderPrefsBanner() {
@@ -3542,15 +3632,75 @@
     return `${k['Калорийность']} ккал · Б ${k['Белки'] ?? '-'} · Ж ${k['Жиры'] ?? '-'} · У ${k['Углеводы'] ?? '-'}`;
   }
 
-  function formatScaledAmount(val, factor) {
-    if (val === null || val === undefined) return '';
+  function formatScaledIngredient(val, rawUnit, factor = 1) {
+    let unit = String(rawUnit || '').trim();
+    const uLowOrig = unit.toLowerCase();
+    if (val === null || val === undefined || String(val).trim() === '') {
+      return (uLowOrig === 'по вкусу' || uLowOrig.startsWith('част')) ? 'по вкусу' : unit || 'по вкусу';
+    }
     const str = String(val).trim();
-    const num = parseFloat(str.replace(',', '.'));
-    if (Number.isNaN(num)) return str;
-    const scaled = num * factor;
-    if (scaled >= 100) return String(Math.round(scaled));
-    if (scaled >= 10) return String(Number(scaled.toFixed(1)));
-    return String(Number(scaled.toFixed(2)));
+    let num = parseFloat(str.replace(',', '.'));
+    if (Number.isNaN(num)) return [str, unit].filter(Boolean).join(' ').trim();
+
+    num = num * (Number(factor) || 1);
+    if (num <= 0) return [str, unit].filter(Boolean).join(' ').trim();
+
+    if (uLowOrig === 'кг' || uLowOrig.startsWith('килограмм')) {
+      if (num < 2) {
+        num = num * 1000;
+        unit = 'г';
+      } else {
+        unit = 'кг';
+      }
+    } else if (uLowOrig === 'л' || uLowOrig.startsWith('литр')) {
+      if (num < 2) {
+        num = num * 1000;
+        unit = 'мл';
+      } else {
+        unit = 'л';
+      }
+    }
+
+    const uNow = unit.toLowerCase();
+    if (uNow === 'г' || uNow.startsWith('грамм')) {
+      const rounded = num >= 20 ? Math.round(num / 5) * 5 : Math.max(1, Math.round(num));
+      return `${rounded} г`;
+    }
+    if (uNow === 'мл' || uNow.startsWith('миллилитр')) {
+      const rounded = num >= 20 ? Math.round(num / 5) * 5 : Math.max(1, Math.round(num));
+      return `${rounded} мл`;
+    }
+    if (
+      uNow.startsWith('шт') ||
+      uNow.includes('лож') ||
+      uNow.includes('л.') ||
+      uNow.startsWith('стакан') ||
+      uNow.startsWith('ломт') ||
+      uNow.startsWith('кусоч') ||
+      uNow.startsWith('зубч') ||
+      uNow.startsWith('пуч') ||
+      uNow.startsWith('щеп') ||
+      uNow.startsWith('вето')
+    ) {
+      if (uNow.startsWith('шт')) unit = 'шт.';
+      else if (uNow.includes('ст.') || uNow.includes('столов')) unit = 'ст. л.';
+      else if (uNow.includes('ч.') || uNow.includes('чайн')) unit = 'ч. л.';
+      else if (uNow.startsWith('ломт')) unit = 'ломт.';
+      else if (uNow.startsWith('зубч')) unit = 'зубч.';
+      else if (uNow.startsWith('щеп')) unit = 'щеп.';
+
+      let valStr;
+      if (num < 0.35) valStr = '¼';
+      else if (num < 0.75) valStr = '½';
+      else if (num < 1.25) valStr = '1';
+      else if (num < 1.75) valStr = '1.5';
+      else valStr = String(Math.round(num * 2) / 2);
+
+      return `${valStr} ${unit}`.trim();
+    }
+
+    const cleanNum = num >= 10 ? Math.round(num) : Number(num.toFixed(1));
+    return [cleanNum, unit].filter(Boolean).join(' ').trim();
   }
 
   function renderRecipeCategoryTabs() {
@@ -3809,8 +3959,7 @@
 
     const ingsHtml = evalRes.list
       .map(({ ing, isWater, inPantryItem, inBasket, inCatalog, compat }) => {
-        const scaledAmt = formatScaledAmount(ing.amount_per_one_portion, factor);
-        const amountStr = [scaledAmt, ing.unit].filter(Boolean).join(' ').trim();
+        const amountStr = formatScaledIngredient(ing.amount_per_one_portion, ing.unit, factor);
         let badgeHtml = '';
         let addBtnHtml = '';
         let rowClass = '';
@@ -4009,6 +4158,35 @@
     const items = (state.cookingPlanByOwner && state.cookingPlanByOwner[owner]) || [];
     const allIngs = items.flatMap((x) => x.ingredients || []);
     addRecipeIngredientsToBasket(allIngs, owner);
+  });
+
+  document.getElementById('btnSaveCycleHistory')?.addEventListener('click', saveCurrentCycleToHistory);
+
+  document.getElementById('mealHistoryList')?.addEventListener('click', (e) => {
+    const loadBtn = e.target.closest('[data-history-load]');
+    if (loadBtn) {
+      const entry = (state.mealPlanHistory || []).find((x) => x.id === loadBtn.dataset.historyLoad);
+      if (entry && Array.isArray(entry.mealsSnapshot)) {
+        const targetOwner = entry.owner || ui.plannerOwner || 'me';
+        state.mealsByOwner[targetOwner] = entry.mealsSnapshot.map((m) => ({
+          ...m,
+          items: (m.items || []).map((i) => ({ ...i }))
+        }));
+        if (Array.isArray(entry.cookSnapshot)) {
+          state.cookingPlanByOwner[targetOwner] = entry.cookSnapshot.map((c) => ({ ...c }));
+        }
+        saveState();
+        renderAll();
+        showToast(`Загружен «${entry.title}»`);
+      }
+      return;
+    }
+    const delBtn = e.target.closest('[data-history-del]');
+    if (delBtn) {
+      state.mealPlanHistory = (state.mealPlanHistory || []).filter((x) => x.id !== delBtn.dataset.historyDel);
+      saveState();
+      renderMealHistory();
+    }
   });
 
   document.getElementById('cookingDayPills')?.addEventListener('click', (e) => {

@@ -343,14 +343,88 @@ export function getRecipesMeta() {
   return ensureRecipeIndex().meta;
 }
 
+export function normalizeRecipeIngredient(ing) {
+  if (!ing || typeof ing !== 'object') return ing;
+  let num = parseFloat(String(ing.amount_per_one_portion ?? '').replace(',', '.'));
+  let unit = String(ing.unit || '').trim();
+  const unitLow = unit.toLowerCase();
+
+  if (!Number.isNaN(num) && num > 0) {
+    // Переводим доли килограммов и литров в граммы/мл
+    if (unitLow === 'кг' || unitLow.startsWith('килограмм')) {
+      if (num < 2) {
+        num = num * 1000;
+        unit = 'г';
+      }
+    } else if (unitLow === 'л' || unitLow.startsWith('литр')) {
+      if (num < 2) {
+        num = num * 1000;
+        unit = 'мл';
+      }
+    }
+
+    const uNow = unit.toLowerCase();
+    if (uNow === 'г' || uNow.startsWith('грамм')) {
+      num = num >= 20 ? Math.round(num / 5) * 5 : Math.max(1, Math.round(num));
+      unit = 'г';
+    } else if (uNow === 'мл' || uNow.startsWith('миллилитр')) {
+      num = num >= 20 ? Math.round(num / 5) * 5 : Math.max(1, Math.round(num));
+      unit = 'мл';
+    } else if (
+      uNow.startsWith('шт') ||
+      uNow.includes('лож') ||
+      uNow.startsWith('ст.') ||
+      uNow.startsWith('ч.') ||
+      uNow.startsWith('стакан') ||
+      uNow.startsWith('ломт') ||
+      uNow.startsWith('кусоч') ||
+      uNow.startsWith('зубч') ||
+      uNow.startsWith('пуч') ||
+      uNow.startsWith('щеп') ||
+      uNow.startsWith('вето')
+    ) {
+      // Отсекаем явные опечатки кратности (напр. 16.13 огурца на порцию)
+      if (uNow.startsWith('шт') && num > 6) {
+        num = Math.max(1, Math.min(3, Math.round(num / 8)));
+      }
+      if (num < 0.35) num = 0.25;
+      else if (num < 0.75) num = 0.5;
+      else if (num < 1.25) num = 1;
+      else if (num < 1.75) num = 1.5;
+      else num = Math.round(num * 2) / 2;
+
+      if (uNow.startsWith('шт')) unit = 'шт.';
+      else if (uNow.includes('ст.') || uNow.includes('столов')) unit = 'ст. л.';
+      else if (uNow.includes('ч.') || uNow.includes('чайн')) unit = 'ч. л.';
+      else if (uNow.startsWith('ломт')) unit = 'ломт.';
+      else if (uNow.startsWith('зубч')) unit = 'зубч.';
+      else if (uNow.startsWith('щеп')) unit = 'щеп.';
+    } else {
+      num = Math.round(num * 10) / 10;
+    }
+
+    return { ...ing, amount_per_one_portion: num, unit };
+  }
+
+  return {
+    ...ing,
+    unit: (unitLow === 'по вкусу' || unitLow.startsWith('част')) ? 'по вкусу' : unit
+  };
+}
+
 export function getRecipeDetailById(id) {
   const num = Number(id);
   const { items } = ensureRecipeIndex();
   if (!Number.isInteger(num) || num < 0 || num >= items.length) return null;
   const item = items[num];
+  const raw = item.raw || {};
+  const cleanIngs = Array.isArray(raw.ingredients_per_one_portion)
+    ? raw.ingredients_per_one_portion.map(normalizeRecipeIngredient)
+    : [];
   return {
     id: item.id,
-    ...item.raw,
+    ...raw,
+    ingredients_per_one_portion: cleanIngs,
     cost_budget: item.costBudget,
     max_portions: item.maxPortions,
     cost_per_portion: item.costPerPortion,

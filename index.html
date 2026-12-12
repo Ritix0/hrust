@@ -360,6 +360,7 @@
         <div class="planner-day-tabs-bar">
           <div class="subcat-pills-row" id="cookingDayPills"></div>
           <div class="cooking-plan-actions">
+            <button class="btn btn-secondary btn-sm" id="btnSaveCycleHistory" type="button" title="Запомнить текущие 3 дня в историю">Сохранить в историю</button>
             <button class="btn btn-secondary btn-sm" id="btnAddAllMissingToBasket" type="button">Добавить недостающие в чек</button>
             <button class="btn btn-primary btn-sm" id="btnGoToRecipes" type="button">+ Подобрать рецепт</button>
           </div>
@@ -374,6 +375,16 @@
           </summary>
           <div class="cooking-plan-drawer-body">
             <div class="cooking-plan-grid" id="cookingPlanGrid"></div>
+          </div>
+        </details>
+
+        <details class="cooking-plan-drawer" id="mealHistorySection">
+          <summary class="cooking-plan-drawer-summary">
+            <span id="mealHistoryHeading">История 3-дневных меню (что уже готовили)</span>
+            <span class="cooking-plan-drawer-hint">Чтобы не повторяться при следующих сборках ▾</span>
+          </summary>
+          <div class="cooking-plan-drawer-body">
+            <div class="history-cycles-list" id="mealHistoryList"></div>
           </div>
         </details>
       </section>

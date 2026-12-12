@@ -5456,11 +5456,11 @@ window.STARTER_DATA = {
             "mealSlot": "dinner",
             "cookMethod": "Заготовка Д1 (Сковородка) · греть в Д2",
             "ingredients": [
-                  { "name": "Куриное филе", "amount_per_one_portion": 160, "unit": "грамм" },
-                  { "name": "Сметана", "amount_per_one_portion": 40, "unit": "грамм" },
-                  { "name": "Луковица", "amount_per_one_portion": 0.27, "unit": "штука" },
-                  { "name": "Зелень, соль и специи", "amount_per_one_portion": "", "unit": "По вкусу" },
-                  { "name": "Растительное масло", "amount_per_one_portion": "", "unit": "По вкусу" }
+                  { "name": "Куриное филе", "amount_per_one_portion": 160, "unit": "г" },
+                  { "name": "Сметана", "amount_per_one_portion": 40, "unit": "г" },
+                  { "name": "Луковица", "amount_per_one_portion": 0.5, "unit": "шт." },
+                  { "name": "Зелень, соль и специи", "amount_per_one_portion": "", "unit": "по вкусу" },
+                  { "name": "Растительное масло", "amount_per_one_portion": "", "unit": "по вкусу" }
             ],
             "steps_count": 6,
             "has_step_images": true,
@@ -5479,11 +5479,11 @@ window.STARTER_DATA = {
             "mealSlot": "lunch",
             "cookMethod": "Заготовка Д1 (Сковородка/Аэрогриль) · греть в Д2–Д3",
             "ingredients": [
-                  { "name": "Куриная грудка", "amount_per_one_portion": 220, "unit": "грамм" },
-                  { "name": "Яйца", "amount_per_one_portion": 1, "unit": "штука" },
-                  { "name": "Твёрдый сыр", "amount_per_one_portion": 25, "unit": "грамм" },
-                  { "name": "Сметана", "amount_per_one_portion": 35, "unit": "грамм" },
-                  { "name": "Специи", "amount_per_one_portion": "", "unit": "По вкусу" }
+                  { "name": "Куриная грудка", "amount_per_one_portion": 220, "unit": "г" },
+                  { "name": "Яйца", "amount_per_one_portion": 1, "unit": "шт." },
+                  { "name": "Твёрдый сыр", "amount_per_one_portion": 25, "unit": "г" },
+                  { "name": "Сметана", "amount_per_one_portion": 35, "unit": "г" },
+                  { "name": "Специи", "amount_per_one_portion": "", "unit": "по вкусу" }
             ],
             "steps_count": 4,
             "has_step_images": true,
@@ -5502,11 +5502,11 @@ window.STARTER_DATA = {
             "mealSlot": "breakfast",
             "cookMethod": "Быстро на сковороде · 5 мин",
             "ingredients": [
-                  { "name": "Яйца", "amount_per_one_portion": 3, "unit": "штуки" },
-                  { "name": "Растительное масло", "amount_per_one_portion": 2, "unit": "ч. ложки" },
-                  { "name": "Луковица", "amount_per_one_portion": 1, "unit": "штука" },
-                  { "name": "Помидоры", "amount_per_one_portion": 3, "unit": "штуки" },
-                  { "name": "Соль, перец, специи", "amount_per_one_portion": "", "unit": "По вкусу" }
+                  { "name": "Яйца", "amount_per_one_portion": 3, "unit": "шт." },
+                  { "name": "Растительное масло", "amount_per_one_portion": 2, "unit": "ч. л." },
+                  { "name": "Луковица", "amount_per_one_portion": 1, "unit": "шт." },
+                  { "name": "Помидоры", "amount_per_one_portion": 3, "unit": "шт." },
+                  { "name": "Соль, перец, специи", "amount_per_one_portion": "", "unit": "по вкусу" }
             ],
             "steps_count": 9,
             "has_step_images": true,
@@ -5525,11 +5525,11 @@ window.STARTER_DATA = {
             "mealSlot": "breakfast",
             "cookMethod": "Аэрогриль / сковородка · 3 мин",
             "ingredients": [
-                  { "name": "Белый хлеб", "amount_per_one_portion": 3, "unit": "ломтика" },
-                  { "name": "Яйцо", "amount_per_one_portion": 1.5, "unit": "штуки" },
-                  { "name": "Сыр", "amount_per_one_portion": 35, "unit": "грамм" },
-                  { "name": "Масло сливочное", "amount_per_one_portion": 15, "unit": "грамм" },
-                  { "name": "Соль", "amount_per_one_portion": "", "unit": "По вкусу" }
+                  { "name": "Белый хлеб", "amount_per_one_portion": 3, "unit": "ломт." },
+                  { "name": "Яйцо", "amount_per_one_portion": 1.5, "unit": "шт." },
+                  { "name": "Сыр", "amount_per_one_portion": 35, "unit": "г" },
+                  { "name": "Масло сливочное", "amount_per_one_portion": 15, "unit": "г" },
+                  { "name": "Соль", "amount_per_one_portion": "", "unit": "по вкусу" }
             ],
             "steps_count": 8,
             "has_step_images": true,
@@ -5548,11 +5548,11 @@ window.STARTER_DATA = {
             "mealSlot": "dinner",
             "cookMethod": "Сборка 4 мин (из отварного филе и яиц)",
             "ingredients": [
-                  { "name": "Куриное филе", "amount_per_one_portion": 154, "unit": "грамм" },
-                  { "name": "Яйцо", "amount_per_one_portion": 2, "unit": "штуки" },
-                  { "name": "Сыр", "amount_per_one_portion": 35, "unit": "грамм" },
-                  { "name": "Майонез", "amount_per_one_portion": 20, "unit": "грамм" },
-                  { "name": "Соль", "amount_per_one_portion": "", "unit": "По вкусу" }
+                  { "name": "Куриное филе", "amount_per_one_portion": 160, "unit": "г" },
+                  { "name": "Яйцо", "amount_per_one_portion": 2, "unit": "шт." },
+                  { "name": "Сыр", "amount_per_one_portion": 35, "unit": "г" },
+                  { "name": "Майонез", "amount_per_one_portion": 20, "unit": "г" },
+                  { "name": "Соль", "amount_per_one_portion": "", "unit": "по вкусу" }
             ],
             "steps_count": 5,
             "has_step_images": true,
@@ -5922,5 +5922,25 @@ window.STARTER_DATA = {
       { id: 'shared-salad', title: 'Общий салат на двоих', subtitle: 'На ужин или к обеду', items: [] },
       { id: 'shared-main', title: 'Общее горячее на двоих', subtitle: 'Основное блюдо на 1–2 дня', items: [] }
     ]
-  }
+  },
+
+  starterMealPlanHistory: [
+    {
+      id: 'cycle-2026-12-12-me',
+      title: 'Цикл №1 · Куриная подлива, котлеты, спагетти и салаты',
+      dateLabel: '12.12–14.12.2026',
+      owner: 'me',
+      daysCount: 3,
+      totalCost: 1473,
+      avgKcal: 2648,
+      dishes: [
+        'Подлива из куриного филе со сметаной',
+        'Рубленые куриные котлеты с сыром',
+        'Яичница-болтунья с помидорами',
+        'Горячий сэндвич с сыром и яйцом',
+        'Салат «Нежный»',
+        'Перекусы: арахис, овощи, бутерброд с маслом и сыром'
+      ]
+    }
+  ]
 };
