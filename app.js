@@ -80,7 +80,8 @@
     shouldUpgradeV9 = false,
     shouldUpgradeV10 = false,
     shouldUpgradeV11 = false,
-    shouldUpgradeV12 = false
+    shouldUpgradeV12 = false,
+    shouldUpgradeV14 = false
   ) {
     if (!Array.isArray(existingMeals) || existingMeals.length === 0) {
       return (starterMeals || []).map((m) => ({ ...m, items: (m.items || []).map((i) => ({ ...i })) }));
@@ -100,6 +101,21 @@
       starterMeals.length > 0
     ) {
       return starterMeals.map((m) => ({ ...m, items: (m.items || []).map((i) => ({ ...i })) }));
+    }
+    if (shouldUpgradeV14 && Array.isArray(starterMeals)) {
+      const starterPrep = starterMeals.find((m) => m.id === 'me-d1-prep');
+      if (starterPrep) {
+        return existingMeals.map((m) =>
+          m.id === 'me-d1-prep'
+            ? {
+                ...m,
+                subtitle: starterPrep.subtitle,
+                quickSteps: starterPrep.quickSteps,
+                prepBanner: starterPrep.prepBanner
+              }
+            : m
+        );
+      }
     }
     return existingMeals;
   }
@@ -136,7 +152,7 @@
     return {
       syncRev: 0,
       settings: {
-        starterSeedVersion: 13,
+        starterSeedVersion: 14,
         planDays: base.settings.planDays,
         budgets: { ...base.settings.budgets },
         mySharePercent: base.settings.mySharePercent,
@@ -244,6 +260,7 @@
       const needsSeedV11 = (parsed.settings?.starterSeedVersion || 0) < 11;
       const needsSeedV12 = (parsed.settings?.starterSeedVersion || 0) < 12;
       const needsSeedV13 = (parsed.settings?.starterSeedVersion || 0) < 13;
+      const needsSeedV14 = (parsed.settings?.starterSeedVersion || 0) < 14;
       const oldMeCartEmpty = Object.keys((parsed.carts && parsed.carts.me) || {}).length === 0;
       const oldMeCookEmpty = !parsed.cookingPlanByOwner || !Array.isArray(parsed.cookingPlanByOwner.me) || parsed.cookingPlanByOwner.me.length === 0;
       const oldMeMealsEmpty = !parsed.mealsByOwner || !Array.isArray(parsed.mealsByOwner.me) || parsed.mealsByOwner.me.every((m) => !m.items || m.items.length === 0);
@@ -293,14 +310,14 @@
         const defSubById = new Map(def.mealsByOwner.me.map((m) => [m.id, m.subtitle]));
         meMealsFinal = meMealsFinal.map((m) => (defSubById.has(m.id) ? { ...m, subtitle: defSubById.get(m.id) } : m));
       }
-      meMealsFinal = migrateMealsV12(meMealsFinal, def.mealsByOwner.me, needsSeedV8, needsSeedV9, needsSeedV10, needsSeedV11, needsSeedV12);
+      meMealsFinal = migrateMealsV12(meMealsFinal, def.mealsByOwner.me, needsSeedV8, needsSeedV9, needsSeedV10, needsSeedV11, needsSeedV12, needsSeedV14);
 
       const nextState = {
         syncRev: Number(parsed.syncRev) || 1,
         settings: {
           ...def.settings,
           ...(parsed.settings || {}),
-          starterSeedVersion: 13,
+          starterSeedVersion: 14,
           budgets: { ...def.settings.budgets, ...(parsed.settings && parsed.settings.budgets ? parsed.settings.budgets : {}) },
           ownerLabels: { ...DEFAULT_OWNER_LABELS, ...(parsed.settings && parsed.settings.ownerLabels ? parsed.settings.ownerLabels : {}) },
           targets: nextTargets
@@ -493,7 +510,7 @@
     }
     syncedMeals = {
       ...syncedMeals,
-      me: migrateMealsV12(syncedMeals.me, def.mealsByOwner.me, remoteSeedVer < 8, remoteSeedVer < 9, remoteSeedVer < 10, remoteSeedVer < 11, remoteSeedVer < 12)
+      me: migrateMealsV12(syncedMeals.me, def.mealsByOwner.me, remoteSeedVer < 8, remoteSeedVer < 9, remoteSeedVer < 10, remoteSeedVer < 11, remoteSeedVer < 12, remoteSeedVer < 14)
     };
     const syncedCookPlan = {
       me: migrateCookPlanNoOven(remote.cookingPlanByOwner?.me || def.cookingPlanByOwner.me, def.cookingPlanByOwner.me, remoteSeedVer < 13),
@@ -505,7 +522,7 @@
       settings: {
         ...def.settings,
         ...(remote.settings || {}),
-        starterSeedVersion: 13,
+        starterSeedVersion: 14,
         budgets: { ...def.settings.budgets, ...(remote.settings?.budgets || {}) },
         ownerLabels: { ...DEFAULT_OWNER_LABELS, ...(remote.settings?.ownerLabels || {}) },
         targets: { ...def.settings.targets, ...(remote.settings?.targets || {}) }
@@ -1797,7 +1814,7 @@
           ${stepsHtml}
 
           <div class="recipe-ready-banner is-ok" style="margin-top:auto;">
-            Продукты учтены в порциях Дней 1, 2 и 3 — всего хватает из закупки
+            ${escapeHtml(meal.prepBanner || 'Продукты учтены в порциях Дней 1, 2 и 3 — всего хватает из закупки')}
           </div>
         </article>
       `;
