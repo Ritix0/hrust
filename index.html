@@ -369,8 +369,8 @@
         </section>
 
         <div class="planner-section-divider">
-          <h3 class="panel-title" style="font-size:16px;">Быстрые тарелки и перекусы (граммы на день)</h3>
-          <p class="panel-subtitle">Для отдельных продуктов без рецепта: огурцы, перекусы из холодильника, допы</p>
+          <h3 class="panel-title" style="font-size:16px;">Расписание по приемам пищи (Завтрак / Обед / Ужин / Перекус)</h3>
+          <p class="panel-subtitle">В каждой карточке сразу видны привязанные рецепты, техника готовки и точные граммовки продуктов на день</p>
         </div>
 
         <div class="meals-grid" id="mealsGrid"></div>
@@ -420,6 +420,11 @@
             <label class="toggle-chip" title="Подходит под продукты, которые уже выбраны в корзину">
               <input type="checkbox" id="filterRecipeBasketOnly">
               <span>Есть в корзине</span>
+            </label>
+
+            <label class="toggle-chip" title="Исключить рецепты для духовки — только сковородка, кастрюля и аэрогриль">
+              <input type="checkbox" id="filterRecipeNoOven" checked>
+              <span>Без духовки</span>
             </label>
 
             <label class="toggle-chip">

@@ -263,6 +263,17 @@ export function ensureRecipeIndex() {
     const excludeMe = PROFILE_EXCLUDES.me.some((ex) => fullText.includes(ex));
     const excludeHer = r.main_category === 'Супы' || PROFILE_EXCLUDES.her.some((ex) => fullText.includes(ex));
 
+    const stepsText = steps.map((s) => (s.text || '').toLowerCase()).join(' ');
+    const usesOven = /(?:в\s+духовк|духовом\s+шкаф|разогрейте\s+духовк|включите\s+духовк|на\s+противн|в\s+духовке)/i.test(
+      `${titleLower} ${stepsText}`
+    ) && !/аэрогриль|без\s+духовки/i.test(`${titleLower} ${stepsText}`);
+    let cookMethod = 'Сковородка';
+    if (usesOven) cookMethod = 'Духовка';
+    else if (/аэрогриль/i.test(`${titleLower} ${stepsText}`)) cookMethod = 'Аэрогриль';
+    else if (r.main_category === 'Салаты' && !/обжар|сковород|отвар|кипящ/i.test(stepsText)) cookMethod = 'Без плиты';
+    else if (/кастрюл|сотейник|отвар|вскипят|кипящ/i.test(stepsText) && !/сковород/i.test(stepsText)) cookMethod = 'Кастрюля';
+    else if (!/сковород|плит|обжар|пожар|отвар|кипящ|туш/i.test(stepsText) && r.main_category === 'Закуски') cookMethod = 'Без плиты';
+
     if (r.main_category) {
       catCounts.set(r.main_category, (catCounts.get(r.main_category) || 0) + 1);
       if (!subByMain.has(r.main_category)) subByMain.set(r.main_category, new Map());
@@ -295,7 +306,9 @@ export function ensureRecipeIndex() {
       hasStepImages: stepImagesCount > 0,
       excludeMe,
       excludeHer,
-      excludeShared: excludeMe || excludeHer
+      excludeShared: excludeMe || excludeHer,
+      usesOven,
+      cookMethod
     };
   });
 
@@ -345,7 +358,9 @@ export function getRecipeDetailById(id) {
     step_images_count: item.stepImagesCount,
     excludeMe: item.excludeMe,
     excludeHer: item.excludeHer,
-    excludeShared: item.excludeShared
+    excludeShared: item.excludeShared,
+    usesOven: item.usesOven,
+    cookMethod: item.cookMethod
   };
 }
 
@@ -357,6 +372,7 @@ export function queryRecipesForWeb(params = {}) {
   const tokens = q ? q.split(/\s+/).filter(Boolean) : [];
   const profile = params.profile || 'me';
   const safeOnly = params.safeOnly !== false && params.safeOnly !== '0' && params.safeOnly !== 'false';
+  const noOven = params.noOven === true || params.noOven === '1' || params.noOven === 'true';
   const withStepImages = params.withStepImages === true || params.withStepImages === '1' || params.withStepImages === 'true';
   const onlyBasketMatch = params.onlyBasketMatch === true || params.onlyBasketMatch === '1' || params.onlyBasketMatch === 'true';
   const fullBasketOnly = params.fullBasketOnly === true || params.fullBasketOnly === '1' || params.fullBasketOnly === 'true';
@@ -390,6 +406,7 @@ export function queryRecipesForWeb(params = {}) {
     const r = item.raw;
     if (mainCategory !== 'all' && r.main_category !== mainCategory) continue;
     if (subcategory !== 'all' && r.subcategory !== subcategory) continue;
+    if (noOven && item.usesOven) continue;
     if (withStepImages && !item.hasStepImages) continue;
     if (maxPortionCost > 0 && (item.costPerPortion <= 0 || item.costPerPortion > maxPortionCost)) continue;
 
@@ -462,7 +479,9 @@ export function queryRecipesForWeb(params = {}) {
       missing,
       excludeMe: item.excludeMe,
       excludeHer: item.excludeHer,
-      excludeShared: item.excludeShared
+      excludeShared: item.excludeShared,
+      usesOven: item.usesOven,
+      cookMethod: item.cookMethod
     });
   }
 

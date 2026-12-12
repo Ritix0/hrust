@@ -58,12 +58,43 @@
     { id: 'pantry-bay', name: 'Лавровый лист', productId: null }
   ];
 
+  const MEAL_SLOT_LABELS = {
+    breakfast: 'Завтрак',
+    lunch: 'Обед',
+    dinner: 'Ужин',
+    snack: 'Перекус'
+  };
+
+  function guessMealSlotFromTitle(title = '', mainCategory = '', subCategory = '') {
+    const t = `${title} ${mainCategory} ${subCategory}`.toLowerCase();
+    if (/яичниц|омлет|скрэмбл|каша|гренк|тост|сырник|оладь|блин|сэндвич|бутерброд/.test(t)) return 'breakfast';
+    if (/салат|спагетти|паста|макарон/.test(t)) return 'dinner';
+    if (/перекус|закуск|орех|рулет|ролл/.test(t) && !/бутерброд|сэндвич/.test(t)) return 'snack';
+    return 'lunch';
+  }
+
+  function migrateCookPlanNoOven(list, starterList = []) {
+    if (!Array.isArray(list)) return starterList.map((x) => ({ ...x }));
+    const starterById = new Map((starterList || []).map((x) => [Number(x.recipeId), x]));
+    return list.map((item) => {
+      const rid = Number(item.recipeId);
+      if (rid === 8634 && starterById.has(8679)) return { ...starterById.get(8679) };
+      if (rid === 7050 && starterById.has(2025)) return { ...starterById.get(2025) };
+      const st = starterById.get(rid);
+      return {
+        ...item,
+        mealSlot: item.mealSlot || st?.mealSlot || guessMealSlotFromTitle(item.title, item.main_category, item.subcategory),
+        cookMethod: item.cookMethod || st?.cookMethod || 'Сковородка'
+      };
+    });
+  }
+
   function cloneStarter() {
     const base = window.STARTER_DATA;
     return {
       syncRev: 0,
       settings: {
-        starterSeedVersion: 6,
+        starterSeedVersion: 7,
         planDays: base.settings.planDays,
         budgets: { ...base.settings.budgets },
         mySharePercent: base.settings.mySharePercent,
@@ -161,6 +192,7 @@
       const needsSeedV4 = (parsed.settings?.starterSeedVersion || 0) < 4;
       const needsSeedV5 = (parsed.settings?.starterSeedVersion || 0) < 5;
       const needsSeedV6 = (parsed.settings?.starterSeedVersion || 0) < 6;
+      const needsSeedV7 = (parsed.settings?.starterSeedVersion || 0) < 7;
       const oldMeCartEmpty = Object.keys((parsed.carts && parsed.carts.me) || {}).length === 0;
       const oldMeCookEmpty = !parsed.cookingPlanByOwner || !Array.isArray(parsed.cookingPlanByOwner.me) || parsed.cookingPlanByOwner.me.length === 0;
       const oldMeMealsEmpty = !parsed.mealsByOwner || !Array.isArray(parsed.mealsByOwner.me) || parsed.mealsByOwner.me.every((m) => !m.items || m.items.length === 0);
@@ -202,12 +234,21 @@
         );
       }
 
+      let meMealsFinal =
+        needsSeedV2 && oldMeMealsEmpty
+          ? def.mealsByOwner.me
+          : swapMayoMeals((parsed.mealsByOwner && parsed.mealsByOwner.me) || def.mealsByOwner.me);
+      if (needsSeedV7 && Array.isArray(meMealsFinal)) {
+        const defSubById = new Map(def.mealsByOwner.me.map((m) => [m.id, m.subtitle]));
+        meMealsFinal = meMealsFinal.map((m) => (defSubById.has(m.id) ? { ...m, subtitle: defSubById.get(m.id) } : m));
+      }
+
       const nextState = {
         syncRev: Number(parsed.syncRev) || 1,
         settings: {
           ...def.settings,
           ...(parsed.settings || {}),
-          starterSeedVersion: 6,
+          starterSeedVersion: 7,
           budgets: { ...def.settings.budgets, ...(parsed.settings && parsed.settings.budgets ? parsed.settings.budgets : {}) },
           ownerLabels: { ...DEFAULT_OWNER_LABELS, ...(parsed.settings && parsed.settings.ownerLabels ? parsed.settings.ownerLabels : {}) },
           targets: nextTargets
@@ -225,17 +266,20 @@
         },
         pantryItems: migratedPantry,
         mealsByOwner: {
-          me: needsSeedV2 && oldMeMealsEmpty ? def.mealsByOwner.me : swapMayoMeals((parsed.mealsByOwner && parsed.mealsByOwner.me) || def.mealsByOwner.me),
+          me: meMealsFinal,
           her: (parsed.mealsByOwner && parsed.mealsByOwner.her) || def.mealsByOwner.her,
           shared: (parsed.mealsByOwner && parsed.mealsByOwner.shared) || def.mealsByOwner.shared
         },
         cookingPlanByOwner: {
-          me: needsSeedV2 && oldMeCookEmpty ? def.cookingPlanByOwner.me : (parsed.cookingPlanByOwner && parsed.cookingPlanByOwner.me) || def.cookingPlanByOwner.me,
-          her: (parsed.cookingPlanByOwner && parsed.cookingPlanByOwner.her) || def.cookingPlanByOwner.her,
-          shared: (parsed.cookingPlanByOwner && parsed.cookingPlanByOwner.shared) || def.cookingPlanByOwner.shared
+          me:
+            needsSeedV2 && oldMeCookEmpty
+              ? def.cookingPlanByOwner.me
+              : migrateCookPlanNoOven((parsed.cookingPlanByOwner && parsed.cookingPlanByOwner.me) || def.cookingPlanByOwner.me, def.cookingPlanByOwner.me),
+          her: migrateCookPlanNoOven((parsed.cookingPlanByOwner && parsed.cookingPlanByOwner.her) || def.cookingPlanByOwner.her),
+          shared: migrateCookPlanNoOven((parsed.cookingPlanByOwner && parsed.cookingPlanByOwner.shared) || def.cookingPlanByOwner.shared)
         }
       };
-      if (needsSeedV3 || needsSeedV4 || needsSeedV5 || needsSeedV6) {
+      if (needsSeedV3 || needsSeedV4 || needsSeedV5 || needsSeedV6 || needsSeedV7) {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(nextState)); } catch {}
       }
       return nextState;
@@ -385,12 +429,26 @@
             : { ...x }
         )
       : DEFAULT_PANTRY_ITEMS.map((x) => ({ ...x }));
+    const remoteSeedVer = Number(remote.settings?.starterSeedVersion) || 0;
+    let syncedMeals = remote.mealsByOwner || def.mealsByOwner;
+    if (remoteSeedVer < 7 && Array.isArray(syncedMeals.me)) {
+      const defSubById = new Map(def.mealsByOwner.me.map((m) => [m.id, m.subtitle]));
+      syncedMeals = {
+        ...syncedMeals,
+        me: syncedMeals.me.map((m) => (defSubById.has(m.id) ? { ...m, subtitle: defSubById.get(m.id) } : m))
+      };
+    }
+    const syncedCookPlan = {
+      me: migrateCookPlanNoOven(remote.cookingPlanByOwner?.me || def.cookingPlanByOwner.me, def.cookingPlanByOwner.me),
+      her: migrateCookPlanNoOven(remote.cookingPlanByOwner?.her || def.cookingPlanByOwner.her),
+      shared: migrateCookPlanNoOven(remote.cookingPlanByOwner?.shared || def.cookingPlanByOwner.shared)
+    };
     state = {
       syncRev: Number(payload.rev) || Number(remote.syncRev) || Date.now(),
       settings: {
         ...def.settings,
         ...(remote.settings || {}),
-        starterSeedVersion: 6,
+        starterSeedVersion: 7,
         budgets: { ...def.settings.budgets, ...(remote.settings?.budgets || {}) },
         ownerLabels: { ...DEFAULT_OWNER_LABELS, ...(remote.settings?.ownerLabels || {}) },
         targets: { ...def.settings.targets, ...(remote.settings?.targets || {}) }
@@ -407,8 +465,8 @@
         shared: remote.bought?.shared || {}
       },
       pantryItems: remotePantry,
-      mealsByOwner: remote.mealsByOwner || def.mealsByOwner,
-      cookingPlanByOwner: remote.cookingPlanByOwner || def.cookingPlanByOwner
+      mealsByOwner: syncedMeals,
+      cookingPlanByOwner: syncedCookPlan
     };
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
     syncSettingsInputs();
@@ -1413,10 +1471,20 @@
     }
   }
 
+  function getMealSlotFromMealId(mealId = '', title = '') {
+    const raw = `${mealId} ${title}`.toLowerCase();
+    if (raw.includes('breakfast') || raw.includes('завтрак')) return 'breakfast';
+    if (raw.includes('lunch') || raw.includes('обед') || raw.includes('main')) return 'lunch';
+    if (raw.includes('dinner') || raw.includes('ужин') || raw.includes('salad')) return 'dinner';
+    if (raw.includes('snack') || raw.includes('перекус')) return 'snack';
+    return 'lunch';
+  }
+
   function renderPlanner() {
     const grid = document.getElementById('mealsGrid');
     const owner = ui.plannerOwner;
     const meals = state.mealsByOwner[owner] || [];
+    const cookList = (state.cookingPlanByOwner && state.cookingPlanByOwner[owner]) || [];
 
     document.getElementById('plannerTitle').textContent = `Что готовить на ${state.settings.planDays} дн.: ${getOwnerLabel(owner)}`;
     renderCookingPlan();
@@ -1473,6 +1541,21 @@
         dayKcal += mealKcal;
         dayProtein += mealP;
 
+        const slotKey = getMealSlotFromMealId(meal.id, meal.title);
+        const linkedRecipes = cookList.filter((c) => (c.mealSlot || guessMealSlotFromTitle(c.title, c.main_category, c.subcategory)) === slotKey);
+        const linkedHtml = linkedRecipes.length
+          ? `<div class="meal-recipes-strip">${linkedRecipes
+              .map((rec) => {
+                const dayStr = Number(rec.day) === 0 ? 'на 3 дн.' : `День ${rec.day}`;
+                const methodStr = rec.cookMethod ? `${rec.cookMethod} · ` : '';
+                return `<button class="meal-recipe-pill" type="button" data-open-recipe="${rec.recipeId}" title="Открыть рецепт «${escapeHtml(rec.title)}»">
+                  <span class="meal-recipe-pill-title">${escapeHtml(rec.title)}</span>
+                  <span class="meal-recipe-pill-meta">${escapeHtml(methodStr)}${escapeHtml(dayStr)} →</span>
+                </button>`;
+              })
+              .join('')}</div>`
+          : '';
+
         return `
           <article class="meal-card">
             <div class="meal-header">
@@ -1482,6 +1565,8 @@
               </div>
               <div class="meal-cost mono">${formatRub(mealCost)}</div>
             </div>
+
+            ${linkedHtml}
 
             <div class="meal-items">
               ${rowsHtml || '<div class="empty-state" style="padding:12px 0">Пока нет ингредиентов</div>'}
@@ -1537,8 +1622,8 @@
           <p>Творог (кроме творожного сыра), кефир, тунец в банке, икра трески, кабачки, а также чужой майонез (берём только «Здраву»).</p>
         </div>
         <div class="prefs-col">
-          <span class="prefs-badge is-ok">Цель дня (175 см / 65 кг)</span>
-          <p>~2 450 ккал и ~120 г белка в день: объемные салаты, сытное горячее и готовые перекусы из холодильника до 600 ₽ в день.</p>
+          <span class="prefs-badge is-ok">Цель и техника (175 см / 65 кг)</span>
+          <p>~2 450 ккал и ~120 г белка до 600 ₽/день. Только сковородка, кастрюля и аэрогриль (без духовки).</p>
         </div>
       `;
     } else if (scope === 'her') {
@@ -1572,7 +1657,7 @@
         </div>
         <div class="prefs-col">
           <span class="prefs-badge is-exception">Исключения</span>
-          <p>Соус «Здрава» лисички со сметаной нравится обоим; рис редко, яйца в выпечку, кетчуп чуть-чуть в бутерброды.</p>
+          <p>Соус «Здрава» лисички со сметаной нравится обоим; рис редко, яйца в выпечку, кетчуп чуть-чуть. Техника: сковородка, кастрюля и аэрогриль (без духовки).</p>
         </div>
       `;
     }
@@ -2267,6 +2352,11 @@
   });
 
   document.getElementById('mealsGrid').addEventListener('click', (e) => {
+    const opener = e.target.closest('[data-open-recipe]');
+    if (opener) {
+      openRecipeModal(opener.dataset.openRecipe);
+      return;
+    }
     const btn = e.target.closest('[data-action]');
     if (!btn) return;
     if (btn.dataset.action === 'open-meal-add') {
@@ -2547,6 +2637,7 @@
     sort: 'default',
     maxPortionCost: 0,
     safeOnly: true,
+    noOven: true,
     fullBasketOnly: false,
     onlyBasketMatch: false,
     withStepImages: false,
@@ -2582,7 +2673,8 @@
   function isWaterOnlyIngredientClient(ingName) {
     const ing = normIngText(ingName);
     if (!ing) return true;
-    return hasWordPrefixClient(ing, 'вода') || hasWordPrefixClient(ing, 'кипяток') || ing.includes('зелень по вкусу');
+    const isGenericTaste = /^(?:специ[ия]|приправ[аы]?)(?:\s+по\s+вкусу)?$/.test(ing) || ing === 'соль и специи' || ing === 'соль специи' || ing === 'соль перец специи';
+    return isGenericTaste || hasWordPrefixClient(ing, 'вода') || hasWordPrefixClient(ing, 'кипяток') || ing.includes('зелень по вкусу');
   }
 
   function findPantryMatchClient(ingName) {
@@ -2928,6 +3020,8 @@
         cost_per_portion: detail.cost_per_portion || 0,
         portions: Math.max(1, portions),
         day: Number(dayNum) || 0,
+        mealSlot: guessMealSlotFromTitle(detail.title, detail.main_category, detail.subcategory),
+        cookMethod: detail.cookMethod || 'Сковородка',
         ingredients: detail.ingredients_per_one_portion || [],
         steps_count: (detail.cooking_steps || []).length,
         has_step_images: Boolean(detail.has_step_images),
@@ -3005,6 +3099,14 @@
           dayOptions += `<option value="${d}" ${Number(item.day) === d ? 'selected' : ''}>День ${d}</option>`;
         }
 
+        const currentSlot = item.mealSlot || guessMealSlotFromTitle(item.title, item.main_category, item.subcategory);
+        const slotOptions = Object.entries(MEAL_SLOT_LABELS)
+          .map(([sk, sl]) => `<option value="${sk}" ${sk === currentSlot ? 'selected' : ''}>${escapeHtml(sl)}</option>`)
+          .join('');
+        const methodBadge = item.cookMethod
+          ? `<span class="cooking-method-tag">${escapeHtml(item.cookMethod)}</span>`
+          : '';
+
         const totalEst = (item.cost_per_portion || 0) * (item.portions || 1);
 
         return `
@@ -3015,7 +3117,8 @@
               </div>
               <div class="cooking-card-head">
                 <div class="recipe-card-meta">
-                  <span class="recipe-cat-tag">${escapeHtml(item.main_category || 'Рецепт')}</span>
+                  <span class="recipe-cat-tag">${escapeHtml(MEAL_SLOT_LABELS[currentSlot] || item.main_category || 'Рецепт')}</span>
+                  ${methodBadge}
                   ${item.has_step_images ? `<span class="recipe-steps-tag">Фото шагов: ${item.step_images_count || item.steps_count}</span>` : ''}
                 </div>
                 <h4 class="cooking-card-title" data-open-recipe="${item.recipeId}">${escapeHtml(item.title)}</h4>
@@ -3024,9 +3127,14 @@
             </div>
 
             <div class="cooking-card-controls">
-              <select class="cooking-day-select" data-cook-set-day="${escapeHtml(item.uid)}" aria-label="День приготовления">
-                ${dayOptions}
-              </select>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <select class="cooking-day-select" data-cook-set-slot="${escapeHtml(item.uid)}" aria-label="Прием пищи">
+                  ${slotOptions}
+                </select>
+                <select class="cooking-day-select" data-cook-set-day="${escapeHtml(item.uid)}" aria-label="День приготовления">
+                  ${dayOptions}
+                </select>
+              </div>
               <div class="stepper">
                 <button type="button" data-cook-portions="-1" data-cook-uid="${escapeHtml(item.uid)}" aria-label="Уменьшить порции">−</button>
                 <span class="mono">${item.portions} порц.</span>
@@ -3234,6 +3342,7 @@
             <div class="recipe-card-body">
               <div class="recipe-card-meta">
                 ${r.subcategory ? `<span class="recipe-cat-tag">${escapeHtml(r.subcategory)}</span>` : ''}
+                ${r.cookMethod ? `<span class="cooking-method-tag">${escapeHtml(r.cookMethod)}</span>` : ''}
                 ${r.has_step_images ? `<span class="recipe-steps-tag">Фото шагов: ${r.step_images_count}</span>` : `<span class="recipe-cat-tag">Шагов: ${r.steps_count}</span>`}
               </div>
               <h3 class="recipe-card-title" data-open-recipe="${r.id}">${escapeHtml(r.title)}</h3>
@@ -3294,6 +3403,7 @@
           q: recipeState.q,
           profile: ui.owner,
           safeOnly: recipeState.safeOnly,
+          noOven: recipeState.noOven,
           withStepImages: recipeState.withStepImages,
           fullBasketOnly: recipeState.fullBasketOnly,
           onlyBasketMatch: recipeState.onlyBasketMatch,
@@ -3587,10 +3697,20 @@
   });
 
   document.getElementById('cookingPlanGrid')?.addEventListener('change', (e) => {
-    const sel = e.target.closest('[data-cook-set-day]');
-    if (!sel) return;
     const owner = ui.plannerOwner || 'me';
     const list = (state.cookingPlanByOwner && state.cookingPlanByOwner[owner]) || [];
+    const slotSel = e.target.closest('[data-cook-set-slot]');
+    if (slotSel) {
+      const item = list.find((x) => x.uid === slotSel.dataset.cookSetSlot);
+      if (item) {
+        item.mealSlot = slotSel.value;
+        saveState();
+        renderPlanner();
+      }
+      return;
+    }
+    const sel = e.target.closest('[data-cook-set-day]');
+    if (!sel) return;
     const item = list.find((x) => x.uid === sel.dataset.cookSetDay);
     if (item) {
       item.day = Number(sel.value) || 0;
@@ -3652,6 +3772,12 @@
 
   document.getElementById('filterRecipeBasketOnly')?.addEventListener('change', (e) => {
     recipeState.onlyBasketMatch = e.target.checked;
+    recipeState.page = 1;
+    fetchRecipes();
+  });
+
+  document.getElementById('filterRecipeNoOven')?.addEventListener('change', (e) => {
+    recipeState.noOven = e.target.checked;
     recipeState.page = 1;
     fetchRecipes();
   });

@@ -4820,47 +4820,6 @@ window.STARTER_DATA = {
   starterCookingPlanByOwner: {
     me: [
       {
-            "uid": "starter-cook-11173-0",
-            "recipeId": 11173,
-            "title": "Салат \"Нежный\"",
-            "main_category": "Салаты",
-            "subcategory": "Салат Нежность",
-            "main_image_url": "https://img.povar.ru/main/b9/1a/ad/13/salat_quotnejniiquot-481601.jpg",
-            "cost_per_portion": 121,
-            "portions": 3,
-            "day": 0,
-            "ingredients": [
-                  {
-                        "name": "Куриное филе",
-                        "amount_per_one_portion": 0.56,
-                        "unit": "штука"
-                  },
-                  {
-                        "name": "Яйцо",
-                        "amount_per_one_portion": 1.67,
-                        "unit": "штуки"
-                  },
-                  {
-                        "name": "Сыр",
-                        "amount_per_one_portion": 83.33,
-                        "unit": "грамм"
-                  },
-                  {
-                        "name": "Майонез",
-                        "amount_per_one_portion": 1.67,
-                        "unit": "ст. ложки"
-                  },
-                  {
-                        "name": "Соль",
-                        "amount_per_one_portion": "",
-                        "unit": "По вкусу"
-                  }
-            ],
-            "steps_count": 5,
-            "has_step_images": true,
-            "step_images_count": 5
-      },
-      {
             "uid": "starter-cook-4485-1",
             "recipeId": 4485,
             "title": "Яичница-болтунья с помидорами",
@@ -4870,6 +4829,8 @@ window.STARTER_DATA = {
             "cost_per_portion": 133,
             "portions": 1,
             "day": 1,
+            "mealSlot": "breakfast",
+            "cookMethod": "Сковородка",
             "ingredients": [
                   {
                         "name": "Яйца",
@@ -4902,52 +4863,6 @@ window.STARTER_DATA = {
             "step_images_count": 9
       },
       {
-            "uid": "starter-cook-8634-1",
-            "recipeId": 8634,
-            "title": "Мясо по-французски из курицы",
-            "main_category": "Горячие блюда",
-            "subcategory": "Мясо по-французски",
-            "main_image_url": "https://img.povar.ru/main/e6/cd/62/73/myaso_po-francuzski_iz_kurici-264088.JPG",
-            "cost_per_portion": 102,
-            "portions": 3,
-            "day": 1,
-            "ingredients": [
-                  {
-                        "name": "Куриное филе",
-                        "amount_per_one_portion": 0.38,
-                        "unit": "штуки"
-                  },
-                  {
-                        "name": "Соль, перец, специи",
-                        "amount_per_one_portion": "",
-                        "unit": "По вкусу"
-                  },
-                  {
-                        "name": "Сыр твердый",
-                        "amount_per_one_portion": 29.12,
-                        "unit": "грамм"
-                  },
-                  {
-                        "name": "Картофель",
-                        "amount_per_one_portion": 0.78,
-                        "unit": "штуки"
-                  },
-                  {
-                        "name": "Помидор",
-                        "amount_per_one_portion": 0.38,
-                        "unit": "штуки"
-                  },
-                  {
-                        "name": "Сметана",
-                        "amount_per_one_portion": 38.82,
-                        "unit": "грамм"
-                  }
-            ],
-            "steps_count": 8,
-            "has_step_images": true,
-            "step_images_count": 8
-      },
-      {
             "uid": "starter-cook-14334-2",
             "recipeId": 14334,
             "title": "Сэндвич с сыром и яйцом",
@@ -4957,6 +4872,8 @@ window.STARTER_DATA = {
             "cost_per_portion": 65,
             "portions": 2,
             "day": 2,
+            "mealSlot": "breakfast",
+            "cookMethod": "Сковородка / Аэрогриль",
             "ingredients": [
                   {
                         "name": "Белый хлеб",
@@ -4989,6 +4906,145 @@ window.STARTER_DATA = {
             "step_images_count": 8
       },
       {
+            "uid": "starter-cook-8679-1",
+            "recipeId": 8679,
+            "title": "Мясо по-французски в сковороде",
+            "main_category": "Горячие блюда",
+            "subcategory": "Мясо по-французски",
+            "main_image_url": "https://img.povar.ru/main/ff/51/7e/ba/myaso_po-francuzski_v_skovorode-239059.jpg",
+            "cost_per_portion": 255,
+            "portions": 3,
+            "day": 1,
+            "mealSlot": "lunch",
+            "cookMethod": "Сковородка",
+            "ingredients": [
+                  {
+                        "name": "Куриное филе",
+                        "amount_per_one_portion": 0.17,
+                        "unit": "кг"
+                  },
+                  {
+                        "name": "Картофель",
+                        "amount_per_one_portion": 0.17,
+                        "unit": "кг"
+                  },
+                  {
+                        "name": "Лук репчатый",
+                        "amount_per_one_portion": 0.17,
+                        "unit": "штука"
+                  },
+                  {
+                        "name": "Помидор",
+                        "amount_per_one_portion": 0.25,
+                        "unit": "штук"
+                  },
+                  {
+                        "name": "Растительное масло",
+                        "amount_per_one_portion": 8.33,
+                        "unit": "мл"
+                  },
+                  {
+                        "name": "Специи",
+                        "amount_per_one_portion": "",
+                        "unit": "Часть"
+                  },
+                  {
+                        "name": "Сыр твердый",
+                        "amount_per_one_portion": 16.67,
+                        "unit": "грамм"
+                  }
+            ],
+            "steps_count": 9,
+            "has_step_images": true,
+            "step_images_count": 9
+      },
+      {
+            "uid": "starter-cook-2025-3",
+            "recipeId": 2025,
+            "title": "Рубленые куриные котлеты с сыром на сковороде",
+            "main_category": "Горячие блюда",
+            "subcategory": "Котлеты",
+            "main_image_url": "https://img.povar.ru/main/57/93/cf/1f/rublenie_kurinie_kotleti_s_sirom_na_skovorode-84622.jpg",
+            "cost_per_portion": 736,
+            "portions": 2,
+            "day": 3,
+            "mealSlot": "lunch",
+            "cookMethod": "Сковородка / Аэрогриль",
+            "ingredients": [
+                  {
+                        "name": "Куриная грудка",
+                        "amount_per_one_portion": 0.33,
+                        "unit": "кг"
+                  },
+                  {
+                        "name": "Яйца",
+                        "amount_per_one_portion": 0.67,
+                        "unit": "штуки"
+                  },
+                  {
+                        "name": "Твёрдый сыр",
+                        "amount_per_one_portion": 33.33,
+                        "unit": "грамм"
+                  },
+                  {
+                        "name": "Сметана",
+                        "amount_per_one_portion": 33.33,
+                        "unit": "грамм"
+                  },
+                  {
+                        "name": "Специи",
+                        "amount_per_one_portion": "",
+                        "unit": "По вкусу"
+                  }
+            ],
+            "steps_count": 4,
+            "has_step_images": true,
+            "step_images_count": 4
+      },
+      {
+            "uid": "starter-cook-11173-0",
+            "recipeId": 11173,
+            "title": "Салат \"Нежный\"",
+            "main_category": "Салаты",
+            "subcategory": "Салат Нежность",
+            "main_image_url": "https://img.povar.ru/main/b9/1a/ad/13/salat_quotnejniiquot-481601.jpg",
+            "cost_per_portion": 121,
+            "portions": 3,
+            "day": 0,
+            "mealSlot": "dinner",
+            "cookMethod": "Кастрюля (заготовка)",
+            "ingredients": [
+                  {
+                        "name": "Куриное филе",
+                        "amount_per_one_portion": 0.56,
+                        "unit": "штука"
+                  },
+                  {
+                        "name": "Яйцо",
+                        "amount_per_one_portion": 1.67,
+                        "unit": "штуки"
+                  },
+                  {
+                        "name": "Сыр",
+                        "amount_per_one_portion": 83.33,
+                        "unit": "грамм"
+                  },
+                  {
+                        "name": "Майонез",
+                        "amount_per_one_portion": 1.67,
+                        "unit": "ст. ложки"
+                  },
+                  {
+                        "name": "Соль",
+                        "amount_per_one_portion": "",
+                        "unit": "По вкусу"
+                  }
+            ],
+            "steps_count": 5,
+            "has_step_images": true,
+            "step_images_count": 5
+      },
+      {
             "uid": "starter-cook-154-2",
             "recipeId": 154,
             "title": "Макароны с сыром и сметаной",
@@ -4998,6 +5054,8 @@ window.STARTER_DATA = {
             "cost_per_portion": 72,
             "portions": 2,
             "day": 2,
+            "mealSlot": "dinner",
+            "cookMethod": "Кастрюля",
             "ingredients": [
                   {
                         "name": "Спагетти",
@@ -5033,52 +5091,6 @@ window.STARTER_DATA = {
             "steps_count": 6,
             "has_step_images": true,
             "step_images_count": 6
-      },
-      {
-            "uid": "starter-cook-7050-3",
-            "recipeId": 7050,
-            "title": "Жаркое в духовке с курицей",
-            "main_category": "Горячие блюда",
-            "subcategory": "Жаркое",
-            "main_image_url": "https://img.povar.ru/main/49/3a/c3/2e/jarkoe_v_duhovke_s_kuricei-264837.jpg",
-            "cost_per_portion": 107,
-            "portions": 2,
-            "day": 3,
-            "ingredients": [
-                  {
-                        "name": "Курица",
-                        "amount_per_one_portion": 1.02,
-                        "unit": "штука"
-                  },
-                  {
-                        "name": "Сливочное масло",
-                        "amount_per_one_portion": 3.05,
-                        "unit": "ст. ложки"
-                  },
-                  {
-                        "name": "Лук",
-                        "amount_per_one_portion": 1.54,
-                        "unit": "штуки"
-                  },
-                  {
-                        "name": "Картофель",
-                        "amount_per_one_portion": 3.57,
-                        "unit": "штук"
-                  },
-                  {
-                        "name": "Соль и специи",
-                        "amount_per_one_portion": "",
-                        "unit": "По вкусу"
-                  },
-                  {
-                        "name": "Вода или бульон",
-                        "amount_per_one_portion": "",
-                        "unit": "По вкусу"
-                  }
-            ],
-            "steps_count": 9,
-            "has_step_images": true,
-            "step_images_count": 9
       }
 ],
     her: [],
@@ -5090,7 +5102,7 @@ window.STARTER_DATA = {
       {
             "id": "me-breakfast",
             "title": "Завтрак",
-            "subtitle": "Яичница с помидорами или горячие тосты с маслом и сыром",
+            "subtitle": "Сковородка или аэрогриль: яичница с помидорами, сэндвич с сыром и яйцом",
             "items": [
                   {
                         "productId": "magnit-1000572461",
@@ -5113,7 +5125,7 @@ window.STARTER_DATA = {
       {
             "id": "me-lunch",
             "title": "Обед",
-            "subtitle": "Курица по-французски с картофелем или жаркое + свежие огурцы",
+            "subtitle": "Сковородка или аэрогриль: мясо по-французски в сковороде / котлеты + огурцы",
             "items": [
                   {
                         "productId": "magnit-1000233462",
@@ -5140,7 +5152,7 @@ window.STARTER_DATA = {
       {
             "id": "me-dinner",
             "title": "Ужин",
-            "subtitle": "Салат «Нежный» + спагетти с сыром и сметаной",
+            "subtitle": "Кастрюля + без готовки: салат «Нежный» и спагетти с сыром и сметаной",
             "items": [
                   {
                         "productId": "magnit-1000233462",

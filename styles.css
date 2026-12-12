@@ -3301,6 +3301,53 @@ button {
   }
 }
 
+.meal-recipes-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.meal-recipe-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(47, 107, 71, 0.35);
+  background-color: rgba(47, 107, 71, 0.08);
+  color: var(--text-primary);
+  font-size: 12px;
+  text-align: left;
+  transition: border-color 140ms var(--ease), background-color 140ms var(--ease);
+}
+
+.meal-recipe-pill:hover {
+  border-color: var(--accent);
+  background-color: rgba(47, 107, 71, 0.14);
+}
+
+.meal-recipe-pill-title {
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.meal-recipe-pill-meta {
+  font-size: 11px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.cooking-method-tag {
+  font-size: 11px;
+  line-height: 15px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
