@@ -3367,7 +3367,7 @@
       if (typeof hasLocalApi !== 'undefined' && hasLocalApi) {
         return `/api/recipe-img?u=${encodeURIComponent(urlStr)}`;
       }
-      return urlStr.replace(/^http:\/\//i, 'https://');
+      return `https://btzgkuaudcutqaazcakr.supabase.co/functions/v1/recipe-img?u=${encodeURIComponent(urlStr)}`;
     }
     return urlStr;
   }
