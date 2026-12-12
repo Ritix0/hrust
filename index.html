@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Хруст — Калькулятор закупки и рациона</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon-hrust.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    try {
+      if (localStorage.getItem('hrust_theme') === 'dark') {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#mainContent" class="skip-link">Перейти к основному содержимому</a>
+  <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+  <div class="app-shell">
+    <!-- Левая навигационная панель -->
+    <aside class="sidebar" id="sidebar" aria-label="Навигация">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 256 256" fill="none">
+            <path fill="currentColor" d="M32 32 H88 L224 168 V224 H168 L32 88 Z"/>
+            <path fill="currentColor" d="M168 32 H224 V88 L196 116 L140 60 Z"/>
+            <path fill="currentColor" d="M60 140 L116 196 L88 224 H32 V168 Z"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Хруст</span>
+          <span class="brand-meta">Закупка на двоих</span>
+        </div>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-label">Разделы</div>
+        <button class="nav-item is-active" data-view="catalog" type="button">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="7" height="7" x="3" y="3" rx="1"/>
+              <rect width="7" height="7" x="14" y="3" rx="1"/>
+              <rect width="7" height="7" x="14" y="14" rx="1"/>
+              <rect width="7" height="7" x="3" y="14" rx="1"/>
+            </svg>
+          </span>
+          <span class="nav-title">База продуктов</span>
+          <span class="nav-count mono" id="navCountCatalog">0</span>
+        </button>
+
+        <button class="nav-item" data-view="basket" type="button">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+              <path d="M3 6h18"/>
+              <path d="M16 10a4 4 0 0 1-8 0"/>
+            </svg>
+          </span>
+          <span class="nav-title">Чек закупки</span>
+          <span class="nav-count mono" id="navCountBasket">0</span>
+        </button>
+
+        <button class="nav-item" data-view="planner" type="button">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/>
+              <path d="M7 2v20"/>
+              <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>
+            </svg>
+          </span>
+          <span class="nav-title">Что готовить</span>
+          <span class="nav-count mono" id="navCountMeals">0</span>
+        </button>
+
+        <button class="nav-item" data-view="recipes" type="button">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/>
+              <path d="M8 7h8"/>
+              <path d="M8 11h6"/>
+            </svg>
+          </span>
+          <span class="nav-title">Рецепты</span>
+          <span class="nav-count mono" id="navCountRecipes">0</span>
+        </button>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-label">Бюджеты в день, ₽</div>
+        <div class="sidebar-card">
+          <div class="setting-row">
+            <label for="inputBudgetMe" id="labelBudgetMe">Мое личное</label>
+            <input id="inputBudgetMe" class="input-compact mono" type="number" min="0" max="5000" step="50" value="600">
+          </div>
+          <div class="setting-row">
+            <label for="inputBudgetHer" id="labelBudgetHer">Личное девушки</label>
+            <input id="inputBudgetHer" class="input-compact mono" type="number" min="0" max="5000" step="50" value="500">
+          </div>
+          <div class="setting-row">
+            <label for="inputBudgetShared" id="labelBudgetShared">Общее на двоих</label>
+            <input id="inputBudgetShared" class="input-compact mono" type="number" min="0" max="10000" step="50" value="600">
+          </div>
+          <div class="setting-row">
+            <label for="inputPlanDays">Дней в закупке</label>
+            <input id="inputPlanDays" class="input-compact mono" type="number" min="1" max="14" step="1" value="3">
+          </div>
+          <div class="setting-row">
+            <label for="inputMyShare">Доля в общем, %</label>
+            <input id="inputMyShare" class="input-compact mono" type="number" min="0" max="100" step="5" value="50">
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-group sidebar-footer">
+        <div class="nav-label">Память и цены</div>
+        <div class="memory-status" id="memoryStatus" role="status" aria-live="polite">
+          <span class="status-dot"></span>
+          <span>Сохранено локально</span>
+        </div>
+        <div class="memory-status" id="cloudStatus" role="status" aria-live="polite">
+          <span class="status-dot" style="background-color:var(--text-muted)"></span>
+          <span>Облако: проверка...</span>
+        </div>
+        <div class="memory-status" id="priceFreshness" role="status" aria-live="polite">
+          <span class="status-dot" style="background-color:var(--accent)"></span>
+          <span>Цены: загрузка</span>
+        </div>
+        <div class="sidebar-actions">
+          <button class="btn btn-secondary btn-sm" id="btnCloudPin" type="button">Облако Supabase (PIN)</button>
+          <button class="btn btn-secondary btn-sm" id="btnRefreshPrices" type="button" hidden>Обновить цены из Магнита</button>
+          <button class="btn btn-secondary btn-sm" id="btnExportJson" type="button">Экспорт JSON</button>
+          <button class="btn btn-secondary btn-sm" id="btnImportJson" type="button">Импорт JSON</button>
+          <button class="btn btn-ghost btn-sm" id="btnResetStarter" type="button">Сбросить чеки и настройки</button>
+        </div>
+        <input id="fileImportJson" type="file" accept=".json,application/json" hidden>
+      </div>
+    </aside>
+
+    <!-- Основное рабочее поле -->
+    <main class="main-area" id="mainContent" tabindex="-1">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="btnMobileMenu" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="sidebar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+          <div>
+            <h1 class="page-title" id="pageTitle">База продуктов</h1>
+            <p class="page-subtitle" id="pageSubtitle">Цены за упаковку, расчет на 100 г и быстрое добавление своих позиций</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-secondary btn-sm phone-open-btn" id="btnOpenPhoneModal" type="button" title="Открыть список покупок с телефона в магазине">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="14" height="20" x="5" y="2" rx="2" ry="2"/>
+              <path d="M12 18h.01"/>
+            </svg>
+            <span>С телефона</span>
+          </button>
+
+          <button class="theme-toggle" id="themeToggleBtn" type="button" role="switch" aria-checked="false" aria-label="Переключить тёмную тему" title="Включить тёмную тему">
+            <span class="theme-toggle-track" aria-hidden="true">
+              <span class="theme-toggle-icon is-sun">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="4"/>
+                  <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                </svg>
+              </span>
+              <span class="theme-toggle-icon is-moon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                </svg>
+              </span>
+              <span class="theme-toggle-thumb"></span>
+            </span>
+            <span class="theme-toggle-label" id="themeToggleLabel">Светлая</span>
+          </button>
+
+          <button class="btn btn-primary" id="btnOpenAddModal" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+            <span>Добавить продукт</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Переключатель контура: Общая сводка / Мое / Девушка / Вместе -->
+      <section class="owner-bar" aria-label="Выбор контура бюджета">
+        <div class="owner-tabs-wrap">
+          <div class="owner-tabs" id="ownerTabs" role="tablist" aria-label="Контуры бюджета"></div>
+          <button class="icon-btn" id="btnRenameOwners" type="button" title="Переименовать вкладки" aria-label="Переименовать вкладки">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 20h9"/>
+              <path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/>
+            </svg>
+          </button>
+        </div>
+        <div class="owner-hint" id="ownerHint">Общий обзор по всем трем корзинам и доля каждого</div>
+      </section>
+
+      <!-- Живые метрики (4 карточки) -->
+      <section class="metrics-strip" id="metricsStrip" aria-label="Сводка бюджета и КБЖУ"></section>
+
+      <!-- Главная полоса распределения бюджета -->
+      <section class="allocation-panel" aria-label="Распределение бюджета">
+        <div class="allocation-header">
+          <div>
+            <span class="allocation-title" id="allocationTitle">Распределение бюджета за 3 дня</span>
+            <span class="allocation-note" id="allocationNote"></span>
+          </div>
+          <div class="allocation-numbers mono" id="allocationNumbers">0 ₽ / 0 ₽</div>
+        </div>
+        <div class="allocation-track" id="allocationTrack" role="img" aria-label="Диаграмма распределения бюджета"></div>
+        <div class="allocation-legend" id="allocationLegend"></div>
+      </section>
+
+      <!-- Памятка по ограничениям (адаптируется под выбранный контур) -->
+      <section class="prefs-banner" id="prefsBanner" aria-label="Предпочтения и ограничения" hidden>
+        <div class="prefs-head">
+          <span class="prefs-title" id="prefsTitle">Предпочтения и ограничения</span>
+          <span class="prefs-sub" id="prefsSub"></span>
+        </div>
+        <div class="prefs-grid" id="prefsGrid"></div>
+      </section>
+
+      <!-- Вкладка 1: База продуктов -->
+      <section class="view-section is-active" id="view-catalog">
+        <div class="toolbar">
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input id="searchInput" type="search" placeholder="Поиск по названию или заметке">
+          </div>
+
+          <div class="filter-group">
+            <div class="target-bucket-control" title="В какую корзину добавлять товары по кнопке «В чек»">
+              <span class="target-bucket-label">Добавлять в:</span>
+              <div class="bucket-pills" id="targetBucketPills"></div>
+            </div>
+
+            <select id="storeFilter" class="select-control" aria-label="Фильтр по магазину">
+              <option value="all">Все магазины</option>
+              <option value="Магнит">Магнит</option>
+              <option value="Пятерочка">Пятерочка</option>
+              <option value="Свое">Свои позиции</option>
+            </select>
+
+            <select id="sortFilter" class="select-control" aria-label="Сортировка товаров">
+              <option value="default">По умолчанию</option>
+              <option value="price-asc">Сначала дешевле</option>
+              <option value="per100-asc">Выгоднее за 100 г</option>
+              <option value="protein-desc">Больше белка</option>
+            </select>
+
+            <label class="toggle-chip">
+              <input type="checkbox" id="filterQuickOnly">
+              <span>Без готовки</span>
+            </label>
+
+            <label class="toggle-chip">
+              <input type="checkbox" id="filterHerOk">
+              <span id="filterOkLabel">Без нелюбимого</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="Категории продуктов"></div>
+
+        <div class="catalog-grid" id="catalogGrid"></div>
+      </section>
+
+      <!-- Вкладка 2: Чек закупки + Режим в магазине + Запасы дома -->
+      <section class="view-section" id="view-basket">
+        <div class="basket-main">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title" id="basketTitle">Чек закупки на 3 дня</h2>
+              <p class="panel-subtitle" id="basketSubtitle">Отмечайте взятое в магазине галочкой, а то, что уже есть дома — кнопкой «Есть»</p>
+            </div>
+            <div class="basket-head-actions">
+              <button class="btn btn-secondary btn-sm" id="btnShopPhoneLink" type="button">Открыть с телефона</button>
+              <button class="btn btn-ghost btn-sm" id="btnClearBasket" type="button">Очистить выбранное</button>
+            </div>
+          </div>
+
+          <!-- Панель прогресса похода в магазин -->
+          <div class="shop-progress-card" id="shopProgressCard">
+            <div class="shop-progress-top">
+              <div class="shop-progress-stats" id="shopProgressStats">Взято 0 из 0 · осталось купить 0 ₽</div>
+              <div class="shop-progress-controls">
+                <label class="toggle-chip">
+                  <input type="checkbox" id="filterHideBought">
+                  <span>Скрывать купленное</span>
+                </label>
+                <button class="btn btn-secondary btn-sm" id="btnMoveBoughtToPantry" type="button" hidden>В запасы «Есть»</button>
+                <button class="btn btn-ghost btn-sm" id="btnResetBought" type="button" hidden>Сбросить галочки</button>
+              </div>
+            </div>
+            <div class="shop-progress-track" aria-hidden="true">
+              <div class="shop-progress-fill" id="shopProgressFill" style="width:0%"></div>
+            </div>
+          </div>
+
+          <div class="basket-list" id="basketList"></div>
+        </div>
+
+        <!-- Секция внизу чека: всегда показывает, что уже есть дома для рецептов -->
+        <section class="pantry-panel" id="pantrySection" aria-label="Уже есть дома">
+          <div class="panel-header">
+            <div>
+              <h3 class="panel-title" style="font-size:16px;">Уже есть дома (запасы для рецептов)</h3>
+              <p class="panel-subtitle">Соль, перец, масло и всё, что уже стоит на кухне — эти продукты учитываются в рецептах как имеющиеся и не добавляются в чек</p>
+            </div>
+            <span class="mono pantry-count-badge" id="pantryCountBadge">0 шт</span>
+          </div>
+
+          <form class="pantry-add-form" id="pantryAddForm">
+            <input id="pantryQuickInput" type="text" placeholder="Что уже есть дома? Например: подсолнечное масло, чеснок, уксус..." autocomplete="off">
+            <button class="btn btn-secondary btn-sm" type="submit">+ Есть дома</button>
+          </form>
+
+          <div class="pantry-chips-grid" id="pantryGrid"></div>
+        </section>
+      </section>
+
+      <!-- Вкладка 3: Что готовить на 3 дня + Рацион по тарелкам -->
+      <section class="view-section" id="view-planner">
+        <div class="planner-summary-bar">
+          <div>
+            <h2 class="panel-title" id="plannerTitle">Что готовить на 3 дня</h2>
+            <p class="panel-subtitle" id="cookingPlanSubtitle">Добавляйте блюда из «Рецептов», настраивайте день и порции — недостающие продукты можно в один клик отправить в чек</p>
+          </div>
+          <div class="planner-controls">
+            <div class="bucket-pills" id="plannerOwnerPills"></div>
+            <div class="planner-day-totals">
+              <div class="planner-total-pill">
+                <span class="meta-label">Цена дня</span>
+                <span class="mono" id="plannerTotalCost">0 ₽</span>
+              </div>
+              <div class="planner-total-pill">
+                <span class="meta-label">Вес еды</span>
+                <span class="mono" id="plannerTotalWeight">0 г</span>
+              </div>
+              <div class="planner-total-pill">
+                <span class="meta-label">КБЖУ</span>
+                <span class="mono" id="plannerTotalMacros">0 ккал · Б 0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <section class="cooking-plan-section" id="cookingPlanSection" aria-label="Запланированные блюда из рецептов">
+          <div class="cooking-plan-toolbar">
+            <div class="subcat-pills-row" id="cookingDayPills"></div>
+            <div class="cooking-plan-actions">
+              <button class="btn btn-secondary btn-sm" id="btnAddAllMissingToBasket" type="button">Добавить недостающие в чек</button>
+              <button class="btn btn-primary btn-sm" id="btnGoToRecipes" type="button">+ Подобрать рецепт</button>
+            </div>
+          </div>
+          <div class="cooking-plan-grid" id="cookingPlanGrid"></div>
+        </section>
+
+        <div class="planner-section-divider">
+          <h3 class="panel-title" style="font-size:16px;">Быстрые тарелки и перекусы (граммы на день)</h3>
+          <p class="panel-subtitle">Для отдельных продуктов без рецепта: огурцы, перекусы из холодильника, допы</p>
+        </div>
+
+        <div class="meals-grid" id="mealsGrid"></div>
+      </section>
+
+      <!-- Вкладка 4: Рецепты с фильтрами и пошаговыми фото -->
+      <section class="view-section" id="view-recipes">
+        <div class="toolbar">
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input id="recipeSearchInput" type="search" placeholder="Поиск по названию или ингредиенту (курица, огурец, паста)">
+          </div>
+
+          <div class="filter-group">
+            <select id="recipeSubcategoryFilter" class="select-control" aria-label="Подкатегория рецептов">
+              <option value="all">Все подкатегории</option>
+            </select>
+
+            <select id="recipeSortFilter" class="select-control" aria-label="Сортировка рецептов">
+              <option value="default">Рекомендуемые</option>
+              <option value="basket">Больше совпадений с корзиной</option>
+              <option value="portion-asc">Дешевле за порцию</option>
+              <option value="protein-desc">Больше белка</option>
+              <option value="steps-asc">Проще и быстрее</option>
+            </select>
+
+            <select id="recipeCostFilter" class="select-control" aria-label="Бюджет за порцию">
+              <option value="0">Любая цена порции</option>
+              <option value="100">До 100 ₽ / порц.</option>
+              <option value="150">До 150 ₽ / порц.</option>
+              <option value="250">До 250 ₽ / порц.</option>
+            </select>
+
+            <label class="toggle-chip">
+              <input type="checkbox" id="filterRecipeSafeOnly" checked>
+              <span id="filterRecipeSafeLabel">Без нелюбимого</span>
+            </label>
+
+            <label class="toggle-chip" title="Показать только рецепты, где все продукты уже есть в активной корзине">
+              <input type="checkbox" id="filterRecipeFullBasket">
+              <span>100% из корзины</span>
+            </label>
+
+            <label class="toggle-chip" title="Подходит под продукты, которые уже выбраны в корзину">
+              <input type="checkbox" id="filterRecipeBasketOnly">
+              <span>Есть в корзине</span>
+            </label>
+
+            <label class="toggle-chip">
+              <input type="checkbox" id="filterRecipeStepImages">
+              <span>С фото шагов</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="category-tabs" id="recipeCategoryTabs" role="tablist" aria-label="Основные категории рецептов"></div>
+        <div class="subcat-pills-row" id="recipeSubcatPills" aria-label="Популярные подкатегории"></div>
+
+        <div class="recipes-status-bar" id="recipesStatusBar">
+          <span class="recipes-count-text" id="recipesCountText">Загрузка базы рецептов...</span>
+          <span class="recipes-hint-text" id="recipesHintText">Нажмите на любой рецепт, чтобы увидеть ингредиенты и пошаговые фото</span>
+        </div>
+
+        <div class="recipes-grid" id="recipesGrid"></div>
+        <div class="recipes-pagination" id="recipesPagination"></div>
+      </section>
+
+      <!-- Постоянная нижняя полоска: что уже есть дома для рецептов -->
+      <section class="pantry-always-bar" id="pantryAlwaysBar" aria-label="Домашние запасы для рецептов">
+        <div class="pantry-always-head">
+          <span class="pantry-always-title">Уже есть дома (учитывается в рецептах):</span>
+          <button class="pantry-always-manage" id="btnManagePantry" type="button">Управлять списком →</button>
+        </div>
+        <div class="pantry-always-tags" id="pantryAlwaysTags"></div>
+      </section>
+    </main>
+
+    <!-- Правая живая панель: доли, состав корзины и готовые перекусы -->
+    <aside class="right-rail" aria-label="Сводка корзины и долей">
+      <div class="rail-section">
+        <h3 class="side-panel-title">Кто сколько скидывается</h3>
+        <p class="side-panel-desc">Личные покупки плюс доля от общей корзины</p>
+        <div class="split-summary" id="splitSummary"></div>
+      </div>
+
+      <div class="rail-section rail-section-grow">
+        <div class="rail-head-row">
+          <h3 class="side-panel-title" id="railBasketTitle">В корзине сейчас</h3>
+          <span class="mono rail-total" id="railBasketTotal">0 ₽</span>
+        </div>
+        <div class="rail-mini-list" id="railMiniList"></div>
+      </div>
+
+      <div class="rail-section">
+        <h3 class="side-panel-title">Готовые перекусы</h3>
+        <p class="side-panel-desc">Можно достать из холодильника и съесть сразу</p>
+        <div class="fridge-quick-list" id="fridgeQuickList"></div>
+      </div>
+
+      <div class="rail-section">
+        <button class="btn btn-secondary btn-full" id="btnCopyShoppingList" type="button">Скопировать список покупок</button>
+        <div class="copy-feedback" id="copyFeedback" aria-live="polite"></div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Модальное окно добавления и редактирования продукта -->
+  <div class="modal-backdrop" id="productModal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalTitle">Добавить продукт в базу</h2>
+        <button class="modal-close" id="btnCloseModal" type="button" aria-label="Закрыть">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="productForm" class="modal-form">
+        <input type="hidden" id="fieldId">
+
+        <div class="form-row">
+          <label for="fieldName">Название продукта</label>
+          <input id="fieldName" type="text" required placeholder="Филе индейки охлажденное">
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label for="fieldStore">Магазин</label>
+            <select id="fieldStore">
+              <option value="Пятерочка">Пятерочка</option>
+              <option value="Магнит">Магнит</option>
+              <option value="Свое">Свое</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="fieldCategory">Категория</label>
+            <select id="fieldCategory">
+              <option value="protein">Белок и основа</option>
+              <option value="salad">Овощи и салаты</option>
+              <option value="carbs">Гарниры и крупы</option>
+              <option value="snack">Готовые перекусы</option>
+              <option value="dressing">Заправки и масла</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid-3">
+          <div class="form-row">
+            <label for="fieldPrice">Цена упаковки, ₽</label>
+            <input id="fieldPrice" class="mono" type="number" min="1" step="0.5" required placeholder="299">
+          </div>
+          <div class="form-row">
+            <label for="fieldWeight">Вес упаковки, г</label>
+            <input id="fieldWeight" class="mono" type="number" min="1" step="1" required placeholder="500">
+          </div>
+          <div class="form-row">
+            <label for="fieldServing">Обычная порция, г</label>
+            <input id="fieldServing" class="mono" type="number" min="1" step="1" value="150">
+          </div>
+        </div>
+
+        <div class="form-grid-4">
+          <div class="form-row">
+            <label for="fieldKcal">Ккал / 100 г</label>
+            <input id="fieldKcal" class="mono" type="number" min="0" step="0.1" placeholder="Авто">
+          </div>
+          <div class="form-row">
+            <label for="fieldProtein">Белки, г</label>
+            <input id="fieldProtein" class="mono" type="number" min="0" step="0.1" value="0">
+          </div>
+          <div class="form-row">
+            <label for="fieldFat">Жиры, г</label>
+            <input id="fieldFat" class="mono" type="number" min="0" step="0.1" value="0">
+          </div>
+          <div class="form-row">
+            <label for="fieldCarbs">Углеводы, г</label>
+            <input id="fieldCarbs" class="mono" type="number" min="0" step="0.1" value="0">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="fieldImage">Ссылка на фото или локальный файл</label>
+          <div class="image-picker-row">
+            <input id="fieldImage" type="text" placeholder="assets/salad.jpg или https://...">
+            <select id="fieldImagePreset" aria-label="Готовое фото по типу">
+              <option value="">Выбрать шаблон фото</option>
+              <option value="assets/chicken.jpg">Мясо / курица</option>
+              <option value="assets/salad.jpg">Салат / овощи</option>
+              <option value="assets/tvorog.jpg">Творог / молочное</option>
+              <option value="assets/eggs.jpg">Яйца</option>
+              <option value="assets/buckwheat.jpg">Крупа / гарнир</option>
+              <option value="assets/snack.jpg">Перекус / хлеб</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="fieldNote">Заметка: как готовить или с чем сочетать</label>
+          <input id="fieldNote" type="text" placeholder="В салат или на перекус">
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label for="fieldHerStatus">Для девушки и совместного</label>
+            <select id="fieldHerStatus">
+              <option value="ok">Подходит без ограничений</option>
+              <option value="exception">Исключение (редко / чуть-чуть)</option>
+              <option value="avoid">Не ест (не добавлять)</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="fieldHerNote">Пояснение ограничения</label>
+            <input id="fieldHerNote" type="text" placeholder="Например: только в бутербродах">
+          </div>
+        </div>
+
+        <label class="checkbox-line">
+          <input id="fieldQuickFridge" type="checkbox">
+          <span>Готовый перекус: можно есть сразу из холодильника</span>
+        </label>
+
+        <div class="modal-footer">
+          <button class="btn btn-ghost" id="btnCancelModal" type="button">Отмена</button>
+          <button class="btn btn-primary" type="submit">Сохранить в память</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Модальное окно добавления ингредиента в прием пищи -->
+  <div class="modal-backdrop" id="mealItemModal" hidden>
+    <div class="modal-dialog modal-dialog-sm" role="dialog" aria-modal="true" aria-labelledby="mealModalTitle">
+      <div class="modal-header">
+        <h2 class="modal-title" id="mealModalTitle">Добавить в прием пищи</h2>
+        <button class="modal-close" id="btnCloseMealModal" type="button" aria-label="Закрыть">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <form id="mealItemForm" class="modal-form">
+        <input type="hidden" id="mealSlotTarget">
+        <div class="form-row">
+          <label for="mealProductSelect">Продукт из базы</label>
+          <select id="mealProductSelect" required></select>
+        </div>
+        <div class="form-row">
+          <label for="mealGramsInput">Порция, г</label>
+          <input id="mealGramsInput" class="mono" type="number" min="5" max="2000" step="5" value="150" required>
+        </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" id="btnCancelMealModal" type="button">Отмена</button>
+        <button class="btn btn-primary" type="submit">Добавить</button>
+      </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Модальное окно переименования контуров -->
+  <div class="modal-backdrop" id="renameOwnersModal" hidden>
+    <div class="modal-dialog modal-dialog-sm" role="dialog" aria-modal="true" aria-labelledby="renameModalTitle">
+      <div class="modal-header">
+        <h2 class="modal-title" id="renameModalTitle">Названия контуров</h2>
+        <button class="modal-close" id="btnCloseRenameModal" type="button" aria-label="Закрыть">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <form id="renameOwnersForm" class="modal-form">
+        <div class="form-row">
+          <label for="fieldLabelAll">Вкладка общей сводки</label>
+          <input id="fieldLabelAll" type="text" maxlength="24" required>
+        </div>
+        <div class="form-row">
+          <label for="fieldLabelMe">Первый личный контур</label>
+          <input id="fieldLabelMe" type="text" maxlength="20" required>
+        </div>
+        <div class="form-row">
+          <label for="fieldLabelHer">Второй личный контур</label>
+          <input id="fieldLabelHer" type="text" maxlength="20" required>
+        </div>
+        <div class="form-row">
+          <label for="fieldLabelShared">Общая корзина</label>
+          <input id="fieldLabelShared" type="text" maxlength="20" required>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-ghost" id="btnResetOwnerLabels" type="button">По умолчанию</button>
+          <button class="btn btn-primary" type="submit">Сохранить</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Модальное окно детального просмотра рецепта с пошаговыми фото -->
+  <div class="modal-backdrop" id="recipeModal" hidden>
+    <div class="modal-dialog modal-dialog-lg" role="dialog" aria-modal="true" aria-labelledby="recipeModalTitle">
+      <div class="modal-header">
+        <div class="recipe-modal-heading">
+          <div class="recipe-modal-badges" id="recipeModalBadges"></div>
+          <h2 class="modal-title" id="recipeModalTitle">Рецепт</h2>
+        </div>
+        <button class="modal-close" id="btnCloseRecipeModal" type="button" aria-label="Закрыть">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="recipe-modal-body" id="recipeModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Мобильная нижняя навигация для работы с телефона одной рукой -->
+  <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Быстрые разделы">
+    <button class="mob-nav-btn is-active" data-view="catalog" type="button">
+      <span>База</span>
+    </button>
+    <button class="mob-nav-btn" data-view="basket" type="button">
+      <span>Чек</span>
+      <span class="mob-nav-badge mono" id="mobCountBasket">0</span>
+    </button>
+    <button class="mob-nav-btn" data-view="planner" type="button">
+      <span>Готовить</span>
+      <span class="mob-nav-badge mono" id="mobCountMeals">0</span>
+    </button>
+    <button class="mob-nav-btn" data-view="recipes" type="button">
+      <span>Рецепты</span>
+    </button>
+  </nav>
+
+  <!-- Модальное окно доступа с телефона в магазине -->
+  <div class="modal-backdrop" id="phoneModal" hidden>
+    <div class="modal-dialog modal-dialog-sm" role="dialog" aria-modal="true" aria-labelledby="phoneModalTitle">
+      <div class="modal-header">
+        <h2 class="modal-title" id="phoneModalTitle">Открыть чек на телефоне</h2>
+        <button class="modal-close" id="btnClosePhoneModal" type="button" aria-label="Закрыть">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="phone-modal-body" id="phoneModalBody">
+        <p class="phone-modal-desc">Отметки «Куплено», «Уже есть дома» и цены синхронизируются через облако Supabase между ПК и телефоном по 4G.</p>
+        <div class="phone-qr-box" id="phoneQrBox"></div>
+        <div class="phone-url-row">
+          <input id="phoneUrlInput" class="mono" type="text" placeholder="https://milligat.github.io/hrust/?view=basket">
+          <button class="btn btn-primary btn-sm" id="btnCopyPhoneUrl" type="button">Копировать</button>
+        </div>
+        <div class="phone-tips" id="phoneTipsBox">
+          <div><strong>В магазине по 4G (GitHub Pages):</strong> откройте ссылку сайта и введите семейный PIN один раз — дальше телефон запомнит вход.</div>
+          <div><strong>Дома по Wi-Fi:</strong> можно также зайти по локальному адресу <code id="phoneLanCode">—</code>.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно семейного PIN-кода для облака Supabase -->
+  <div class="modal-backdrop" id="pinModal" hidden>
+    <div class="modal-dialog modal-dialog-sm" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
+      <div class="modal-header">
+        <h2 class="modal-title" id="pinModalTitle">Семейный PIN-код (Supabase)</h2>
+        <button class="modal-close" id="btnClosePinModal" type="button" aria-label="Закрыть">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <form id="pinForm" class="modal-form">
+        <p class="phone-modal-desc" id="pinModalDesc">Введите семейный PIN-код (от 4 символов), чтобы синхронизировать чек и запасы между компьютером и телефоном. В коде сайта на GitHub пароль не хранится.</p>
+        <div class="form-row">
+          <label for="fieldCloudPin">PIN-код (минимум 4 символа)</label>
+          <input id="fieldCloudPin" class="mono" type="password" minlength="4" maxlength="32" required placeholder="Например: 2409" autocomplete="current-password">
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-ghost btn-sm" id="btnCloudDisconnect" type="button" hidden>Выйти из облака</button>
+          <button class="btn btn-ghost" id="btnCancelPinModal" type="button">Позже</button>
+          <button class="btn btn-primary" id="btnSubmitPin" type="submit">Подключить</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Всплывающее уведомление (без блокирующих alert) -->
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite" hidden></div>
+
+  <script src="qr.js"></script>
+  <script src="data.js"></script>
+  <script src="cloud-sync.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

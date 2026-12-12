@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">Хруст — иконка</title>
+  <rect width="256" height="256" rx="56" fill="#2f6b47"/>
+  <path fill="#fdfbf7" d="M56 56 H98 L200 158 V200 H158 L56 98 Z"/>
+  <path fill="#fdfbf7" d="M158 56 H200 V98 L179 119 L137 77 Z"/>
+  <path fill="#fdfbf7" d="M77 137 L119 179 L98 200 H56 V158 Z"/>
+</svg>

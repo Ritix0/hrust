@@ -1,0 +1,8 @@
+# Крупные локальные файлы и кэши (рецепты работают на локальном ПК)
+povar_recipes_with_shopping_list_FINAL.json
+state-db.json
+.edge-profile/
+node_modules/
+*.log
+.DS_Store
+Thumbs.db

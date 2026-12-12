@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Концепты названия и логотипа</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 40px 48px;
+      background: #f7f4ee;
+      color: #161616;
+      font-family: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+    }
+    .header { margin-bottom: 28px; }
+    h1 { margin: 0 0 6px; font-size: 30px; font-weight: 600; letter-spacing: -0.01em; }
+    .sub { margin: 0; font-size: 15px; color: #5e554a; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid rgba(22,22,22,0.10);
+      border-radius: 16px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .card.is-rec { border: 2px solid #161616; }
+    .hero-box {
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f7f4ee;
+      border-radius: 10px;
+    }
+    .hero-box img { width: 168px; height: 168px; }
+    .scales {
+      display: flex;
+      align-items: flex-end;
+      gap: 24px;
+      padding: 12px 0;
+      border-top: 1px solid rgba(22,22,22,0.08);
+      border-bottom: 1px solid rgba(22,22,22,0.08);
+    }
+    .scale-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: #7b7266;
+      font-family: "JetBrains Mono", monospace;
+    }
+    .lockup-preview {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      background: #f7f4ee;
+      border-radius: 8px;
+    }
+    .lockup-preview img { width: 28px; height: 28px; }
+    .lockup-word { font-size: 19px; font-weight: 600; letter-spacing: -0.01em; }
+    .title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .card-name { margin: 0; font-size: 20px; font-weight: 600; }
+    .rec-badge {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: #2f6b47;
+      color: #fff;
+    }
+    .idea { margin: 0; font-size: 14px; line-height: 20px; color: #5e554a; }
+    .type-meta { font-size: 12px; color: #7b7266; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Концепты бренда и логотипа</h1>
+    <p class="sub">Раунд 1 (монохром + тест масштаба 64 / 32 / 16 px) — выберите направление</p>
+  </div>
+  <div class="grid">
+    <div class="card is-rec">
+      <div class="hero-box"><img src="a-hrust.svg" alt="Хруст"></div>
+      <div class="scales">
+        <div class="scale-item"><img src="a-hrust.svg" width="64" height="64" alt=""><span>64px</span></div>
+        <div class="scale-item"><img src="a-hrust.svg" width="32" height="32" alt=""><span>32px</span></div>
+        <div class="scale-item"><img src="a-hrust.svg" width="16" height="16" alt=""><span>16px</span></div>
+      </div>
+      <div class="lockup-preview"><img src="a-hrust.svg" alt=""><span class="lockup-word">Хруст</span></div>
+      <div>
+        <div class="title-row">
+          <h2 class="card-name">A · Хруст</h2>
+          <span class="rec-badge">РЕКОМЕНДУЮ</span>
+        </div>
+        <div class="type-meta">Буква-знак (letterform + negative space)</div>
+      </div>
+      <p class="idea">Буква «Х» из двух перекрещённых долек со свежим косым сколом — передаёт хруст салата и быстрый перекус без банальных листиков.</p>
+    </div>
+
+    <div class="card">
+      <div class="hero-box"><img src="b-susek.svg" alt="Сусек"></div>
+      <div class="scales">
+        <div class="scale-item"><img src="b-susek.svg" width="64" height="64" alt=""><span>64px</span></div>
+        <div class="scale-item"><img src="b-susek.svg" width="32" height="32" alt=""><span>32px</span></div>
+        <div class="scale-item"><img src="b-susek.svg" width="16" height="16" alt=""><span>16px</span></div>
+      </div>
+      <div class="lockup-preview"><img src="b-susek.svg" alt=""><span class="lockup-word">Сусек</span></div>
+      <div>
+        <div class="title-row">
+          <h2 class="card-name">B · Сусек</h2>
+        </div>
+        <div class="type-meta">Монограмма-полка (letterform + container)</div>
+      </div>
+      <p class="idea">Открытая полка-буква «С» с готовым запасом внутри — тёплый образ умных закромов и холодильника на 3 дня.</p>
+    </div>
+
+    <div class="card">
+      <div class="hero-box"><img src="c-vdostal.svg" alt="Вдосталь"></div>
+      <div class="scales">
+        <div class="scale-item"><img src="c-vdostal.svg" width="64" height="64" alt=""><span>64px</span></div>
+        <div class="scale-item"><img src="c-vdostal.svg" width="32" height="32" alt=""><span>32px</span></div>
+        <div class="scale-item"><img src="c-vdostal.svg" width="16" height="16" alt=""><span>16px</span></div>
+      </div>
+      <div class="lockup-preview"><img src="c-vdostal.svg" alt=""><span class="lockup-word">Вдосталь</span></div>
+      <div>
+        <div class="title-row">
+          <h2 class="card-name">C · Вдосталь</h2>
+        </div>
+        <div class="type-meta">Геометрический пиктограммный знак (pictorial)</div>
+      </div>
+      <p class="idea">Глубокая миска с сытной основой и салатным сектором сверху — баланс объёма и насыщения в одном силуэте.</p>
+    </div>
+  </div>
+</body>
+</html>
