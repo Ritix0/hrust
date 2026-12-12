@@ -3304,7 +3304,7 @@
           <article class="cooking-card" data-cook-uid="${escapeHtml(item.uid)}">
             <div class="cooking-card-top">
               <div class="cooking-card-thumb" data-open-recipe="${item.recipeId}" title="Открыть рецепт и шаги с фото">
-                <img src="${escapeHtml(fixRecipeImgUrl(item.main_image_url))}" alt="${escapeHtml(item.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${FALLBACK_SVG}'">
+                <img src="${escapeHtml(fixRecipeImgUrl(item.main_image_url))}" alt="${escapeHtml(item.title)}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${FALLBACK_SVG}'">
               </div>
               <div class="cooking-card-head">
                 <div class="recipe-card-meta">
@@ -3363,11 +3363,12 @@
   function fixRecipeImgUrl(u) {
     if (!u) return FALLBACK_SVG;
     const urlStr = String(u);
-    if (typeof hasLocalApi !== 'undefined' && hasLocalApi && /^https?:\/\/img\.povar\.ru\//i.test(urlStr)) {
-      return `/api/recipe-img?u=${encodeURIComponent(urlStr)}`;
-    }
-    if (/^http:\/\/img\.povar\.ru\//i.test(urlStr)) {
-      return urlStr.replace(/^http:\/\//i, 'https://');
+    if (/^https?:\/\/img\.povar\.ru\//i.test(urlStr)) {
+      if (typeof hasLocalApi !== 'undefined' && hasLocalApi) {
+        return `/api/recipe-img?u=${encodeURIComponent(urlStr)}`;
+      }
+      const httpsUrl = urlStr.replace(/^http:\/\//i, 'https://');
+      return `https://wsrv.nl/?url=${encodeURIComponent(httpsUrl)}&w=640`;
     }
     return urlStr;
   }

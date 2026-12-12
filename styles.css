@@ -3515,10 +3515,12 @@ button {
 
 .meal-recipe-pill {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px 10px;
   padding: 7px 10px;
+  max-width: 100%;
   border-radius: var(--radius-md);
   border: 1px solid rgba(47, 107, 71, 0.35);
   background-color: rgba(47, 107, 71, 0.08);
@@ -3541,7 +3543,8 @@ button {
 .meal-recipe-pill-meta {
   font-size: 11px;
   color: var(--text-secondary);
-  white-space: nowrap;
+  white-space: normal;
+  line-height: 15px;
 }
 
 .cooking-method-tag {
