@@ -1826,8 +1826,8 @@ window.STARTER_DATA = {
     "isSample": false,
     "herStatus": "ok",
     "herNote": "",
-    "myStatus": "ok",
-    "myNote": ""
+    "myStatus": "avoid",
+    "myNote": "Не ест булгур и кускус"
   },
   {
     "id": "magnit-1000270587",
@@ -4270,8 +4270,8 @@ window.STARTER_DATA = {
     "isSample": false,
     "herStatus": "ok",
     "herNote": "",
-    "myStatus": "ok",
-    "myNote": ""
+    "myStatus": "avoid",
+    "myNote": "Не ест булгур и кускус"
   },
   {
     "id": "magnit-3139480002",
