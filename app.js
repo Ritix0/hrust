@@ -205,7 +205,7 @@
     return {
       syncRev: 0,
       settings: {
-        starterSeedVersion: 18,
+        starterSeedVersion: 19,
         planDays: base.settings.planDays,
         budgets: { ...base.settings.budgets },
         mySharePercent: base.settings.mySharePercent,
@@ -318,6 +318,7 @@
       const needsSeedV16 = (parsed.settings?.starterSeedVersion || 0) < 16;
       const needsSeedV17 = (parsed.settings?.starterSeedVersion || 0) < 17;
       const needsSeedV18 = (parsed.settings?.starterSeedVersion || 0) < 18;
+      const needsSeedV19 = (parsed.settings?.starterSeedVersion || 0) < 19;
       const oldMeCartEmpty = Object.keys((parsed.carts && parsed.carts.me) || {}).length === 0;
       const oldMeCookEmpty = !parsed.cookingPlanByOwner || !Array.isArray(parsed.cookingPlanByOwner.me) || parsed.cookingPlanByOwner.me.length === 0;
       const oldMeMealsEmpty = !parsed.mealsByOwner || !Array.isArray(parsed.mealsByOwner.me) || parsed.mealsByOwner.me.every((m) => !m.items || m.items.length === 0);
@@ -381,7 +382,7 @@
         settings: {
           ...def.settings,
           ...(parsed.settings || {}),
-          starterSeedVersion: 18,
+          starterSeedVersion: 19,
           mySharePercent: needsSeedV18 ? def.settings.mySharePercent : (parsed.settings?.mySharePercent ?? def.settings.mySharePercent),
           budgets: migratedBudgets,
           ownerLabels: { ...DEFAULT_OWNER_LABELS, ...(parsed.settings && parsed.settings.ownerLabels ? parsed.settings.ownerLabels : {}) },
@@ -391,7 +392,7 @@
         carts: {
           me: needsSeedV18 ? {} : (needsSeedV2 && oldMeCartEmpty ? def.carts.me : swapMayoCart(parsed.carts && parsed.carts.me)),
           her: (parsed.carts && parsed.carts.her) || {},
-          shared: needsSeedV18 ? { ...def.carts.shared } : swapMayoCart(parsed.carts && parsed.carts.shared)
+          shared: (needsSeedV18 || needsSeedV19) ? { ...def.carts.shared } : swapMayoCart(parsed.carts && parsed.carts.shared)
         },
         bought: {
           me: (parsed.bought && parsed.bought.me) || {},
@@ -402,7 +403,7 @@
         mealsByOwner: {
           me: meMealsFinal,
           her: (parsed.mealsByOwner && parsed.mealsByOwner.her) || def.mealsByOwner.her,
-          shared: needsSeedV18
+          shared: (needsSeedV18 || needsSeedV19)
             ? def.mealsByOwner.shared
             : (parsed.mealsByOwner && parsed.mealsByOwner.shared) || def.mealsByOwner.shared
         },
@@ -412,13 +413,13 @@
               ? def.cookingPlanByOwner.me
               : migrateCookPlanNoOven((parsed.cookingPlanByOwner && parsed.cookingPlanByOwner.me) || def.cookingPlanByOwner.me, def.cookingPlanByOwner.me, needsSeedV13 || needsSeedV15),
           her: migrateCookPlanNoOven((parsed.cookingPlanByOwner && parsed.cookingPlanByOwner.her) || def.cookingPlanByOwner.her),
-          shared: needsSeedV18
+          shared: (needsSeedV18 || needsSeedV19)
             ? def.cookingPlanByOwner.shared
             : migrateCookPlanNoOven((parsed.cookingPlanByOwner && parsed.cookingPlanByOwner.shared) || def.cookingPlanByOwner.shared)
         },
         mealPlanHistory: Array.isArray(parsed.mealPlanHistory) ? parsed.mealPlanHistory : def.mealPlanHistory
       };
-      if (needsSeedV3 || needsSeedV4 || needsSeedV5 || needsSeedV6 || needsSeedV7 || needsSeedV8 || needsSeedV9 || needsSeedV10 || needsSeedV11 || needsSeedV12 || needsSeedV13 || needsSeedV14 || needsSeedV15 || needsSeedV16 || needsSeedV17 || needsSeedV18) {
+      if (needsSeedV3 || needsSeedV4 || needsSeedV5 || needsSeedV6 || needsSeedV7 || needsSeedV8 || needsSeedV9 || needsSeedV10 || needsSeedV11 || needsSeedV12 || needsSeedV13 || needsSeedV14 || needsSeedV15 || needsSeedV16 || needsSeedV17 || needsSeedV18 || needsSeedV19) {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(nextState)); } catch {}
       }
       return nextState;
@@ -580,12 +581,12 @@
     syncedMeals = {
       ...syncedMeals,
       me: migrateMealsV12(syncedMeals.me, def.mealsByOwner.me, remoteSeedVer < 8, remoteSeedVer < 9, remoteSeedVer < 10, remoteSeedVer < 11, remoteSeedVer < 12, remoteSeedVer < 14, remoteSeedVer < 16, remoteSeedVer < 17),
-      shared: remoteSeedVer < 18 ? def.mealsByOwner.shared : syncedMeals.shared || def.mealsByOwner.shared
+      shared: remoteSeedVer < 19 ? def.mealsByOwner.shared : syncedMeals.shared || def.mealsByOwner.shared
     };
     const syncedCookPlan = {
       me: migrateCookPlanNoOven(remote.cookingPlanByOwner?.me || def.cookingPlanByOwner.me, def.cookingPlanByOwner.me, remoteSeedVer < 13 || remoteSeedVer < 15),
       her: migrateCookPlanNoOven(remote.cookingPlanByOwner?.her || def.cookingPlanByOwner.her),
-      shared: remoteSeedVer < 18
+      shared: remoteSeedVer < 19
         ? def.cookingPlanByOwner.shared
         : migrateCookPlanNoOven(remote.cookingPlanByOwner?.shared || def.cookingPlanByOwner.shared)
     };
@@ -600,7 +601,7 @@
       settings: {
         ...def.settings,
         ...(remote.settings || {}),
-        starterSeedVersion: 18,
+        starterSeedVersion: 19,
         mySharePercent: remoteSeedVer < 18 ? def.settings.mySharePercent : (remote.settings?.mySharePercent ?? def.settings.mySharePercent),
         budgets: syncedBudgets,
         ownerLabels: { ...DEFAULT_OWNER_LABELS, ...(remote.settings?.ownerLabels || {}) },
@@ -610,7 +611,7 @@
       carts: {
         me: remoteSeedVer < 18 ? {} : remote.carts?.me || {},
         her: remote.carts?.her || {},
-        shared: remoteSeedVer < 18 ? { ...def.carts.shared } : remote.carts?.shared || {}
+        shared: remoteSeedVer < 19 ? { ...def.carts.shared } : remote.carts?.shared || {}
       },
       bought: {
         me: remote.bought?.me || {},
@@ -2183,7 +2184,7 @@
         </div>
         <div class="prefs-col">
           <span class="prefs-badge is-avoid">Не добавлять</span>
-          <p>Жареный/тушёный лук и любые жареные овощи (ест только свежими), гречка, грибы, кабачки, говядина, свинина, фарш, куски с кожей или хрящами, печень, морковь, квашеное, подливы, пельмени, плов, супы, сырный соус и обычный майонез.</p>
+          <p>Любой сыр (твёрдый, моцарелла, фета, плавленый, творожный), жареный/тушёный лук и любые жареные овощи (ест только свежими), гречка, грибы, кабачки, говядина, свинина, фарш, куски с кожей или хрящами, печень, морковь, квашеное, подливы, пельмени, плов, супы, сырный соус и обычный майонез.</p>
         </div>
         <div class="prefs-col">
           <span class="prefs-badge is-exception">Исключения</span>
@@ -2200,7 +2201,7 @@
         </div>
         <div class="prefs-col">
           <span class="prefs-badge is-avoid">Не добавлять в общее</span>
-          <p>Творог, кефир, тунец в банке, икра трески, кускус, булгур, жареный лук и любые жареные/тушёные овощи (девушка ест овощи только свежими), гречка, грибы, кабачки, говядина, свинина, фарш, кости/хрящи, печень, морковь, квашеное, сырный соус и обычный майонез.</p>
+          <p>Любой сыр, творог, кефир, тунец в банке, икра трески, кускус, булгур, жареный лук и любые жареные/тушёные овощи (девушка ест овощи только свежими), гречка, грибы, кабачки, говядина, свинина, фарш, кости/хрящи, печень, морковь, квашеное, сырный соус и обычный майонез.</p>
         </div>
         <div class="prefs-col">
           <span class="prefs-badge is-exception">Исключения</span>

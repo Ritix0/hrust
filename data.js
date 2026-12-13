@@ -497,8 +497,8 @@ window.STARTER_DATA = {
     "servingWeight": 40,
     "quickFridge": true,
     "isSample": false,
-    "herStatus": "ok",
-    "herNote": "",
+    "herStatus": "avoid",
+    "herNote": "Не ест сыр",
     "myStatus": "ok",
     "myNote": "",
     "updatedAt": "2026-12-12T09:41:48.136Z"
@@ -2266,8 +2266,8 @@ window.STARTER_DATA = {
     "servingWeight": 40,
     "quickFridge": true,
     "isSample": false,
-    "herStatus": "ok",
-    "herNote": "",
+    "herStatus": "avoid",
+    "herNote": "Не ест сыр",
     "myStatus": "ok",
     "myNote": ""
   },
@@ -2292,8 +2292,8 @@ window.STARTER_DATA = {
     "servingWeight": 40,
     "quickFridge": true,
     "isSample": false,
-    "herStatus": "ok",
-    "herNote": "",
+    "herStatus": "avoid",
+    "herNote": "Не ест сыр",
     "myStatus": "ok",
     "myNote": ""
   },
@@ -2318,8 +2318,8 @@ window.STARTER_DATA = {
     "servingWeight": 60,
     "quickFridge": true,
     "isSample": false,
-    "herStatus": "ok",
-    "herNote": "",
+    "herStatus": "avoid",
+    "herNote": "Не ест сыр",
     "myStatus": "ok",
     "myNote": ""
   },
@@ -2344,8 +2344,8 @@ window.STARTER_DATA = {
     "servingWeight": 60,
     "quickFridge": true,
     "isSample": false,
-    "herStatus": "ok",
-    "herNote": "",
+    "herStatus": "avoid",
+    "herNote": "Не ест сыр",
     "myStatus": "ok",
     "myNote": ""
   },
@@ -4320,8 +4320,8 @@ window.STARTER_DATA = {
     "servingWeight": 50,
     "quickFridge": true,
     "isSample": false,
-    "herStatus": "ok",
-    "herNote": "",
+    "herStatus": "avoid",
+    "herNote": "Не ест сыр",
     "myStatus": "ok",
     "myNote": ""
   },
@@ -4346,8 +4346,8 @@ window.STARTER_DATA = {
     "servingWeight": 50,
     "quickFridge": true,
     "isSample": false,
-    "herStatus": "ok",
-    "herNote": "",
+    "herStatus": "avoid",
+    "herNote": "Не ест сыр",
     "myStatus": "ok",
     "myNote": ""
   },
@@ -4398,8 +4398,8 @@ window.STARTER_DATA = {
     "servingWeight": 35,
     "quickFridge": true,
     "isSample": false,
-    "herStatus": "exception",
-    "herNote": "Молочки много нельзя (может тошнить), только редко и маленькой порцией",
+    "herStatus": "avoid",
+    "herNote": "Не ест сыр",
     "myStatus": "ok",
     "myNote": ""
   },
@@ -4424,8 +4424,8 @@ window.STARTER_DATA = {
     "servingWeight": 35,
     "quickFridge": true,
     "isSample": false,
-    "herStatus": "exception",
-    "herNote": "Молочки много нельзя (может тошнить), только редко и маленькой порцией",
+    "herStatus": "avoid",
+    "herNote": "Не ест сыр",
     "myStatus": "ok",
     "myNote": ""
   },
@@ -5229,8 +5229,8 @@ window.STARTER_DATA = {
     "servingWeight": 40,
     "quickFridge": true,
     "isSample": false,
-    "herStatus": "ok",
-    "herNote": "",
+    "herStatus": "avoid",
+    "herNote": "Не ест сыр",
     "myStatus": "ok",
     "myNote": "",
     "updatedAt": "2026-12-12T06:52:57.893Z"
@@ -5255,8 +5255,8 @@ window.STARTER_DATA = {
     "servingWeight": 40,
     "quickFridge": true,
     "isSample": false,
-    "herStatus": "ok",
-    "herNote": "",
+    "herStatus": "avoid",
+    "herNote": "Не ест сыр",
     "myStatus": "ok",
     "myNote": "",
     "updatedAt": "2026-12-12T06:52:59.934Z"
@@ -5434,10 +5434,10 @@ window.STARTER_DATA = {
       "magnit-3412110001": 1,
       "magnit-3412070012": 1,
       "magnit-3412080023": 1,
-      "magnit-1000531310": 1,
-      "magnit-1899910131": 1,
-      "magnit-1000342815": 1,
+      "magnit-1000342815": 2,
+      "magnit-3201860040": 1,
       "5ka-smetana-vyatushka-250": 1,
+      "magnit-1855599920": 1,
       "magnit-9039215501": 1,
       "magnit-1000484951": 1
     }
@@ -5886,38 +5886,38 @@ window.STARTER_DATA = {
       {
         "uid": "starter-cook-shared-11275-1",
         "recipeId": 11275,
-        "title": "Горячие сэндвичи с ветчиной, сыром и томатом",
+        "title": "Горячие тосты с ветчиной из индейки и томатом",
         "main_category": "Закуски",
         "subcategory": "Сэндвич",
         "main_image_url": "https://img.povar.ru/main/39/91/b7/be/buterbrodi_na_grile-583944.JPG",
         "recipe_url": "https://povar.ru/recipes/buterbrody_na_grile-75806.html",
         "kbzhu_per_100g": {},
-        "cost_per_portion": 80,
+        "cost_per_portion": 78,
         "portions": 2,
         "day": 1,
         "mealSlot": "breakfast",
         "cookMethod": "Аэрогриль / сковородка · 3 мин",
         "customScaled": true,
-        "scaleNote": "Подогнано на двоих под завтрак Дня 1 (без яиц и лука)",
+        "scaleNote": "Без сыра и без яиц: сливочное масло + соус лисички + ветчина из индейки",
         "ingredients": [
           {
             "name": "Батон Нарезной",
-            "amount_per_one_portion": 85,
+            "amount_per_one_portion": 90,
             "unit": "г"
           },
           {
-            "name": "Сыр творожный Violette",
-            "amount_per_one_portion": 15,
+            "name": "Масло сливочное",
+            "amount_per_one_portion": 12.5,
+            "unit": "г"
+          },
+          {
+            "name": "Соус Здрава лисички со сметаной",
+            "amount_per_one_portion": 20,
             "unit": "г"
           },
           {
             "name": "Ветчина из индейки",
             "amount_per_one_portion": 60,
-            "unit": "г"
-          },
-          {
-            "name": "Сыр Российский",
-            "amount_per_one_portion": 20,
             "unit": "г"
           },
           {
@@ -5937,22 +5937,22 @@ window.STARTER_DATA = {
         "cooking_steps": [
           {
             "step_number": 1,
-            "text": "Подготовьте нарезанный батон, ветчину из индейки, сыр, творожный сыр и свежий томат.",
+            "text": "Подготовьте нарезанный батон, сливочное масло, ветчину из индейки, соус лисички и свежий томат.",
             "image_url": "https://img.povar.ru/steps/cf/f6/de/cb/buterbrodi_na_grile-583935.JPG"
           },
           {
             "step_number": 2,
-            "text": "Намажьте батон творожным сыром Violette, сверху выложите ломтики ветчины из индейки и свежий томат.",
+            "text": "Слегка смажьте батон сливочным маслом и соусом «Здрава лисички со сметаной».",
             "image_url": "https://img.povar.ru/steps/bd/ad/85/0b/buterbrodi_na_grile-583938.JPG"
           },
           {
             "step_number": 3,
-            "text": "Накройте слоем сыра Российского и вторым кусочком батона.",
+            "text": "Выложите ломтики ветчины из индейки и кружки свежего томата, накройте вторым ломтиком батона.",
             "image_url": "https://img.povar.ru/steps/57/0f/14/77/buterbrodi_na_grile-583939.JPG"
           },
           {
             "step_number": 4,
-            "text": "Подрумяньте 3 минуты в аэрогриле или на сухой сковороде до расплавления сыра. Подавайте со свежим огурцом.",
+            "text": "Подрумяньте 3 минуты в аэрогриле или на сухой сковороде до хрустящей корочки. Подавайте со свежим огурцом.",
             "image_url": "https://img.povar.ru/steps/bf/ed/fd/02/buterbrodi_na_grile-583940.JPG"
           }
         ]
@@ -5960,9 +5960,9 @@ window.STARTER_DATA = {
       {
         "uid": "starter-cook-shared-10577-1",
         "recipeId": 10577,
-        "title": "Салат «Цезарь» с филе и сухариками (без яиц)",
+        "title": "Салат с филе, Айсбергом и сухариками",
         "main_category": "Салаты",
-        "subcategory": "Цезарь",
+        "subcategory": "Свежие салаты",
         "main_image_url": "https://img.povar.ru/main/aa/0b/46/1d/salat_quotcezarquot_s_gorchicei-803995.jpg",
         "recipe_url": "https://povar.ru/recipes/salat_cezar_s_gorchicei-92151.html",
         "kbzhu_per_100g": {
@@ -5971,13 +5971,13 @@ window.STARTER_DATA = {
           "Жиры": 6,
           "Углеводы": 3
         },
-        "cost_per_portion": 127,
+        "cost_per_portion": 120,
         "portions": 2,
         "day": 1,
         "mealSlot": "lunch",
-        "cookMethod": "Сборка 8 мин (без яиц и майонеза)",
+        "cookMethod": "Сборка 8 мин (без сыра, без яиц)",
         "customScaled": true,
-        "scaleNote": "Адаптировано на двоих: сметана и сыр вместо майонеза и яиц",
+        "scaleNote": "Без сыра, яиц и обычного майонеза: сметанная заправка с соусом «лисички» и сухариками",
         "ingredients": [
           {
             "name": "Филе цыпленка",
@@ -6005,7 +6005,7 @@ window.STARTER_DATA = {
             "unit": "г"
           },
           {
-            "name": "Сыр Российский",
+            "name": "Соус Здрава лисички со сметаной",
             "amount_per_one_portion": 15,
             "unit": "г"
           }
@@ -6031,12 +6031,12 @@ window.STARTER_DATA = {
           },
           {
             "step_number": 4,
-            "text": "Выложите обжаренное филе, свежие дольки томатов и сухарики.",
+            "text": "Выложите обжаренное филе, свежие дольки томатов и хрустящие сухарики.",
             "image_url": "https://img.povar.ru/steps/4e/0e/da/21/salat_quotcezarquot_s_gorchicei-803991.jpg"
           },
           {
             "step_number": 5,
-            "text": "Заправьте сметаной со щепоткой соли и посыпь тёртым сыром. Подавайте сразу, чтобы сухарики хрустели!",
+            "text": "Заправьте сметаной с ложкой соуса «лисички со сметаной» и сразу подавайте на стол.",
             "image_url": "https://img.povar.ru/steps/89/9e/93/b8/salat_quotcezarquot_s_gorchicei-803992.jpg"
           }
         ]
@@ -6044,7 +6044,7 @@ window.STARTER_DATA = {
       {
         "uid": "starter-cook-shared-180-0",
         "recipeId": 180,
-        "title": "Сливочно-сырная паста с куриным филе",
+        "title": "Сливочная паста с куриным филе",
         "main_category": "Горячие блюда",
         "subcategory": "Паста",
         "main_image_url": "https://img.povar.ru/main/d2/01/9c/36/recept_pasti_s_kuricei-473854.jpg",
@@ -6056,7 +6056,7 @@ window.STARTER_DATA = {
         "mealSlot": "dinner",
         "cookMethod": "Готовка Д1 + разогрев Д2 и Д3",
         "customScaled": true,
-        "scaleNote": "На все 3 ужина на двоих (Д1 и Д2 на Улитках, Д3 на Перьях + соус лисички)",
+        "scaleNote": "Без сыра: нежный сливочно-сметанный соус (сливки 10% + сметана + масло) на 3 ужина",
         "ingredients": [
           {
             "name": "Макароны",
@@ -6069,13 +6069,18 @@ window.STARTER_DATA = {
             "unit": "г"
           },
           {
-            "name": "Сметана Вятушка",
+            "name": "Сливки стерилизованные",
             "amount_per_one_portion": 50,
             "unit": "г"
           },
           {
-            "name": "Сыр Российский",
-            "amount_per_one_portion": 12.5,
+            "name": "Сметана Вятушка",
+            "amount_per_one_portion": 37.5,
+            "unit": "г"
+          },
+          {
+            "name": "Масло сливочное",
+            "amount_per_one_portion": 7.5,
             "unit": "г"
           },
           {
@@ -6090,22 +6095,22 @@ window.STARTER_DATA = {
         "cooking_steps": [
           {
             "step_number": 1,
-            "text": "Нарежьте филе кусочками, посолите и поперчите, обжарьте на сковороде до золотистой корочки (без лука и вина).",
+            "text": "Нарежьте филе кусочками, посолите и поперчите, обжарьте на сковороде со сливочным маслом до золотистой корочки (без лука).",
             "image_url": "https://img.povar.ru/steps/d8/c3/1e/b7/recept_pasti_s_kuricei-473849.jpg"
           },
           {
             "step_number": 2,
-            "text": "Отварите макароны Улитки/Перья до состояния аль денте, оставьте пару ложек воды от варки.",
+            "text": "Отварите макароны Улитки или Перья до состояния аль денте.",
             "image_url": "https://img.povar.ru/steps/af/ef/3e/e1/recept_pasti_s_kuricei-473852.jpg"
           },
           {
             "step_number": 3,
-            "text": "Переложите макароны и филе в сковороду, добавьте сметану 18% (или соус «Здрава лисички» в День 3) и тёртый сыр, прогрейте 2–3 минуты до кремового соуса.",
+            "text": "Влейте в сковороду к филе сливки 10% и сметану (в День 3 — соус лисички), прогрейте 2–3 минуты до кремовой консистенции и смешайте с макаронами.",
             "image_url": "https://img.povar.ru/steps/36/9e/46/de/recept_pasti_s_kuricei-473851.jpg"
           },
           {
             "step_number": 4,
-            "text": "Посыпьте свежим укропом и подавайте со свежим огурцом или лёгким салатом.",
+            "text": "Посыпьте свежим укропом и подавайте со свежими овощами.",
             "image_url": "https://img.povar.ru/steps/54/ee/d6/2a/recept_pasti_s_kuricei-473853.jpg"
           }
         ]
@@ -6113,19 +6118,19 @@ window.STARTER_DATA = {
       {
         "uid": "starter-cook-shared-11588-2",
         "recipeId": 11588,
-        "title": "Хрустящие конверты из лаваша с ветчиной и сыром",
+        "title": "Хрустящие конверты из лаваша с ветчиной",
         "main_category": "Закуски",
         "subcategory": "Горячие конверты",
         "main_image_url": "https://img.povar.ru/main/fb/18/67/a8/buterbrodi_iz_lavasha-117711.jpg",
         "recipe_url": "https://povar.ru/recipes/buterbrody_iz_lavasha-20287.html",
         "kbzhu_per_100g": {},
-        "cost_per_portion": 56,
+        "cost_per_portion": 55,
         "portions": 2,
         "day": 2,
         "mealSlot": "breakfast",
         "cookMethod": "Сухая сковорода / аэрогриль · 3 мин",
         "customScaled": true,
-        "scaleNote": "Подогнано на двоих для завтрака Дня 2 (только свежий томат и сыр)",
+        "scaleNote": "Без сыра: соус лисички со сметаной + ветчина из индейки + свежий томат",
         "ingredients": [
           {
             "name": "Лаваш Армянский",
@@ -6134,12 +6139,12 @@ window.STARTER_DATA = {
           },
           {
             "name": "Ветчина из индейки",
-            "amount_per_one_portion": 50,
+            "amount_per_one_portion": 60,
             "unit": "г"
           },
           {
-            "name": "Сыр Российский",
-            "amount_per_one_portion": 15,
+            "name": "Соус Здрава лисички со сметаной",
+            "amount_per_one_portion": 25,
             "unit": "г"
           },
           {
@@ -6154,17 +6159,17 @@ window.STARTER_DATA = {
         "cooking_steps": [
           {
             "step_number": 1,
-            "text": "Нарежьте лист лаваша на 2–4 ровных квадрата, ветчину, сыр и свежий томат — тонкими ломтиками.",
+            "text": "Нарежьте лист лаваша на 2–4 ровных квадрата, ветчину и свежий томат — тонкими ломтиками.",
             "image_url": "https://img.povar.ru/steps/38/dd/cc/f8/buterbrodi_iz_lavasha-117706.jpg"
           },
           {
             "step_number": 2,
-            "text": "Выложите в центр ветчину из индейки и кружок свежего томата.",
+            "text": "Смажьте центр каждого листа соусом «Здрава лисички со сметаной».",
             "image_url": "https://img.povar.ru/steps/72/5f/33/ea/buterbrodi_iz_lavasha-117707.jpg"
           },
           {
             "step_number": 3,
-            "text": "Сверху положите ломтик сыра, чтобы при плавлении он склеил начинку.",
+            "text": "Выложите ветчину из индейки и кружок свежего томата.",
             "image_url": "https://img.povar.ru/steps/ab/e7/7c/42/buterbrodi_iz_lavasha-117708.jpg"
           },
           {
@@ -6183,13 +6188,13 @@ window.STARTER_DATA = {
         "main_image_url": "https://img.povar.ru/main/bc/8f/c0/0c/steik_iz_grudki_indeiki-299724.jpg",
         "recipe_url": "https://povar.ru/recipes/steik_iz_grudki_indeiki-43263.html",
         "kbzhu_per_100g": {},
-        "cost_per_portion": 230,
+        "cost_per_portion": 235,
         "portions": 2,
         "day": 2,
         "mealSlot": "lunch",
         "cookMethod": "Аэрогриль + сковорода · 12 мин",
         "customScaled": true,
-        "scaleNote": "Под целую пачку Индилайт 450 г + домашний картофель (без лука)",
+        "scaleNote": "Под целую пачку Индилайт 450 г + домашний картофель (без лука и сыра)",
         "ingredients": [
           {
             "name": "Стейк грудки индейки",
@@ -6203,12 +6208,12 @@ window.STARTER_DATA = {
           },
           {
             "name": "Масло сливочное",
-            "amount_per_one_portion": 5,
+            "amount_per_one_portion": 12.5,
             "unit": "г"
           },
           {
             "name": "Соус Здрава лисички со сметаной",
-            "amount_per_one_portion": 32.5,
+            "amount_per_one_portion": 35,
             "unit": "г"
           },
           {
@@ -6262,13 +6267,13 @@ window.STARTER_DATA = {
           "Жиры": 20,
           "Углеводы": 2
         },
-        "cost_per_portion": 73,
+        "cost_per_portion": 70,
         "portions": 2,
         "day": 3,
         "mealSlot": "breakfast",
         "cookMethod": "Без плиты · 2 мин",
         "customScaled": true,
-        "scaleNote": "На двоих для завтрака Дня 3 (ветчина из индейки и свежий огурец)",
+        "scaleNote": "Без сыра: соус лисички со сметаной + ветчина из индейки и свежий огурец",
         "ingredients": [
           {
             "name": "Лаваш Армянский",
@@ -6276,8 +6281,8 @@ window.STARTER_DATA = {
             "unit": "г"
           },
           {
-            "name": "Сыр творожный Violette",
-            "amount_per_one_portion": 25,
+            "name": "Соус Здрава лисички со сметаной",
+            "amount_per_one_portion": 30,
             "unit": "г"
           },
           {
@@ -6302,7 +6307,7 @@ window.STARTER_DATA = {
           },
           {
             "step_number": 2,
-            "text": "Равномерно промажьте лаваш мягким творожным сыром Violette.",
+            "text": "Равномерно смажьте лаваш соусом «Здрава лисички со сметаной».",
             "image_url": "https://img.povar.ru/steps/4c/38/45/41/ruletiki_s_lavashom-334756.jpg"
           },
           {
@@ -6331,13 +6336,13 @@ window.STARTER_DATA = {
           "Жиры": 8,
           "Углеводы": 4
         },
-        "cost_per_portion": 127,
+        "cost_per_portion": 120,
         "portions": 2,
         "day": 3,
         "mealSlot": "lunch",
         "cookMethod": "Сухая сковорода / аэрогриль · 4 мин",
         "customScaled": true,
-        "scaleNote": "Без лука и майонеза: 250 г готового филе, свежие овощи и соус «Здрава лисички»",
+        "scaleNote": "Без сыра, лука и майонеза: 250 г куриного филе, свежие овощи и двойной соус",
         "ingredients": [
           {
             "name": "Лаваш Армянский",
@@ -6351,7 +6356,7 @@ window.STARTER_DATA = {
           },
           {
             "name": "Соус Здрава лисички со сметаной",
-            "amount_per_one_portion": 35,
+            "amount_per_one_portion": 45,
             "unit": "г"
           },
           {
@@ -6368,11 +6373,6 @@ window.STARTER_DATA = {
             "name": "Томаты",
             "amount_per_one_portion": 35,
             "unit": "г"
-          },
-          {
-            "name": "Сыр Российский",
-            "amount_per_one_portion": 15,
-            "unit": "г"
           }
         ],
         "steps_count": 3,
@@ -6381,12 +6381,12 @@ window.STARTER_DATA = {
         "cooking_steps": [
           {
             "step_number": 1,
-            "text": "Нарежьте свежие огурцы, томаты и Айсберг; сыр натрите на тёрке, достаньте готовое куриное филе.",
+            "text": "Нарежьте свежие огурцы, томаты и Айсберг, достаньте готовое куриное филе.",
             "image_url": "https://img.povar.ru/steps/f6/2c/c4/7d/pp_shaurma-398019.jpg"
           },
           {
             "step_number": 2,
-            "text": "Разрежьте лист лаваша на 2 части, смажьте соусом «Здрава лисички со сметаной», выложите Айсберг, курицу, овощи и сыр.",
+            "text": "Разрежьте лист лаваша на 2 части, смажьте соусом «Здрава лисички со сметаной», выложите Айсберг, курицу и свежие овощи.",
             "image_url": "https://img.povar.ru/steps/64/ca/41/6b/pp_shaurma-398020.jpg"
           },
           {
@@ -6826,38 +6826,38 @@ window.STARTER_DATA = {
         "stepNum": 1,
         "prepLabel": "Завтрак · 3 мин · аэрогриль / сковородка",
         "prepTone": "reheat",
-        "title": "Горячие сэндвичи с ветчиной, сыром и томатом",
-        "subtitle": "Быстрый хрустящий старт с утра на батоне (без яиц и лука)",
+        "title": "Горячие тосты с ветчиной, маслом и томатом",
+        "subtitle": "Хрустящие сэндвичи на батоне с соусом «лисички» и ветчиной из индейки (без сыра)",
         "heroRecipeIds": [
           11275
         ],
         "heroImages": [
           {
             "url": "https://img.povar.ru/main/39/91/b7/be/buterbrodi_na_grile-583944.JPG",
-            "label": "Горячие сэндвичи",
+            "label": "Горячие тосты",
             "recipeId": 11275
           }
         ],
         "quickSteps": [
-          "Намажь ломтики батона творожным сыром Violette (30 г), выложи ветчину из индейки (120 г), сыр Российский (40 г) и кружки томата (70 г).",
-          "Подрумянь 3 мин в аэрогриле или на сухой сковороде под крышкой. Подавай со свежим огурцом (60 г)."
+          "Смажь ломтики батона (180 г) сливочным маслом (25 г) и соусом «Здрава лисички со сметаной» (40 г).",
+          "Выложи ветчину из индейки (120 г) и кружки томата (70 г), подрумянь 3 мин в аэрогриле или на сковороде. Рядом свежий огурец (60 г)."
         ],
         "items": [
           {
             "productId": "magnit-1391400234",
-            "grams": 170
+            "grams": 180
           },
           {
-            "productId": "magnit-1899910131",
-            "grams": 30
+            "productId": "magnit-1855599920",
+            "grams": 25
+          },
+          {
+            "productId": "magnit-1000342815",
+            "grams": 40
           },
           {
             "productId": "magnit-3103540015",
             "grams": 120
-          },
-          {
-            "productId": "magnit-1000531310",
-            "grams": 40
           },
           {
             "productId": "magnit-3412070012",
@@ -6892,7 +6892,7 @@ window.STARTER_DATA = {
         ],
         "quickSteps": [
           "Нарежь весь лоток филе (1 кг) кусочками, посоли, поперчи и обжарь партиями на сковороде (без лука!).",
-          "Свари 450 г макарон Улитки: 200 г филе в «Цезарь» сейчас, 300 г филе + 450 г Улиток для пасты Д1 и Д2, оставшиеся 500 г филе — в контейнер на День 3."
+          "Свари 450 г макарон Улитки: 200 г филе в салат сейчас, 300 г филе + 450 г Улиток для сливочной пасты Д1 и Д2, ещё 500 г филе — в контейнер на День 3."
         ],
         "prepChips": [
           {
@@ -6914,21 +6914,21 @@ window.STARTER_DATA = {
         "stepNum": 3,
         "prepLabel": "Обед · 8 мин · свежая сборка",
         "prepTone": "fresh",
-        "title": "Салат «Цезарь» с куриным филе и сухариками",
-        "subtitle": "Лёгкая сметанно-сырная заправка (без яиц, без обычного майонеза)",
+        "title": "Салат с филе, Айсбергом и сухариками",
+        "subtitle": "Лёгкая заправка из сметаны и соуса «лисички» (без сыра и яиц)",
         "heroRecipeIds": [
           10577
         ],
         "heroImages": [
           {
             "url": "https://img.povar.ru/main/aa/0b/46/1d/salat_quotcezarquot_s_gorchicei-803995.jpg",
-            "label": "Салат Цезарь",
+            "label": "Сытный салат",
             "recipeId": 10577
           }
         ],
         "quickSteps": [
           "Нарежь 100 г батона кубиками и подсуши 4 мин в аэрогриле до хрустящих сухариков.",
-          "Порви Айсберг (140 г), добавь свежие томаты (130 г), готовое филе (200 г), заправь сметаной (50 г) и посыпь тёртым сыром (30 г)."
+          "Порви Айсберг (140 г), добавь свежие томаты (130 г), готовое филе (200 г), заправь сметаной (50 г) и соусом «Здрава лисички» (30 г)."
         ],
         "items": [
           {
@@ -6952,7 +6952,7 @@ window.STARTER_DATA = {
             "grams": 50
           },
           {
-            "productId": "magnit-1000531310",
+            "productId": "magnit-1000342815",
             "grams": 30
           }
         ]
@@ -6962,10 +6962,10 @@ window.STARTER_DATA = {
         "day": 1,
         "slot": "dinner",
         "stepNum": 4,
-        "prepLabel": "Ужин · 5 мин · сливочно-сырный соус",
+        "prepLabel": "Ужин · 5 мин · сливочный соус",
         "prepTone": "reheat",
         "title": "Сливочная паста с филе + свежий салат",
-        "subtitle": "Половина Улиток и курицы в сметане с сыром + хрустящий салат",
+        "subtitle": "Улитки с курицей в нежном соусе из сливок 10%, сметаны и сливочного масла (без сыра)",
         "heroRecipeIds": [
           180
         ],
@@ -6977,8 +6977,8 @@ window.STARTER_DATA = {
           }
         ],
         "quickSteps": [
-          "Прогрей 225 г Улиток с 200 г филе, сметаной (75 г) и тёртым сыром (25 г) на сковороде 2–3 мин.",
-          "Собери свежий салат: Айсберг (90 г), томат (70 г), укроп (15 г) + сметана (25 г)."
+          "Прогрей 225 г Улиток с 200 г филе, сливками (100 г), сметаной (50 г) и сливочным маслом (15 г) на сковороде 2–3 мин.",
+          "Собери свежий салат: Айсберг (90 г), томат (70 г), укроп (15 г) + сметана (50 г)."
         ],
         "items": [
           {
@@ -6990,12 +6990,16 @@ window.STARTER_DATA = {
             "grams": 200
           },
           {
+            "productId": "magnit-3201860040",
+            "grams": 100
+          },
+          {
             "productId": "5ka-smetana-vyatushka-250",
             "grams": 100
           },
           {
-            "productId": "magnit-1000531310",
-            "grams": 25
+            "productId": "magnit-1855599920",
+            "grams": 15
           },
           {
             "productId": "magnit-3412157101",
@@ -7036,16 +7040,20 @@ window.STARTER_DATA = {
         "slot": "snack",
         "prepLabel": "1 мин · бутерброд",
         "prepTone": "reheat",
-        "title": "Перекус 2 · Бутерброд с творожным сыром и огурцом",
-        "subtitle": "Батон + Violette + свежий огурец",
+        "title": "Перекус 2 · Бутерброд с маслом, соусом и огурцом",
+        "subtitle": "Батон + сливочное масло + соус лисички + свежий огурец",
         "items": [
           {
             "productId": "magnit-1391400234",
-            "grams": 60
+            "grams": 50
           },
           {
-            "productId": "magnit-1899910131",
-            "grams": 35
+            "productId": "magnit-1855599920",
+            "grams": 25
+          },
+          {
+            "productId": "magnit-1000342815",
+            "grams": 20
           },
           {
             "productId": "magnit-3412110001",
@@ -7064,7 +7072,7 @@ window.STARTER_DATA = {
         "items": [
           {
             "productId": "magnit-1000484951",
-            "grams": 35
+            "grams": 40
           }
         ]
       },
@@ -7075,8 +7083,8 @@ window.STARTER_DATA = {
         "stepNum": 1,
         "prepLabel": "Завтрак · 3 мин · сухая сковорода / аэрогриль",
         "prepTone": "reheat",
-        "title": "Хрустящие конверты из лаваша с сыром",
-        "subtitle": "Горячий сырный конверт с ветчиной из индейки и свежим томатом",
+        "title": "Хрустящие конверты из лаваша с ветчиной",
+        "subtitle": "Горячий хрустящий конвертик с ветчиной из индейки, соусом лисички и свежим томатом",
         "heroRecipeIds": [
           11588
         ],
@@ -7088,8 +7096,8 @@ window.STARTER_DATA = {
           }
         ],
         "quickSteps": [
-          "Разрежь лист лаваша (115 г) на квадраты, выложи ветчину (100 г), сыр (30 г) и кружки томата (50 г).",
-          "Сверни конвертиком и подрумянь по 1.5 мин на сухой сковородке или в аэрогриле."
+          "Разрежь лист лаваша (115 г) на квадраты, смажь соусом «Здрава лисички со сметаной» (50 г), выложи ветчину (120 г) и кружки томата (50 г).",
+          "Сверни конвертиком и подрумянь по 1.5 мин на сухой сковороде или в аэрогриле."
         ],
         "items": [
           {
@@ -7097,12 +7105,12 @@ window.STARTER_DATA = {
             "grams": 115
           },
           {
-            "productId": "magnit-3103540015",
-            "grams": 100
+            "productId": "magnit-1000342815",
+            "grams": 50
           },
           {
-            "productId": "magnit-1000531310",
-            "grams": 30
+            "productId": "magnit-3103540015",
+            "grams": 120
           },
           {
             "productId": "magnit-3412070012",
@@ -7118,7 +7126,7 @@ window.STARTER_DATA = {
         "prepLabel": "Обед · 12 мин · аэрогриль / сковородка",
         "prepTone": "cook",
         "title": "Стейк индейки с дольками картофеля",
-        "subtitle": "Чистая грудка индейки + картофель на сливочном масле (из домашних запасов) и свежие овощи",
+        "subtitle": "Чистая грудка индейки + картофель на сливочном масле (из дома) и свежие овощи",
         "heroRecipeIds": [
           5142
         ],
@@ -7130,8 +7138,8 @@ window.STARTER_DATA = {
           }
         ],
         "quickSteps": [
-          "Нарежь домашний картофель (450 г) дольками, смажь сливочным маслом (10 г), посоли и запеки в аэрогриле (12 мин при 190°).",
-          "Стейки индейки (450 г) обжарь по 3 мин с каждой стороны. Подавай с соусом «Здрава лисички со сметаной» (65 г) и свежими овощами."
+          "Нарежь домашний картофель (450 г) дольками, смажь сливочным маслом (25 г), посоли и запеки в аэрогриле (12 мин при 190°).",
+          "Стейки индейки (450 г) обжарь по 3 мин с каждой стороны. Подавай с соусом «Здрава лисички со сметаной» (70 г) и свежими овощами."
         ],
         "items": [
           {
@@ -7143,12 +7151,12 @@ window.STARTER_DATA = {
             "grams": 450
           },
           {
-            "productId": "5ka-butter-baryshnya-180",
-            "grams": 10
+            "productId": "magnit-1855599920",
+            "grams": 25
           },
           {
             "productId": "magnit-1000342815",
-            "grams": 65
+            "grams": 70
           },
           {
             "productId": "magnit-3412070012",
@@ -7167,8 +7175,8 @@ window.STARTER_DATA = {
         "stepNum": 3,
         "prepLabel": "Ужин · 3 мин · разогреть заготовку Д1",
         "prepTone": "reheat",
-        "title": "Сливочно-сырная паста Улитки с филе",
-        "subtitle": "Разогреваешь вторую половину Улиток с филе, огурцом и укропом",
+        "title": "Сливочная паста Улитки с филе",
+        "subtitle": "Вторая половина Улиток и курицы в сливках и сметане со свежим огурцом и укропом",
         "heroRecipeIds": [
           180
         ],
@@ -7180,7 +7188,7 @@ window.STARTER_DATA = {
           }
         ],
         "quickSteps": [
-          "Прогрей 225 г Улиток с филе (100 г), сметаной (50 г) и сыром (25 г) 3 минуты в СВЧ или сковородке.",
+          "Прогрей 225 г Улиток с филе (100 г), сливками 10% (100 г), сметаной (50 г) и маслом (15 г) 3 минуты в СВЧ или сковородке.",
           "Крупно нарежь свежий огурец (80 г) с укропом (15 г)."
         ],
         "items": [
@@ -7193,20 +7201,20 @@ window.STARTER_DATA = {
             "grams": 100
           },
           {
+            "productId": "magnit-3201860040",
+            "grams": 100
+          },
+          {
             "productId": "5ka-smetana-vyatushka-250",
             "grams": 50
           },
           {
-            "productId": "magnit-1000531310",
-            "grams": 25
+            "productId": "magnit-1855599920",
+            "grams": 15
           },
           {
             "productId": "magnit-3412110001",
             "grams": 80
-          },
-          {
-            "productId": "magnit-3412080023",
-            "grams": 15
           }
         ]
       },
@@ -7233,14 +7241,14 @@ window.STARTER_DATA = {
         "id": "sh-d2-snack2",
         "day": 2,
         "slot": "snack",
-        "prepLabel": "0 мин · вечер",
+        "prepLabel": "0 мин · перекус",
         "prepTone": "fresh",
         "title": "Перекус 2 · Горсть арахиса",
         "subtitle": "Добор белка и калорий",
         "items": [
           {
             "productId": "magnit-1000484951",
-            "grams": 25
+            "grams": 10
           }
         ]
       },
@@ -7248,10 +7256,10 @@ window.STARTER_DATA = {
         "id": "sh-d2-snack3",
         "day": 2,
         "slot": "snack",
-        "prepLabel": "0 мин · перекус",
+        "prepLabel": "0 мин · вечер",
         "prepTone": "fresh",
-        "title": "Перекус 3 · Свежие огурцы с зеленью",
-        "subtitle": "Лёгкий хруст без лишних калорий",
+        "title": "Перекус 3 · Свежие огурцы",
+        "subtitle": "Лёгкий хруст перед сном",
         "items": [
           {
             "productId": "magnit-3412110001",
@@ -7266,8 +7274,8 @@ window.STARTER_DATA = {
         "stepNum": 1,
         "prepLabel": "Завтрак · 2 мин · без плиты",
         "prepTone": "fresh",
-        "title": "Нежные рулетики из лаваша с ветчиной",
-        "subtitle": "Творожный сыр Violette, ветчина из индейки и свежий огурец",
+        "title": "Рулетики из лаваша с ветчиной и соусом",
+        "subtitle": "Без сыра: соус «лисички со сметаной», ветчина из индейки и свежий огурец",
         "heroRecipeIds": [
           13729
         ],
@@ -7279,8 +7287,8 @@ window.STARTER_DATA = {
           }
         ],
         "quickSteps": [
-          "Смажь лист лаваша (115 г) творожным сыром (50 г).",
-          "Выложи ветчину из индейки (140 г) и соломку свежего огурца (80 г), сверни плотным рулетом и нарежь."
+          "Смажь лист лаваша (115 г) соусом «Здрава лисички со сметаной» (60 г).",
+          "Выложи ветчину из индейки (120 г) и соломку свежего огурца (80 г), сверни плотным рулетом и нарежь."
         ],
         "items": [
           {
@@ -7288,12 +7296,12 @@ window.STARTER_DATA = {
             "grams": 115
           },
           {
-            "productId": "magnit-1899910131",
-            "grams": 50
+            "productId": "magnit-1000342815",
+            "grams": 60
           },
           {
             "productId": "magnit-3103540015",
-            "grams": 140
+            "grams": 120
           },
           {
             "productId": "magnit-3412110001",
@@ -7309,7 +7317,7 @@ window.STARTER_DATA = {
         "prepLabel": "Обед · 4 мин · сковородка / аэрогриль",
         "prepTone": "reheat",
         "title": "Домашняя ПП-шаурма с филе и соусом лисички",
-        "subtitle": "Курица из контейнера Д1 + свежие Айсберг, огурцы, томаты и соус «Здрава»",
+        "subtitle": "Курица из контейнера Д1 + свежие Айсберг, огурцы, томаты и соус «Здрава» (без сыра)",
         "heroRecipeIds": [
           9762
         ],
@@ -7321,8 +7329,8 @@ window.STARTER_DATA = {
           }
         ],
         "quickSteps": [
-          "Разрежь лист лаваша (110 г) на 2 шаурмы, смажь соусом «лисички со сметаной» (70 г).",
-          "Выложи куриное филе (250 г), Айсберг (60 г), огурцы (60 г), томат (70 г) и сыр (30 г), плотно заверни и подрумянь 2 мин на сухой сковороде."
+          "Разрежь лист лаваша (110 г) на 2 шаурмы, смажь соусом «лисички со сметаной» (90 г).",
+          "Выложи куриное филе (250 г), Айсберг (60 г), огурцы (60 г) и томат (70 г), плотно заверни и подрумянь 2 мин на сухой сковороде."
         ],
         "items": [
           {
@@ -7335,7 +7343,7 @@ window.STARTER_DATA = {
           },
           {
             "productId": "magnit-1000342815",
-            "grams": 70
+            "grams": 90
           },
           {
             "productId": "magnit-3412157101",
@@ -7348,10 +7356,6 @@ window.STARTER_DATA = {
           {
             "productId": "magnit-3412070012",
             "grams": 70
-          },
-          {
-            "productId": "magnit-1000531310",
-            "grams": 30
           }
         ]
       },
@@ -7375,7 +7379,7 @@ window.STARTER_DATA = {
           }
         ],
         "quickSteps": [
-          "Отвари Перья Federici (250 г, ~150 г останется в шкафу), прогрей с филе (250 г) и остатком соуса «Здрава лисички» (65 г).",
+          "Отвари Перья Federici (250 г, ~150 г останется в шкафу), прогрей с филе (250 г), маслом (15 г) и соусом «Здрава лисички» (40 г).",
           "Сделай большой свежий салат из остатков Айсберга (60 г), томата (50 г), укропа (20 г) и сметаны (50 г)."
         ],
         "items": [
@@ -7388,8 +7392,12 @@ window.STARTER_DATA = {
             "grams": 250
           },
           {
+            "productId": "magnit-1855599920",
+            "grams": 15
+          },
+          {
             "productId": "magnit-1000342815",
-            "grams": 65
+            "grams": 40
           },
           {
             "productId": "magnit-3412157101",
@@ -7401,7 +7409,7 @@ window.STARTER_DATA = {
           },
           {
             "productId": "magnit-3412080023",
-            "grams": 20
+            "grams": 35
           },
           {
             "productId": "5ka-smetana-vyatushka-250",
@@ -7416,7 +7424,7 @@ window.STARTER_DATA = {
         "prepLabel": "0 мин · перекус",
         "prepTone": "fresh",
         "title": "Перекус 1 · Яблоки и арахис",
-        "subtitle": "Свежие яблоки + 55 г арахиса",
+        "subtitle": "Свежие яблоки + 45 г арахиса",
         "items": [
           {
             "productId": "magnit-9039215501",
@@ -7424,7 +7432,7 @@ window.STARTER_DATA = {
           },
           {
             "productId": "magnit-1000484951",
-            "grams": 55
+            "grams": 45
           }
         ]
       },
@@ -7434,15 +7442,15 @@ window.STARTER_DATA = {
         "slot": "snack",
         "prepLabel": "1 мин · бутерброд",
         "prepTone": "fresh",
-        "title": "Перекус 2 · Бутерброд с творожным сыром и ветчиной",
-        "subtitle": "Доедаем остаток батона, творожного сыра и ветчины",
+        "title": "Перекус 2 · Бутерброд с маслом и ветчиной",
+        "subtitle": "Доедаем батон, сливочное масло и ветчину без пустого хлеба",
         "items": [
           {
             "productId": "magnit-1391400234",
             "grams": 50
           },
           {
-            "productId": "magnit-1899910131",
+            "productId": "magnit-1855599920",
             "grams": 25
           },
           {
@@ -7462,7 +7470,7 @@ window.STARTER_DATA = {
         "items": [
           {
             "productId": "magnit-1000484951",
-            "grams": 50
+            "grams": 70
           }
         ]
       }
