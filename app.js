@@ -205,7 +205,7 @@
     return {
       syncRev: 0,
       settings: {
-        starterSeedVersion: 17,
+        starterSeedVersion: 18,
         planDays: base.settings.planDays,
         budgets: { ...base.settings.budgets },
         mySharePercent: base.settings.mySharePercent,
@@ -317,6 +317,7 @@
       const needsSeedV15 = (parsed.settings?.starterSeedVersion || 0) < 15;
       const needsSeedV16 = (parsed.settings?.starterSeedVersion || 0) < 16;
       const needsSeedV17 = (parsed.settings?.starterSeedVersion || 0) < 17;
+      const needsSeedV18 = (parsed.settings?.starterSeedVersion || 0) < 18;
       const oldMeCartEmpty = Object.keys((parsed.carts && parsed.carts.me) || {}).length === 0;
       const oldMeCookEmpty = !parsed.cookingPlanByOwner || !Array.isArray(parsed.cookingPlanByOwner.me) || parsed.cookingPlanByOwner.me.length === 0;
       const oldMeMealsEmpty = !parsed.mealsByOwner || !Array.isArray(parsed.mealsByOwner.me) || parsed.mealsByOwner.me.every((m) => !m.items || m.items.length === 0);
@@ -368,21 +369,29 @@
       }
       meMealsFinal = migrateMealsV12(meMealsFinal, def.mealsByOwner.me, needsSeedV8, needsSeedV9, needsSeedV10, needsSeedV11, needsSeedV12, needsSeedV14, needsSeedV16, needsSeedV17);
 
+      const migratedBudgets = { ...def.settings.budgets, ...(parsed.settings && parsed.settings.budgets ? parsed.settings.budgets : {}) };
+      if (needsSeedV18) {
+        migratedBudgets.me = def.settings.budgets.me;
+        migratedBudgets.her = def.settings.budgets.her;
+        migratedBudgets.shared = def.settings.budgets.shared;
+      }
+
       const nextState = {
         syncRev: Number(parsed.syncRev) || 1,
         settings: {
           ...def.settings,
           ...(parsed.settings || {}),
-          starterSeedVersion: 17,
-          budgets: { ...def.settings.budgets, ...(parsed.settings && parsed.settings.budgets ? parsed.settings.budgets : {}) },
+          starterSeedVersion: 18,
+          mySharePercent: needsSeedV18 ? def.settings.mySharePercent : (parsed.settings?.mySharePercent ?? def.settings.mySharePercent),
+          budgets: migratedBudgets,
           ownerLabels: { ...DEFAULT_OWNER_LABELS, ...(parsed.settings && parsed.settings.ownerLabels ? parsed.settings.ownerLabels : {}) },
           targets: nextTargets
         },
         products: mergedProducts,
         carts: {
-          me: needsSeedV2 && oldMeCartEmpty ? def.carts.me : swapMayoCart(parsed.carts && parsed.carts.me),
+          me: needsSeedV18 ? {} : (needsSeedV2 && oldMeCartEmpty ? def.carts.me : swapMayoCart(parsed.carts && parsed.carts.me)),
           her: (parsed.carts && parsed.carts.her) || {},
-          shared: swapMayoCart(parsed.carts && parsed.carts.shared)
+          shared: needsSeedV18 ? { ...def.carts.shared } : swapMayoCart(parsed.carts && parsed.carts.shared)
         },
         bought: {
           me: (parsed.bought && parsed.bought.me) || {},
@@ -393,7 +402,9 @@
         mealsByOwner: {
           me: meMealsFinal,
           her: (parsed.mealsByOwner && parsed.mealsByOwner.her) || def.mealsByOwner.her,
-          shared: (parsed.mealsByOwner && parsed.mealsByOwner.shared) || def.mealsByOwner.shared
+          shared: needsSeedV18
+            ? def.mealsByOwner.shared
+            : (parsed.mealsByOwner && parsed.mealsByOwner.shared) || def.mealsByOwner.shared
         },
         cookingPlanByOwner: {
           me:
@@ -401,11 +412,13 @@
               ? def.cookingPlanByOwner.me
               : migrateCookPlanNoOven((parsed.cookingPlanByOwner && parsed.cookingPlanByOwner.me) || def.cookingPlanByOwner.me, def.cookingPlanByOwner.me, needsSeedV13 || needsSeedV15),
           her: migrateCookPlanNoOven((parsed.cookingPlanByOwner && parsed.cookingPlanByOwner.her) || def.cookingPlanByOwner.her),
-          shared: migrateCookPlanNoOven((parsed.cookingPlanByOwner && parsed.cookingPlanByOwner.shared) || def.cookingPlanByOwner.shared)
+          shared: needsSeedV18
+            ? def.cookingPlanByOwner.shared
+            : migrateCookPlanNoOven((parsed.cookingPlanByOwner && parsed.cookingPlanByOwner.shared) || def.cookingPlanByOwner.shared)
         },
         mealPlanHistory: Array.isArray(parsed.mealPlanHistory) ? parsed.mealPlanHistory : def.mealPlanHistory
       };
-      if (needsSeedV3 || needsSeedV4 || needsSeedV5 || needsSeedV6 || needsSeedV7 || needsSeedV8 || needsSeedV9 || needsSeedV10 || needsSeedV11 || needsSeedV12 || needsSeedV13 || needsSeedV14 || needsSeedV15 || needsSeedV16 || needsSeedV17) {
+      if (needsSeedV3 || needsSeedV4 || needsSeedV5 || needsSeedV6 || needsSeedV7 || needsSeedV8 || needsSeedV9 || needsSeedV10 || needsSeedV11 || needsSeedV12 || needsSeedV13 || needsSeedV14 || needsSeedV15 || needsSeedV16 || needsSeedV17 || needsSeedV18) {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(nextState)); } catch {}
       }
       return nextState;
@@ -419,7 +432,7 @@
     view: 'catalog',
     owner: 'all',
     targetBucket: 'shared',
-    plannerOwner: 'me',
+    plannerOwner: 'shared',
     cookingDayFilter: 'all',
     category: 'all',
     store: 'all',
@@ -566,28 +579,38 @@
     }
     syncedMeals = {
       ...syncedMeals,
-      me: migrateMealsV12(syncedMeals.me, def.mealsByOwner.me, remoteSeedVer < 8, remoteSeedVer < 9, remoteSeedVer < 10, remoteSeedVer < 11, remoteSeedVer < 12, remoteSeedVer < 14, remoteSeedVer < 16, remoteSeedVer < 17)
+      me: migrateMealsV12(syncedMeals.me, def.mealsByOwner.me, remoteSeedVer < 8, remoteSeedVer < 9, remoteSeedVer < 10, remoteSeedVer < 11, remoteSeedVer < 12, remoteSeedVer < 14, remoteSeedVer < 16, remoteSeedVer < 17),
+      shared: remoteSeedVer < 18 ? def.mealsByOwner.shared : syncedMeals.shared || def.mealsByOwner.shared
     };
     const syncedCookPlan = {
       me: migrateCookPlanNoOven(remote.cookingPlanByOwner?.me || def.cookingPlanByOwner.me, def.cookingPlanByOwner.me, remoteSeedVer < 13 || remoteSeedVer < 15),
       her: migrateCookPlanNoOven(remote.cookingPlanByOwner?.her || def.cookingPlanByOwner.her),
-      shared: migrateCookPlanNoOven(remote.cookingPlanByOwner?.shared || def.cookingPlanByOwner.shared)
+      shared: remoteSeedVer < 18
+        ? def.cookingPlanByOwner.shared
+        : migrateCookPlanNoOven(remote.cookingPlanByOwner?.shared || def.cookingPlanByOwner.shared)
     };
+    const syncedBudgets = { ...def.settings.budgets, ...(remote.settings?.budgets || {}) };
+    if (remoteSeedVer < 18) {
+      syncedBudgets.me = def.settings.budgets.me;
+      syncedBudgets.her = def.settings.budgets.her;
+      syncedBudgets.shared = def.settings.budgets.shared;
+    }
     state = {
       syncRev: Number(payload.rev) || Number(remote.syncRev) || Date.now(),
       settings: {
         ...def.settings,
         ...(remote.settings || {}),
-        starterSeedVersion: 17,
-        budgets: { ...def.settings.budgets, ...(remote.settings?.budgets || {}) },
+        starterSeedVersion: 18,
+        mySharePercent: remoteSeedVer < 18 ? def.settings.mySharePercent : (remote.settings?.mySharePercent ?? def.settings.mySharePercent),
+        budgets: syncedBudgets,
         ownerLabels: { ...DEFAULT_OWNER_LABELS, ...(remote.settings?.ownerLabels || {}) },
         targets: { ...def.settings.targets, ...(remote.settings?.targets || {}) }
       },
       products: mergedProducts,
       carts: {
-        me: remote.carts?.me || {},
+        me: remoteSeedVer < 18 ? {} : remote.carts?.me || {},
         her: remote.carts?.her || {},
-        shared: remote.carts?.shared || {}
+        shared: remoteSeedVer < 18 ? { ...def.carts.shared } : remote.carts?.shared || {}
       },
       bought: {
         me: remote.bought?.me || {},
@@ -1950,6 +1973,11 @@
         2: 'Готовить не нужно (кроме 5-мин яичницы): достаём контейнеры, греем 3 мин (СВЧ / сковородка / аэрогриль) + 4 перекуса',
         3: 'Сэндвич в аэрогриле, греем оставшиеся котлеты и собираем салат «Нежный» за 4 мин + 4 перекуса'
       };
+      const SHARED_DAY_DESCRIPTIONS = {
+        1: 'С утра до вечера на двоих: ① сэндвичи за 3 мин → ② заготовка 1 кг филе и Улиток → ③ Цезарь → ④ сливочная паста + 3 перекуса',
+        2: 'Без лишней возни: конверты из лаваша за 3 мин, стейк индейки с дольками картофеля и вторая часть пасты + 3 перекуса',
+        3: 'Доедаем всё до крошки: рулетики из лаваша, ПП-шаурма, паста Перья с соусом «лисички» и свежим салатом + 3 перекуса'
+      };
 
       grid.innerHTML = (daysToShow.length ? daysToShow : dayNums)
         .map((dayNum) => {
@@ -1977,10 +2005,12 @@
           const dayTitle =
             dayNum === 1 && owner === 'me'
               ? 'Шаг 1 · Сегодня вечером (готовим заготовку 1 раз)'
+              : dayNum === 1 && owner === 'shared'
+              ? 'Шаг 1 · День 1 (с утра до вечера + дневная заготовка)'
               : dayNum > 0
               ? `Шаг ${dayNum} · День ${dayNum} (разогрев и сборка 2–5 мин)`
               : 'Общие блюда';
-          const dayNote = owner === 'me' ? DAY_DESCRIPTIONS[dayNum] || '' : '';
+          const dayNote = owner === 'me' ? DAY_DESCRIPTIONS[dayNum] || '' : owner === 'shared' ? SHARED_DAY_DESCRIPTIONS[dayNum] || '' : '';
           const overBudget = dayCalc.cost > dailyBudget;
           const badgeText = overBudget
             ? `Выше лимита ${formatRub(dailyBudget)}`
